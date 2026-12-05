@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff5656" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>＊여성시대＊ 차분한 20대들의 알흠다운 공간</title>
+  <link id="pwaManifest" rel="manifest" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-sub: #f9fafb;
+      --border: #eceef2;
+      --text: #191f28;
+      --text-sub: #8b95a1;
+      --daum-red: #ff5656;
+      --daum-red-dark: #e64545;
+      --daum-accent: #ff5656;
+      --star-gold: #ff8a00;
+      --danger: #f04452;
+      --badge-bg: #fff0f0;
+      --badge-text: #ff5656;
+      --reply-bg: #f8f9fa;
+      --mine-bg: #fff6f6;
+      --mine-border: #ff5656;
+      --avatar-bg: #ffe4e4;
+      --avatar-text: #e64545;
+    }
+
+    body.dark {
+      --bg: #101114;
+      --surface: #181a1f;
+      --surface-sub: #202329;
+      --border: #2b2f38;
+      --text: #f2f4f6;
+      --text-sub: #8b95a1;
+      --daum-red: #ff6363;
+      --daum-red-dark: #e04848;
+      --daum-accent: #ff6b6b;
+      --badge-bg: #332022;
+      --badge-text: #ff8585;
+      --reply-bg: #14161a;
+      --mine-bg: #291c1e;
+      --mine-border: #ff6b6b;
+      --avatar-bg: #3b2325;
+      --avatar-text: #ff9494;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding-bottom: 68px;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    /* 다음 카페 스타일 상단 헤더 */
+    .header {
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cafe-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff6b6b, #ff4757);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(255, 86, 86, 0.28);
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+    }
+
+    .header-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-badge {
+      font-size: 9.5px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.auto-on {
+      background: var(--daum-red);
+      border-color: var(--daum-red);
+      color: #fff;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    /* 카페 인기글 배너 */
+    .hot-banner {
+      background: var(--badge-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .hot-tag {
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .hot-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 62px;
+      padding: 11px 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--daum-red);
+      border-bottom-color: var(--daum-red);
+    }
+
+    .search-bar {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      background: var(--surface-sub);
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-btn {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 카페 게시글 리스트 아이템 (우측 말풍선 댓글 카운트) */
+    .post-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-item:active {
+      background: var(--surface-sub);
+    }
+
+    .post-item.notice {
+      background: var(--surface-sub);
+    }
+
+    .post-item.mine {
+      background: var(--mine-bg);
+      border-left: 3.5px solid var(--mine-border);
+      padding-left: 11px;
+    }
+
+    .post-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .cat-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .cat-badge.notice {
+      background: var(--daum-red);
+      border-color: var(--daum-red);
+      color: #fff;
+    }
+
+    .cat-badge.info {
+      background: #e8f8f0;
+      border-color: #c3eed8;
+      color: #0f8a4b;
+    }
+
+    .cat-badge.hot {
+      background: var(--badge-bg);
+      border-color: #ffd6d6;
+      color: var(--daum-red);
+    }
+
+    body.dark .cat-badge.info {
+      background: #143625;
+      border-color: #1f4f37;
+      color: #6ee7b7;
+    }
+
+    .hot-flame {
+      color: var(--daum-red);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .new-dot {
+      display: inline-block;
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .mine-tag {
+      display: inline-block;
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .post-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .comment-box-pill {
+      min-width: 34px;
+      height: 36px;
+      padding: 0 7px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .comment-box-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--daum-red);
+      line-height: 1.1;
+    }
+
+    .comment-box-lbl {
+      font-size: 9.5px;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+
+    .post-meta {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .grade-pill {
+      font-size: 9.5px;
+      padding: 0px 4px;
+      border-radius: 3px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .grade-pill.vip {
+      color: var(--daum-red);
+      border-color: #ffd1d1;
+      background: var(--badge-bg);
+    }
+
+    .author-nick {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--daum-red);
+      color: #fff;
+      border-color: var(--daum-red);
+    }
+
+    .detail-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .back-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn {
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .detail-body {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 8px 0 12px;
+      line-height: 1.38;
+    }
+
+    .detail-author-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin: 18px 0 24px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .vote-box {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .vote-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .vote-btn.up {
+      border-color: var(--daum-red);
+      color: var(--daum-red);
+      background: var(--badge-bg);
+    }
+
+    .comments-header {
+      padding: 10px 14px;
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .comment-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comment-item.reply {
+      padding-left: 30px;
+      background: var(--reply-bg);
+    }
+
+    .comment-item.mine {
+      background: var(--mine-bg);
+      border-left: 3.5px solid var(--mine-border);
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .op-badge {
+      font-size: 10px;
+      background: var(--badge-bg);
+      color: var(--daum-red);
+      border: 1px solid #ffcccc;
+      padding: 0px 5px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .me-badge {
+      font-size: 10px;
+      background: var(--daum-red);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 8px;
+      color: var(--text-sub);
+      font-size: 11px;
+      align-items: center;
+    }
+
+    .comment-actions span {
+      cursor: pointer;
+    }
+
+    .comment-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .mention {
+      color: var(--daum-red);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .comment-form {
+      padding: 12px 14px;
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-indicator {
+      font-size: 12px;
+      color: var(--daum-red);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nick-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nick-input {
+      width: 130px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    .comment-textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .submit-btn {
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--daum-red);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .write-box {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .write-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .write-select, .write-input {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .write-textarea {
+      min-height: 200px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      font-family: inherit;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      height: 58px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--daum-red);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .loading-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 31, 40, 0.92);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      display: none;
+      white-space: nowrap;
+    }
+
+    .dm-thread {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dm-thread-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .dm-messages {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 260px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .dm-bubble {
+      max-width: 80%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .dm-bubble.them {
+      align-self: flex-start;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+    }
+
+    .dm-bubble.me {
+      align-self: flex-end;
+      background: var(--daum-red);
+      color: #fff;
+    }
+
+    .empty-box {
+      padding: 48px 16px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-toast" id="loadingToast">여시들이 글 쓰는 중...</div>
+
+  <div class="app-container" id="app">
+    <div class="header">
+      <div class="header-left" onclick="goHome(true)">
+        <div class="cafe-emblem">여시</div>
+        <div class="header-info">
+          <div class="header-title">
+            <span class="header-title-text" id="galTitleDisplay">＊여성시대＊ 차분한 20대들의 알흠다운 공간</span>
+            <span class="header-badge">Daum 카페</span>
+          </div>
+          <div class="header-sub" id="galSubDisplay">회원수 864,210 · 방문 41,920</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="autoBtn" onclick="toggleAutoRegen()">⏱️ 자동</button>
+        <button class="icon-btn" onclick="openModal('notifModal')">
+          🔔
+          <span class="notif-dot" id="notifBadge" style="display:none;">0</span>
+        </button>
+        <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+        <button class="icon-btn" onclick="openModal('settingsModal')">⚙️ API</button>
+      </div>
+    </div>
+
+    <div class="hot-banner" onclick="openHotPost()">
+      <span class="hot-tag">카페 인기글</span>
+      <span class="hot-text" id="hotBannerText">여시들 나 방금 길 가다가 전남친이랑 눈 마주쳤어 ㅠㅠ</span>
+    </div>
+
+    <div id="mainView"></div>
+
+    <div class="bottom-nav">
+      <button class="nav-btn active" id="nav-list" onclick="goHome(true)">
+        <span class="nav-icon">☰</span>
+        <span>게시판</span>
+      </button>
+      <button class="nav-btn" id="nav-refresh" onclick="refreshGalleryPosts()">
+        <span class="nav-icon">↻</span>
+        <span>새로고침</span>
+      </button>
+      <button class="nav-btn" id="nav-dm" onclick="openDmList(true)">
+        <span class="nav-icon">💌</span>
+        <span>쪽지함</span>
+        <span class="notif-dot" id="dmBadge" style="display:none; top:4px; right:22%;">0</span>
+      </button>
+      <button class="nav-btn" id="nav-write" onclick="openWriteView(true)">
+        <span class="nav-icon">✏️</span>
+        <span>글쓰기</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- API 설정 모달 -->
+  <div class="modal-backdrop" id="settingsModal" style="display:none;" onclick="closeModalOnBg(event, 'settingsModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>⚙️ 다음 카페 · 여시 설정</span>
+        <button class="back-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div>
+        <label class="field-label">API 제공자</label>
+        <select id="cfgProvider" class="write-select" style="width:100%;" onchange="onProviderChange()">
+          <option value="openrouter">OpenRouter (통합 API)</option>
+          <option value="gemini">Google AI Studio (Gemini 직접 연결 · 최고속)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label">API Key (브라우저 로컬에만 저장됨)</label>
+        <input type="password" id="cfgApiKey" class="write-input" style="width:100%;" placeholder="sk-or-... 또는 AIza..." />
+      </div>
+
+      <div>
+        <label class="field-label">모델명 (우측 버튼으로 현재 사용 가능 Gemini 모델 조회)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="cfgModel" class="write-input" style="flex:1; min-width:0;" placeholder="모델 ID 입력 또는 불러오기" />
+          <button type="button" id="fetchModelsBtn" class="search-btn" onclick="fetchAvailableGeminiModels()">🔍 모델 불러오기</button>
+        </div>
+        <select id="fetchedModelSelect" class="write-select" style="width:100%; margin-top:6px; display:none;" onchange="onSelectFetchedModel()"></select>
+        <div id="modelFetchStatus" style="font-size:11px; color:var(--text-sub); margin-top:4px;">
+          API 키를 입력한 뒤 [🔍 모델 불러오기]를 누르면 현재 호출 가능한 최신 Gemini 모델 ID 목록이 표시됩니다.
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">자동 리젠 주기 (상단 [⏱️ 자동] 버튼으로 켜고 끄기)</label>
+        <select id="cfgAutoSec" class="write-select" style="width:100%;">
+          <option value="60">1분마다 자동 리젠 (최대 5회 연속)</option>
+          <option value="120" selected>2분마다 자동 리젠 (최대 5회 연속)</option>
+          <option value="300">5분마다 자동 리젠 (최대 5회 연속)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label">카페 이름 & 분위기 커스텀</label>
+        <input type="text" id="cfgGalName" class="write-input" style="width:100%; margin-bottom:6px;" value="＊여성시대＊ 차분한 20대들의 알흠다운 공간" />
+        <textarea id="cfgGalVibe" class="comment-textarea" style="min-height:70px;"></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">내 기본 닉네임</label>
+        <input type="text" id="cfgUserNick" class="write-input" style="width:100%;" value="익명 여시" />
+      </div>
+
+      <button class="submit-btn" onclick="saveSettings()">설정 저장</button>
+
+      <div style="display:flex; gap:8px;">
+        <button class="vote-btn" style="flex:1;" onclick="exportBackupJson()">💾 데이터 백업</button>
+        <button class="vote-btn" style="flex:1;" onclick="document.getElementById('importFile').click()">📂 백업 불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackupJson(event)" />
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="vote-btn" style="flex:1;" onclick="removeDuplicatePosts()">🧹 중복 글 정리</button>
+        <button class="vote-btn" style="flex:1; color:var(--danger);" onclick="resetAllData()">데이터 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 알림 모달 -->
+  <div class="modal-backdrop" id="notifModal" style="display:none;" onclick="closeModalOnBg(event, 'notifModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>🔔 내 소식 알림</span>
+        <div>
+          <button class="back-btn" style="font-size:12px; color:var(--daum-red); margin-right:8px;" onclick="markAllNotifsRead()">모두 읽음</button>
+          <button class="back-btn" onclick="closeModal('notifModal')">✕</button>
+        </div>
+      </div>
+      <div id="notifList"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= PWA (웹앱 설치) 초기화 ================= */
+    (function setupPwa() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#ff5656"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="74" fill="#ffffff">여시</text></svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+      const manifestObj = {
+        name: "＊여성시대＊ 차분한 20대들의 알흠다운 공간",
+        short_name: "여성시대",
+        start_url: location.href.split("#")[0],
+        display: "standalone",
+        background_color: "#ffffff",
+        theme_color: "#ff5656",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestLink = document.getElementById("pwaManifest");
+      if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+
+    const STORAGE_KEY = "yeosi_cafe_sim_main";
+    const POSTS_PER_PAGE = 10;
+
+    const DEFAULT_SETTINGS = {
+      provider: "openrouter",
+      apiKey: "",
+      model: "google/gemini-3-flash-preview",
+      autoSec: 120,
+      galName: "＊여성시대＊ 차분한 20대들의 알흠다운 공간",
+      galVibe: "다음 카페 여성시대 특유의 따뜻하고 유쾌한 언니·친구 같은 반말체(~해, ~야, ~지, ~더라, ㅠㅠ, ㅋㅋㅋ, 헐, 대박). 회원들끼리 서로 '여시', '여시들', '글쓴여시'라고 부르며 폭풍 공감, 현실 조언, 재치 있는 드립이 오감. [질문/정보] 게시판에는 현직자·경험자 여시들이 등장해 여시 말투를 유지하면서도 정확한 팩트와 알찬 꿀팁을 다정하게 알려줌.",
+      userNick: "익명 여시",
+      darkMode: false
+    };
+
+    const INITIAL_POSTS = [
+      {
+        id: 1001,
+        category: "공지",
+        title: "＊여성시대＊ 게시판 이용 수칙 및 질문방 안내",
+        author: "여시지기",
+        grade: "카페지기",
+        isVip: true,
+        time: "공지",
+        views: 12480,
+        upvotes: 215,
+        isConcept: true,
+        content: "1. 여시들끼리 서로 존중하고 예쁜 말 쓰기!\n2. [질문/정보] 말머리로 궁금한 거 올리면 능력자 여시들이 팩트 위주로 친절하게 알려줘요.\n3. 닉네임을 누르면 1:1 쪽지를 보낼 수 있습니다.",
+        comments: [
+          { id: 1, author: "김여시", grade: "우수회원", text: "확인했습니다 여시지기님~~!", time: "12:01", replyTo: null },
+          { id: 2, author: "행복한쿼카", grade: "정회원", text: "질문방 여시들 진짜 척척박사라 맨날 도움받음 ㅠㅠ 최고야", time: "12:04", replyTo: null }
+        ]
+      },
+      {
+        id: 1002,
+        category: "자유게시판",
+        title: "여시들 나 방금 편의점 갔다가 전남친이랑 눈 마주쳤어 ㅠㅠ",
+        author: "퇴근하고싶은직장인",
+        grade: "우수회원",
+        isVip: true,
+        time: "19:42",
+        views: 1842,
+        upvotes: 48,
+        isConcept: true,
+        content: "퇴근하고 집 앞 편의점에서 1+1 불닭이랑 삼각김밥 고르고 있었거든?\n근데 문 열리면서 익숙한 목소리 들리길래 고개 들었더니 1년 전에 환승이별하고 잠수탄 구남친이 숙취해소제 두 병 들고 서 있는 거야 ㅋㅋㅋㅋ\n\n너무 당황해서 째려보지도 못하고 그냥 1+1 삼각김밥 꽉 쥐고 도망치듯 계산하고 나왔어 하... 내 꼴 그지같았는데 ㅠㅠ",
+        comments: [
+          { id: 11, author: "마라탕수혈중", grade: "정회원", text: "헐 여시 괜찮아?! 거기서 '어머 숙취해소제 두 병이나 사네~?' 하고 쿨하게 웃어줬어야지 ㅠㅠ", time: "19:43", replyTo: null },
+          { id: 12, author: "퇴근하고싶은직장인", grade: "우수회원", isOp: true, text: "그 순간에 머릿속이 새하얘져서 아무 생각도 안 나더라 ㅋㅋㅋ 내 꼴이 너무 후줄근해서 그게 제일 분해 ㅠㅠ", time: "19:44", replyTo: "마라탕수혈중" },
+          { id: 13, author: "현실자각타임", grade: "우수회원", text: "야 불닭이랑 삼각김밥 야무지게 챙겨 나온 게 어디야 ㅋㅋㅋ 전남친은 기억도 못 할걸 신경 쓰지 마 여시야!", time: "19:46", replyTo: null },
+          { id: 14, author: "딸기라떼좋아", grade: "정회원", text: "맞아맞아 오늘 불닭 맛있게 먹고 잊어버려 여시야 토닥토닥 ㅠㅠ", time: "19:47", replyTo: "퇴근하고싶은직장인" }
+        ]
+      }
+    ];
+
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      posts: [...INITIAL_POSTS],
+      notifs: [],
+      dms: {},
+      activeTab: "전체글",
+      currentPage: 1,
+      searchQuery: "",
+      view: "list",
+      currentPostId: null,
+      replyTarget: null,
+      currentDmNick: null,
+      nextPostId: 1004
+    };
+
+    let autoTimer = null;
+    let autoRunCount = 0;
+    let isBusy = false;
+
+    function pushNavState(navObj) {
+      try {
+        history.pushState(navObj, "", "");
+      } catch (_) {}
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const sModal = document.getElementById("settingsModal");
+      const nModal = document.getElementById("notifModal");
+      if (sModal && sModal.style.display === "flex") {
+        sModal.style.display = "none";
+        return;
+      }
+      if (nModal && nModal.style.display === "flex") {
+        nModal.style.display = "none";
+        return;
+      }
+
+      const nav = e.state;
+      if (!nav || nav.view === "list") {
+        goHome(false);
+      } else if (nav.view === "detail" && nav.postId) {
+        openPostDetail(nav.postId, false);
+      } else if (nav.view === "dmList") {
+        openDmList(false);
+      } else if (nav.view === "dmChat" && nav.nick) {
+        openDmChat(nav.nick, false);
+      } else if (nav.view === "write") {
+        openWriteView(false);
+      } else {
+        goHome(false);
+      }
+    });
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (raw) {
+          state.settings = {
+            ...DEFAULT_SETTINGS,
+            ...(raw.settings || {})
+          };
+
+          if (Array.isArray(raw.posts) && raw.posts.length > 0) {
+            const notices = raw.posts.filter((p) => p.category === "공지");
+            const normals = raw.posts.filter((p) => p.category !== "공지").sort((a, b) => b.id - a.id);
+            state.posts = [...notices, ...normals];
+            state.nextPostId = Math.max(1004, ...raw.posts.map((p) => Number(p.id) || 1000)) + 1;
+          }
+
+          state.notifs = (raw.notifs || []).slice(0, 50);
+          state.dms = raw.dms || {};
+        } else {
+          // 기존 디시 버전에서 API 키가 이미 저장되어 있다면 편의상 키/모델만 자동 연동
+          const dcRaw = JSON.parse(localStorage.getItem("dc_ai_sim_main") || "null");
+          if (dcRaw?.settings?.apiKey) {
+            state.settings.provider = dcRaw.settings.provider || "openrouter";
+            state.settings.apiKey = dcRaw.settings.apiKey;
+            state.settings.model = dcRaw.settings.model || "google/gemini-3-flash-preview";
+            saveState();
+          }
+        }
+      } catch (_) {}
+
+      if (state.settings.darkMode) {
+        document.body.classList.add("dark");
+      }
+      updateHeaderInfo();
+      updateBadges();
+      try {
+        history.replaceState({ view: "list" }, "", "");
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: state.settings,
+          posts: state.posts,
+          notifs: state.notifs,
+          dms: state.dms,
+          nextPostId: state.nextPostId
+        }));
+      } catch (_) {}
+      updateBadges();
+    }
+
+    function normalizeTitle(t) {
+      return String(t || "").replace(/\s+/g, "").replace(/[^\w가-힣]/g, "").toLowerCase();
+    }
+
+    function isDuplicateTitle(newTitle, existingPosts) {
+      const normNew = normalizeTitle(newTitle);
+      if (!normNew) return true;
+      return existingPosts.some((p) => {
+        const normOld = normalizeTitle(p.title);
+        if (!normOld) return false;
+        if (normNew === normOld) return true;
+        if (normNew.length >= 6 && normOld.length >= 6) {
+          if (normNew.includes(normOld) || normOld.includes(normNew)) return true;
+        }
+        return false;
+      });
+    }
+
+    function removeDuplicatePosts() {
+      const notices = state.posts.filter((p) => p.category === "공지");
+      const normals = state.posts.filter((p) => p.category !== "공지");
+      const ascending = [...normals].sort((a, b) => a.id - b.id);
+      const kept = [];
+      let removedCount = 0;
+
+      ascending.forEach((p) => {
+        if (p.isUserPost || !isDuplicateTitle(p.title, kept)) {
+          kept.push(p);
+        } else {
+          removedCount += 1;
+        }
+      });
+
+      const finalNormals = kept.sort((a, b) => b.id - a.id);
+      state.posts = [...notices, ...finalNormals];
+      saveState();
+      updateHeaderInfo();
+      closeModal("settingsModal");
+      goHome(true);
+      alert(removedCount > 0 ? `중복된 게시글 ${removedCount}개를 정리했어 여시!` : "정리할 중복 게시글이 없어!");
+    }
+
+    function exportBackupJson() {
+      const payload = JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        posts: state.posts,
+        notifs: state.notifs,
+        dms: state.dms,
+        nextPostId: state.nextPostId
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `yeosi_cafe_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          if (Array.isArray(data.posts)) state.posts = data.posts;
+          if (Array.isArray(data.notifs)) state.notifs = data.notifs;
+          if (data.dms) state.dms = data.dms;
+          if (data.nextPostId) state.nextPostId = data.nextPostId;
+          saveState();
+          updateHeaderInfo();
+          closeModal("settingsModal");
+          goHome(true);
+          alert("백업 데이터를 성공적으로 불러왔어!");
+        } catch (_) {
+          alert("올바른 백업 JSON 파일이 아니야.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function updateHeaderInfo() {
+      document.getElementById("galTitleDisplay").textContent = state.settings.galName;
+      const randVisit = 41200 + Math.floor(Math.random() * 1800);
+      document.getElementById("galSubDisplay").textContent = `회원수 864,210 · 오늘 방문 ${randVisit.toLocaleString()}`;
+
+      const hotCandidates = state.posts.filter((p) => p.category !== "공지");
+      if (hotCandidates.length > 0) {
+        const topPost = [...hotCandidates].sort((a, b) => (b.upvotes + b.comments.length) - (a.upvotes + a.comments.length))[0];
+        document.getElementById("hotBannerText").textContent = topPost.title;
+        document.getElementById("hotBannerText").dataset.postId = topPost.id;
+      }
+    }
+
+    function updateBadges() {
+      const unreadNotifs = state.notifs.filter((n) => !n.read).length;
+      const nBadge = document.getElementById("notifBadge");
+      if (unreadNotifs > 0) {
+        nBadge.style.display = "flex";
+        nBadge.textContent = unreadNotifs > 99 ? "99+" : unreadNotifs;
+      } else {
+        nBadge.style.display = "none";
+      }
+
+      const unreadDms = Object.values(state.dms).reduce((acc, list) => acc + list.filter((m) => m.unread).length, 0);
+      const dBadge = document.getElementById("dmBadge");
+      if (unreadDms > 0) {
+        dBadge.style.display = "flex";
+        dBadge.textContent = unreadDms;
+      } else {
+        dBadge.style.display = "none";
+      }
+    }
+
+    function toggleAutoRegen() {
+      const btn = document.getElementById("autoBtn");
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoRunCount = 0;
+        btn.classList.remove("auto-on");
+        btn.textContent = "⏱️ 자동";
+        return;
+      }
+
+      if (!state.settings.apiKey) {
+        alert("먼저 [⚙️ API] 버튼을 눌러 API 키를 입력해 줘!");
+        openModal("settingsModal");
+        return;
+      }
+
+      autoRunCount = 0;
+      const sec = Number(state.settings.autoSec) || 120;
+      btn.classList.add("auto-on");
+      btn.textContent = `⏱️ ${sec}s`;
+
+      autoTimer = setInterval(async () => {
+        if (isBusy) return;
+        autoRunCount += 1;
+        if (autoRunCount > 5) {
+          toggleAutoRegen();
+          showToast("비용 보호를 위해 자동 리젠(5회)이 일시정지됐어.");
+          setTimeout(hideToast, 3000);
+          return;
+        }
+
+        if (state.view === "detail" && state.currentPostId) {
+          const post = state.posts.find((p) => p.id === state.currentPostId);
+          if (post) await generateAiRepliesForPost(post, "시간이 지나 여시들이 새 댓글을 남김", true);
+        } else {
+          await refreshGalleryPosts(true);
+        }
+      }, sec * 1000);
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function randomYeosiNick() {
+      const pool = [
+        "행복한쿼카", "아아수혈시급", "퇴사꿈나무", "고양이발바닥", "마라엽떡필수",
+        "달콤한복숭아", "주말만기다려", "초코라떼중독", "부자될여시", "잠만보여시",
+        "맑은하늘아래", "소소한행복", "카페인충전중", "배고픈직장인", "행운의클로버"
+      ];
+      return pool[Math.floor(Math.random() * pool.length)] + (Math.random() < 0.35 ? randInt(1, 99) : "");
+    }
+
+    function randomGrade() {
+      return Math.random() < 0.35 ? "우수회원" : "정회원";
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("loadingToast");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function hideToast() {
+      document.getElementById("loadingToast").style.display = "none";
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(id)?.classList.add("active");
+    }
+
+    function goHome(pushHistory = true) {
+      state.view = "list";
+      state.currentPostId = null;
+      state.replyTarget = null;
+      setActiveNav("nav-list");
+      if (pushHistory) pushNavState({ view: "list" });
+      render();
+    }
+
+    function openHotPost() {
+      const pid = Number(document.getElementById("hotBannerText").dataset.postId);
+      if (pid) openPostDetail(pid, true);
+    }
+
+    function openPostDetail(postId, pushHistory = true) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+      post.views += 1;
+      post.hasNewActivity = false;
+      state.view = "detail";
+      state.currentPostId = postId;
+      state.replyTarget = null;
+      if (pushHistory) pushNavState({ view: "detail", postId });
+      saveState();
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function openWriteView(pushHistory = true) {
+      state.view = "write";
+      setActiveNav("nav-write");
+      if (pushHistory) pushNavState({ view: "write" });
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function openDmList(pushHistory = true) {
+      state.view = "dmList";
+      setActiveNav("nav-dm");
+      if (pushHistory) pushNavState({ view: "dmList" });
+      render();
+    }
+
+    function openDmChat(nick, pushHistory = true) {
+      if (!nick || nick === state.settings.userNick) return;
+      if (!state.dms[nick]) {
+        state.dms[nick] = [];
+      }
+      state.dms[nick].forEach((m) => (m.unread = false));
+      state.currentDmNick = nick;
+      state.view = "dmChat";
+      setActiveNav("nav-dm");
+      if (pushHistory) pushNavState({ view: "dmChat", nick });
+      saveState();
+      render();
+    }
+
+    function deleteDmThread(nick) {
+      if (!confirm(`"${nick}" 여시와의 쪽지 대화를 삭제할까?`)) return;
+      delete state.dms[nick];
+      saveState();
+      render();
+    }
+
+    function deletePost(postId) {
+      if (!confirm("이 게시글을 삭제할까?")) return;
+      state.posts = state.posts.filter((p) => p.id !== postId);
+      saveState();
+      goHome(true);
+    }
+
+    function deleteComment(postId, commentId) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+      if (!confirm("이 댓글을 삭제할까?")) return;
+      post.comments = post.comments.filter((c) => c.id !== commentId);
+      saveState();
+      render();
+    }
+
+    function toggleDarkMode() {
+      state.settings.darkMode = !state.settings.darkMode;
+      document.body.classList.toggle("dark", state.settings.darkMode);
+      saveState();
+    }
+
+    function openModal(id) {
+      if (id === "settingsModal") {
+        document.getElementById("cfgProvider").value = state.settings.provider;
+        document.getElementById("cfgApiKey").value = state.settings.apiKey;
+        document.getElementById("cfgModel").value = state.settings.model;
+        document.getElementById("cfgAutoSec").value = String(state.settings.autoSec || 120);
+        document.getElementById("cfgGalName").value = state.settings.galName;
+        document.getElementById("cfgGalVibe").value = state.settings.galVibe;
+        document.getElementById("cfgUserNick").value = state.settings.userNick;
+        document.getElementById("fetchedModelSelect").style.display = "none";
+      } else if (id === "notifModal") {
+        renderNotifList();
+      }
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function onProviderChange() {
+      document.getElementById("fetchedModelSelect").style.display = "none";
+      document.getElementById("modelFetchStatus").textContent = "제공자가 변경되었어. [🔍 모델 불러오기]를 눌러 최신 목록을 확인해 봐!";
+    }
+
+    async function fetchAvailableGeminiModels() {
+      const provider = document.getElementById("cfgProvider").value;
+      const apiKey = document.getElementById("cfgApiKey").value.trim();
+      const btn = document.getElementById("fetchModelsBtn");
+      const sel = document.getElementById("fetchedModelSelect");
+      const statusEl = document.getElementById("modelFetchStatus");
+
+      btn.disabled = true;
+      btn.textContent = "조회 중...";
+      statusEl.textContent = "서버에서 사용 가능한 Gemini 모델 목록을 가져오는 중...";
+
+      try {
+        let geminiModels = [];
+        if (provider === "openrouter") {
+          const res = await fetch("https://openrouter.ai/api/v1/models", {
+            headers: apiKey ? { "Authorization": `Bearer ${apiKey}` } : {}
+          });
+          if (!res.ok) throw new Error(`모델 목록 조회 실패 (${res.status})`);
+          const data = await res.json();
+          geminiModels = (data.data || [])
+            .filter((m) => m.id && m.id.toLowerCase().includes("gemini"))
+            .map((m) => ({
+              id: m.id,
+              label: `${m.id}${m.name ? ` (${m.name})` : ""}`
+            }));
+        } else {
+          if (!apiKey) {
+            alert("Google AI Studio API 키를 먼저 입력해 줘!");
+            return;
+          }
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+          if (!res.ok) throw new Error(`AI Studio 목록 조회 실패 (${res.status})`);
+          const data = await res.json();
+          geminiModels = (data.models || [])
+            .filter((m) => m.name && m.name.toLowerCase().includes("gemini") && (m.supportedGenerationMethods || []).includes("generateContent"))
+            .map((m) => {
+              const cleanId = m.name.replace(/^models\//, "");
+              return { id: cleanId, label: `${cleanId}${m.displayName ? ` (${m.displayName})` : ""}` };
+            });
+        }
+
+        geminiModels.sort((a, b) => {
+          const aFlash = a.id.includes("flash") ? 0 : 1;
+          const bFlash = b.id.includes("flash") ? 0 : 1;
+          if (aFlash !== bFlash) return aFlash - bFlash;
+          return b.id.localeCompare(a.id);
+        });
+
+        if (geminiModels.length === 0) {
+          statusEl.textContent = "조회된 Gemini 모델이 없어. API 키를 확인해 줘!";
+          return;
+        }
+
+        sel.innerHTML = `<option value="">-- 사용할 모델 선택 (${geminiModels.length}개 검색됨) --</option>` +
+          geminiModels.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.label)}</option>`).join("");
+        sel.style.display = "block";
+        statusEl.textContent = `총 ${geminiModels.length}개의 실제 호출 가능한 Gemini 모델을 찾았어. 아래에서 선택해 줘!`;
+      } catch (e) {
+        statusEl.textContent = `오류: ${e.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 모델 불러오기";
+      }
+    }
+
+    function onSelectFetchedModel() {
+      const val = document.getElementById("fetchedModelSelect").value;
+      if (val) {
+        document.getElementById("cfgModel").value = val;
+      }
+    }
+
+    function saveSettings() {
+      state.settings.provider = document.getElementById("cfgProvider").value;
+      state.settings.apiKey = document.getElementById("cfgApiKey").value.trim();
+      state.settings.model = document.getElementById("cfgModel").value.trim() || "google/gemini-3-flash-preview";
+      state.settings.autoSec = Number(document.getElementById("cfgAutoSec").value) || 120;
+      state.settings.galName = document.getElementById("cfgGalName").value.trim() || DEFAULT_SETTINGS.galName;
+      state.settings.galVibe = document.getElementById("cfgGalVibe").value.trim() || DEFAULT_SETTINGS.galVibe;
+      state.settings.userNick = document.getElementById("cfgUserNick").value.trim() || "익명 여시";
+      saveState();
+      updateHeaderInfo();
+      closeModal("settingsModal");
+      render();
+    }
+
+    function resetAllData() {
+      if (!confirm("모든 게시글, 댓글, 쪽지 내역을 초기 상태로 되돌릴까?")) return;
+      state.posts = JSON.parse(JSON.stringify(INITIAL_POSTS));
+      state.notifs = [];
+      state.dms = {};
+      state.nextPostId = 1004;
+      state.currentPage = 1;
+      saveState();
+      closeModal("settingsModal");
+      goHome(true);
+    }
+
+    function renderNotifList() {
+      const box = document.getElementById("notifList");
+      if (state.notifs.length === 0) {
+        box.innerHTML = `<div class="empty-box">아직 도착한 알림이 없어 여시!</div>`;
+        return;
+      }
+      box.innerHTML = state.notifs.map((n, idx) => `
+        <div class="post-item" style="background:${n.read ? 'transparent' : 'var(--badge-bg)'};" onclick="onClickNotif(${idx})">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13px; font-weight:700;">${escapeHtml(n.message)}</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-top:3px;">${n.time} · ${escapeHtml(n.postTitle || "쪽지함")}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function onClickNotif(idx) {
+      const n = state.notifs[idx];
+      if (!n) return;
+      n.read = true;
+      saveState();
+      closeModal("notifModal");
+      if (n.dmNick) {
+        openDmChat(n.dmNick, true);
+      } else if (n.postId) {
+        openPostDetail(n.postId, true);
+      }
+    }
+
+    function markAllNotifsRead() {
+      state.notifs.forEach((n) => (n.read = true));
+      saveState();
+      renderNotifList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function sanitizeAiAuthor(rawAuthor, postAuthor) {
+      let a = (rawAuthor || "").trim() || randomYeosiNick();
+      const uNick = state.settings.userNick;
+      if (a === postAuthor || a === uNick) {
+        a = randomYeosiNick();
+      }
+      return a;
+    }
+
+    function isUserInvolvedPost(post) {
+      if (!post) return false;
+      if (post.isUserPost) return true;
+      return Array.isArray(post.comments) && post.comments.some((c) => c.isMine);
+    }
+
+    /* ================= LLM API 호출 ================= */
+    async function callLLM(systemPrompt, userPrompt, maxTokens = 4096) {
+      const { provider, apiKey, model } = state.settings;
+      if (!apiKey) {
+        alert("우측 상단 [⚙️ API] 버튼을 눌러 OpenRouter 또는 Google AI Studio API 키를 먼저 입력해 줘!");
+        openModal("settingsModal");
+        throw new Error("NO_API_KEY");
+      }
+
+      if (provider === "gemini") {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.95,
+              maxOutputTokens: Math.max(maxTokens, 4096),
+              responseMimeType: "application/json",
+              thinkingConfig: { thinkingBudget: 0 }
+            }
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Gemini API 오류 (${res.status}): ${errText}`);
+        }
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        return safeParseJson(text);
+      } else {
+        const basePayload = {
+          model,
+          temperature: 0.95,
+          max_tokens: Math.max(maxTokens, 4096),
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
+          ]
+        };
+
+        let res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            ...basePayload,
+            reasoning: { effort: "minimal", exclude: true }
+          })
+        });
+
+        if (!res.ok && res.status === 400) {
+          res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`
+            },
+            body: JSON.stringify(basePayload)
+          });
+        }
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`OpenRouter API 오류 (${res.status}): ${errText}`);
+        }
+        const data = await res.json();
+        const text = data.choices?.[0]?.message?.content || "{}";
+        return safeParseJson(text);
+      }
+    }
+
+    function safeParseJson(raw) {
+      let cleaned = String(raw || "")
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/```\s*$/i, "")
+        .trim();
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const firstBrace = cleaned.indexOf("{");
+        if (firstBrace !== -1) cleaned = cleaned.slice(firstBrace);
+        cleaned = cleaned.replace(/,\s*$/, "");
+
+        let inString = false;
+        let escape = false;
+        const stack = [];
+        for (let i = 0; i < cleaned.length; i++) {
+          const ch = cleaned[i];
+          if (escape) { escape = false; continue; }
+          if (ch === "\\") { escape = true; continue; }
+          if (ch === '"') { inString = !inString; continue; }
+          if (!inString) {
+            if (ch === "{") stack.push("}");
+            else if (ch === "[") stack.push("]");
+            else if (ch === "}" || ch === "]") stack.pop();
+          }
+        }
+        if (inString) cleaned += '"';
+        cleaned = cleaned.replace(/,\s*$/, "");
+        while (stack.length > 0) cleaned += stack.pop();
+
+        try {
+          return JSON.parse(cleaned);
+        } catch (e2) {
+          return {};
+        }
+      }
+    }
+
+    /* ================= AI 액션 1: 카페 새로고침 ================= */
+    async function refreshGalleryPosts(isAuto = false) {
+      if (isBusy) return;
+      isBusy = true;
+      showToast(isAuto ? "⏱️ 여시들 새 글 올라오는 중..." : "게시판 새로고침 중...");
+      try {
+        const normalPosts = state.posts.filter((p) => p.category !== "공지");
+        const bannedTitles = normalPosts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
+
+        const shuffledOld = [...normalPosts].sort(() => Math.random() - 0.5).slice(0, 8);
+        const oldCandidates = shuffledOld
+          .map((p) => `ID:${p.id} | [${p.category}] "${p.title}" (작성여시:${p.author}${p.isUserPost ? ", 유저작성글" : ""}, 댓글:${p.comments.length}개)`)
+          .join("\n");
+
+        const newPostCount = isAuto ? randInt(0, 2) : randInt(1, 3);
+        const lateCommentCount = normalPosts.length > 0 ? randInt(1, 4) : 0;
+
+        const topicSeeds = [
+          "직장 상사/회사 생활 하소연", "야식/배달음식/디저트 맛집 추천", "화장품/올리브영 세일/뷰티 꿀템",
+          "연애/썸/결혼/남친 고민 상담", "다이어트/필라테스/건강 루틴", "적금/청약/신용카드/재테크 꿀팁 질문",
+          "드라마/예능/유튜브/아이돌 쩌리글", "출퇴근길/지하철/일상 소소한 썰", "국내여행/호캉스/카페 추천", "반려동물/자취 꿀팁"
+        ].sort(() => Math.random() - 0.5).slice(0, 3).join(", ");
+
+        const rollDm = Math.random();
+        const userInvolvedPosts = normalPosts.filter(isUserInvolvedPost);
+        let dmDirective = "이번 턴에는 쪽지(lateDm)를 보내지 마라. lateDm은 반드시 null로 출력하라.";
+
+        if (rollDm < 0.10 && userInvolvedPosts.length > 0) {
+          const pick = userInvolvedPosts[Math.floor(Math.random() * userInvolvedPosts.length)];
+          dmDirective = `이번 턴에는 낮은 확률로 비밀 쪽지(lateDm)가 1개 온다! 대상 글 ID:${pick.id} ("${pick.title}"). 공개 댓글로 달기 조심스러운 병원/시술 정보 문의, 거래/나눔 문의, 또는 사적인 응원을 여시 말투로 짧게 보내라.`;
+        }
+
+        const unansweredDms = Object.entries(state.dms).filter(([_, msgs]) => msgs.length > 0 && msgs[msgs.length - 1].from === "them");
+        let nudgeDirective = "nudgeDm은 null로 출력하라.";
+        if (unansweredDms.length > 0 && Math.random() < 0.15) {
+          const [nNick, nMsgs] = unansweredDms[Math.floor(Math.random() * unansweredDms.length)];
+          const lastMsg = nMsgs[nMsgs.length - 1].text;
+          nudgeDirective = `유저가 답장하지 않은 기존 쪽지 상대 "${nNick}"(이전 메시지: "${lastMsg}")가 "여시야 혹시 바빠?? ㅠㅠ", "천천히 확인해 여시야!" 식으로 다정하게 추가 쪽지(nudgeDm)를 보낸다.`;
+        }
+
+        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 살아있는 커뮤니티 시뮬레이터다.
+분위기: ${state.settings.galVibe}
+
+핵심 규칙:
+1. 반드시 순수 JSON만 출력하라.
+2. [중복 절대 금지] 아래 '이미 올라온 글 제목 목록'과 똑같거나 비슷한 주제·제목의 새 글을 절대 만들지 마라! 완전히 새로운 소재로 창작하라.
+3. 회원 닉네임은 감성적이거나 재치 있는 한국 여성 커뮤니티 닉네임(예: 퇴근하고싶은직장인, 행복한쿼카, 아아수혈시급, 마라엽떡필수 등)을 사용하고, 절대로 디시인사이드식 'ㅇㅇ(IP)'를 쓰지 마라!
+4. 말투는 여성시대 특유의 친근한 반말체(~했어, ~야, ~지, ~더라, ㅠㅠ, ㅋㅋㅋ, 헐, 대박)와 '여시', '여시들', '글쓴여시' 호칭을 자연스럽게 사용하라.
+5. "질문/정보" 글에는 해당 분야 현직자나 경험자 여시가 나타나 여시 말투로 다정하게 정확한 현실 꿀팁과 팩트를 알려주어라.
+6. 기존 글에 댓글(lateComments)을 달 때는 절대 그 글의 작성자(작성여시)를 사칭하지 마라.
+
+출력 JSON 스키마:
+{
+  "newPosts": [
+    {
+      "category": "자유게시판 | 쩌리쩌리 | 질문/정보",
+      "title": "완전히 새로운 글 제목",
+      "author": "여시닉네임",
+      "grade": "정회원 | 우수회원",
+      "content": "본문 내용 (1~5줄 다양하게)",
+      "upvotes": 0~45,
+      "comments": [
+        { "author": "댓글여시닉", "grade": "정회원 | 우수회원", "text": "댓글내용", "replyTo": null 또는 "원댓글닉" }
+      ]
+    }
+  ],
+  "lateComments": [
+    {
+      "postId": 기존글ID숫자,
+      "author": "댓글단여시닉",
+      "grade": "정회원 | 우수회원",
+      "text": "댓글 또는 대댓글 내용",
+      "replyTo": null 또는 "기존댓글닉네임"
+    }
+  ],
+  "lateDm": null 또는 { "author": "쪽지보낸여시닉", "message": "쪽지 내용" },
+  "nudgeDm": null 또는 { "nick": "기존쪽지상대닉", "message": "추가 메시지" }
+}`;
+
+        const userPrompt = `[이미 올라온 글 제목 목록 - 절대 베끼거나 비슷한 글 쓰지 말 것!]
+${bannedTitles || "(없음)"}
+
+[추천 랜덤 소재 키워드]
+${topicSeeds}
+
+[기존 게시글 목록 (lateComments 대상)]
+${oldCandidates || "(없음)"}
+
+이번 리젠 지시:
+1) 위 기존 제목들과 전혀 다른 완전히 새로운 주제의 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 개수는 0~4개 사이로 불규칙하게 배정)
+2) 기존 게시글 목록 중 무작위 글들에 뒤늦게 달린 댓글/대댓글(lateComments) 총 ${lateCommentCount}개 생성
+3) ${dmDirective}
+4) ${nudgeDirective}`;
+
+        const result = await callLLM(sysPrompt, userPrompt, 4096);
+        const newPosts = Array.isArray(result.newPosts) ? result.newPosts : [];
+        const lateComments = Array.isArray(result.lateComments) ? result.lateComments : [];
+        const tStr = nowTimeStr();
+
+        const notices = state.posts.filter((p) => p.category === "공지");
+        const normals = state.posts.filter((p) => p.category !== "공지");
+
+        lateComments.forEach((lc, idx) => {
+          const target = normals.find((p) => p.id === Number(lc.postId));
+          if (!target) return;
+          const cAuthor = sanitizeAiAuthor(lc.author, target.author);
+          target.comments.push({
+            id: Date.now() + 500 + idx,
+            author: cAuthor,
+            grade: lc.grade || randomGrade(),
+            isOp: false,
+            isMine: false,
+            text: lc.text || "",
+            time: tStr,
+            replyTo: lc.replyTo || null
+          });
+          target.views += randInt(6, 35);
+          target.hasNewActivity = true;
+
+          if (target.isUserPost || (lc.replyTo && (lc.replyTo === target.author || lc.replyTo === state.settings.userNick))) {
+            state.notifs.unshift({
+              message: `💬 ${cAuthor} 여시: "${(lc.text || "").slice(0, 24)}..."`,
+              postId: target.id,
+              postTitle: target.title,
+              time: tStr,
+              read: false
+            });
+          }
+        });
+
+        newPosts.reverse().forEach((np) => {
+          if (!np.title || isDuplicateTitle(np.title, normals)) return;
+          const pid = state.nextPostId++;
+          const postAuthor = np.author || randomYeosiNick();
+          const upvotes = Number(np.upvotes) || randInt(0, 20);
+          normals.unshift({
+            id: pid,
+            category: ["자유게시판", "쩌리쩌리", "질문/정보"].includes(np.category) ? np.category : "자유게시판",
+            title: np.title,
+            author: postAuthor,
+            grade: np.grade || randomGrade(),
+            isVip: np.grade === "우수회원",
+            time: tStr,
+            views: randInt(15, 180),
+            upvotes,
+            isConcept: upvotes >= 15,
+            hasNewActivity: true,
+            content: np.content || "",
+            comments: (np.comments || []).map((c, i) => ({
+              id: Date.now() + i + Math.floor(Math.random() * 1000),
+              author: sanitizeAiAuthor(c.author, postAuthor),
+              grade: c.grade || randomGrade(),
+              text: c.text || "",
+              time: tStr,
+              replyTo: c.replyTo || null
+            }))
+          });
+        });
+
+        if (rollDm < 0.10 && result.lateDm && result.lateDm.author && result.lateDm.message) {
+          const sender = sanitizeAiAuthor(result.lateDm.author, "");
+          if (!state.dms[sender]) state.dms[sender] = [];
+          state.dms[sender].push({
+            from: "them",
+            text: result.lateDm.message,
+            time: tStr,
+            unread: true
+          });
+          state.notifs.unshift({
+            message: `💌 ${sender} 여시에게서 쪽지가 도착했어!`,
+            dmNick: sender,
+            postTitle: "1:1 쪽지함",
+            time: tStr,
+            read: false
+          });
+        }
+
+        if (result.nudgeDm && result.nudgeDm.nick && result.nudgeDm.message && state.dms[result.nudgeDm.nick]) {
+          const nNick = result.nudgeDm.nick;
+          state.dms[nNick].push({
+            from: "them",
+            text: result.nudgeDm.message,
+            time: tStr,
+            unread: true
+          });
+          state.notifs.unshift({
+            message: `💌 ${nNick} 여시: "${result.nudgeDm.message.slice(0, 22)}..."`,
+            dmNick: nNick,
+            postTitle: "1:1 쪽지함",
+            time: tStr,
+            read: false
+          });
+        }
+
+        state.posts = [...notices, ...normals];
+        state.currentPage = 1;
+        saveState();
+        updateHeaderInfo();
+        if (!isAuto && state.view !== "list") goHome(true);
+        else render();
+      } catch (e) {
+        if (!isAuto && e.message !== "NO_API_KEY") alert(e.message);
+      } finally {
+        isBusy = false;
+        hideToast();
+      }
+    }
+
+    /* ================= AI 액션 2: 글 상세 반응 + 바깥 게시판 랜덤 이벤트 ================= */
+    async function generateAiRepliesForPost(post, triggerContext = "", isAuto = false) {
+      if (isBusy) return;
+      isBusy = true;
+      showToast(isAuto ? "⏱️ 여시들 댓글 달리는 중..." : "여시들 댓글 불러오는 중...");
+      try {
+        const isInfo = post.category === "질문/정보";
+        const commentLog = post.comments.slice(-10).map((c) => `${c.author}${c.replyTo ? ` -> @${c.replyTo}` : ""}: ${c.text}`).join("\n");
+        const existingCommenters = [...new Set(post.comments.map((c) => c.author).filter((a) => a !== post.author))];
+        const canSendDm = isUserInvolvedPost(post) && Math.random() < 0.15;
+
+        const normalPosts = state.posts.filter((p) => p.category !== "공지");
+        const bannedTitles = normalPosts.slice(0, 12).map((p) => `- ${p.title}`).join("\n");
+        const otherPosts = normalPosts
+          .filter((p) => p.id !== post.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 5)
+          .map((p) => `ID:${p.id} | [${p.category}] "${p.title}" (작성자:${p.author})`)
+          .join("\n");
+
+        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 살아있는 커뮤니티 시뮬레이터다.
+분위기: ${state.settings.galVibe}
+
+절대 금지 규칙:
+- 게시글 작성자 "${post.author}" 또는 유저 닉네임 "${state.settings.userNick}" 명의의 댓글/대댓글은 절대 생성하지 마라! 사칭 절대 금지!
+- 디시인사이드식 'ㅇㅇ(IP)' 닉네임을 절대 쓰지 마라.
+- 새 글(newGalleryPost)을 만들 때는 반드시 기존 글 제목 목록과 전혀 다른 새로운 주제로 작성하라!
+
+리얼리즘 규칙:
+1. 반드시 순수 JSON만 출력하라.
+2. [대댓글 분산 규칙] 유저 댓글에만 대댓글을 몰빵하지 마라! 기존 댓글 작성자 여시들(${existingCommenters.join(", ") || "다른 여시들"})끼리 서로 대댓글(replyTo)로 공감하거나 수다 떠는 반응을 절반 이상 섞어라.
+3. ${isInfo
+  ? `[질문/정보] 게시글이다. 여시 특유의 다정한 반말체(~해, ~야, ~지)를 유지하되, 사실 정보·수치·원리·방법은 지어내지 말고 정확한 현실 꿀팁을 제공하라.`
+  : `[${post.category}] 게시글이다. 폭풍 공감, 토닥토닥 위로, 유쾌한 드립과 현실 조언이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개를 만들어라.`}
+4. [바깥 게시판 랜덤 동시 이벤트]
+   - "otherPostComments": 다른 게시글 목록 중 무작위 글에 달리는 새 댓글 ${randInt(0, 2)}개
+   - "newGalleryPost": ${Math.random() < 0.4 ? "기존 제목과 전혀 다른 완전히 새로운 글 1개" : "null"}
+   - "dmInvite": ${canSendDm
+     ? `공개 댓글로 쓰기 조심스러운 내용(병원/시술 정보, 거래/나눔, 사적 응원 등)이 필요할 때만 1:1 쪽지를 1개 보내라. 평범한 반응이면 null로 두어라.`
+     : `dmInvite는 반드시 null로 출력하라!`}
+
+출력 JSON 스키마:
+{
+  "upvotesDelta": 0~15,
+  "comments": [
+    { "author": "제3자여시닉", "grade": "정회원 | 우수회원", "text": "댓글내용", "replyTo": null 또는 "대상닉" }
+  ],
+  "otherPostComments": [
+    { "postId": 다른글ID숫자, "author": "여시닉네임", "grade": "정회원 | 우수회원", "text": "다른글댓글", "replyTo": null }
+  ],
+  "newGalleryPost": null 또는 {
+    "category": "자유게시판 | 쩌리쩌리 | 질문/정보",
+    "title": "완전히 새로운 글 제목",
+    "author": "새 글 작성 여시",
+    "grade": "정회원 | 우수회원",
+    "content": "본문 2~3줄",
+    "firstComment": { "author": "첫댓글여시닉", "text": "첫댓글내용" }
+  },
+  "dmInvite": null 또는 { "author": "쪽지보낸여시닉", "message": "쪽지 첫 메시지" }
+}`;
+
+        const userPrompt = `[현재 보고 있는 글]
+게시판: ${post.category}
+제목: ${post.title}
+글쓴여시(사칭 금지): ${post.author}
+본문:
+${post.content}
+
+최근 댓글:
+${commentLog || "(아직 없음)"}
+
+상황: ${triggerContext || "새 반응 요청"}
+
+[바깥 게시판의 다른 글 목록]
+${otherPosts || "(없음)"}
+
+[중복 금지 기존 제목 목록]
+${bannedTitles}
+
+JSON으로 생성해 줘.`;
+
+        const result = await callLLM(sysPrompt, userPrompt, 4096);
+        const tStr = nowTimeStr();
+
+        const delta = Number(result.upvotesDelta) || 0;
+        post.upvotes += delta;
+        post.views += randInt(12, 55);
+        if (post.upvotes >= 15) post.isConcept = true;
+
+        const added = Array.isArray(result.comments) ? result.comments : [];
+        added.forEach((c, idx) => {
+          const cAuthor = sanitizeAiAuthor(c.author, post.author);
+          post.comments.push({
+            id: Date.now() + idx + Math.floor(Math.random() * 1000),
+            author: cAuthor,
+            grade: c.grade || randomGrade(),
+            isOp: false,
+            isMine: false,
+            text: c.text || "",
+            time: tStr,
+            replyTo: c.replyTo || null
+          });
+
+          if (post.isUserPost || (c.replyTo && (c.replyTo === post.author || c.replyTo === state.settings.userNick))) {
+            state.notifs.unshift({
+              message: `${cAuthor} 여시가 댓글을 남겼어: "${(c.text || "").slice(0, 24)}..."`,
+              postId: post.id,
+              postTitle: post.title,
+              time: tStr,
+              read: false
+            });
+          }
+        });
+
+        const otherComments = Array.isArray(result.otherPostComments) ? result.otherPostComments : [];
+        otherComments.forEach((oc, idx) => {
+          const target = state.posts.find((p) => p.id === Number(oc.postId) && p.id !== post.id);
+          if (!target) return;
+          const oAuthor = sanitizeAiAuthor(oc.author, target.author);
+          target.comments.push({
+            id: Date.now() + 800 + idx,
+            author: oAuthor,
+            grade: oc.grade || randomGrade(),
+            isOp: false,
+            isMine: false,
+            text: oc.text || "",
+            time: tStr,
+            replyTo: oc.replyTo || null
+          });
+          target.views += randInt(6, 30);
+          target.hasNewActivity = true;
+
+          if (target.isUserPost) {
+            state.notifs.unshift({
+              message: `💬 [내 글 반응] ${oAuthor} 여시: "${(oc.text || "").slice(0, 22)}..."`,
+              postId: target.id,
+              postTitle: target.title,
+              time: tStr,
+              read: false
+            });
+          }
+        });
+
+        if (result.newGalleryPost && result.newGalleryPost.title && !isDuplicateTitle(result.newGalleryPost.title, normalPosts)) {
+          const np = result.newGalleryPost;
+          const pid = state.nextPostId++;
+          const npAuthor = np.author || randomYeosiNick();
+          const newObj = {
+            id: pid,
+            category: ["자유게시판", "쩌리쩌리", "질문/정보"].includes(np.category) ? np.category : "자유게시판",
+            title: np.title,
+            author: npAuthor,
+            grade: np.grade || randomGrade(),
+            isVip: np.grade === "우수회원",
+            time: tStr,
+            views: randInt(10, 75),
+            upvotes: randInt(1, 10),
+            isConcept: false,
+            hasNewActivity: true,
+            content: np.content || "",
+            comments: np.firstComment && np.firstComment.text ? [{
+              id: Date.now() + 999,
+              author: sanitizeAiAuthor(np.firstComment.author, npAuthor),
+              grade: "정회원",
+              text: np.firstComment.text,
+              time: tStr,
+              replyTo: null
+            }] : []
+          };
+          const notices = state.posts.filter((p) => p.category === "공지");
+          const normals = state.posts.filter((p) => p.category !== "공지");
+          state.posts = [...notices, newObj, ...normals];
+        }
+
+        if (canSendDm && result.dmInvite && result.dmInvite.author && result.dmInvite.message) {
+          const sender = sanitizeAiAuthor(result.dmInvite.author, post.author);
+          if (!state.dms[sender]) state.dms[sender] = [];
+          state.dms[sender].push({
+            from: "them",
+            text: result.dmInvite.message,
+            time: tStr,
+            unread: true
+          });
+          state.notifs.unshift({
+            message: `💌 ${sender} 여시에게서 쪽지가 도착했어!`,
+            dmNick: sender,
+            postTitle: "1:1 쪽지함",
+            time: tStr,
+            read: false
+          });
+        }
+
+        saveState();
+        updateHeaderInfo();
+        render();
+      } catch (e) {
+        if (!isAuto && e.message !== "NO_API_KEY") alert(e.message);
+      } finally {
+        isBusy = false;
+        hideToast();
+      }
+    }
+
+    /* ================= AI 액션 3: 1:1 쪽지 답장 ================= */
+    async function sendDmMessage() {
+      const input = document.getElementById("dmInput");
+      const text = (input?.value || "").trim();
+      const targetNick = state.currentDmNick;
+      if (!text || !targetNick) return;
+
+      const tStr = nowTimeStr();
+      if (!state.dms[targetNick]) state.dms[targetNick] = [];
+      state.dms[targetNick].push({ from: "me", text, time: tStr, unread: false });
+      input.value = "";
+      saveState();
+      render();
+
+      showToast(`${targetNick} 여시가 쪽지 작성 중...`);
+      try {
+        const history = state.dms[targetNick].slice(-10).map((m) => `${m.from === "me" ? "상대방(유저 여시)" : targetNick}: ${m.text}`).join("\n");
+
+        const relatedTraces = [];
+        state.posts.forEach((p) => {
+          if (p.author === targetNick) {
+            relatedTraces.push(`- ${targetNick}가 쓴 글: [${p.category}] "${p.title}" (${p.content.slice(0, 50)})`);
+          }
+          p.comments.forEach((c) => {
+            if (c.author === targetNick) {
+              relatedTraces.push(`- "${p.title}" 글에 ${targetNick}가 단 댓글: "${c.text}"`);
+            }
+          });
+        });
+
+        const sysPrompt = `너는 다음 카페 여성시대(${state.settings.galName})의 회원 "${targetNick}"이다.
+지금 1:1 쪽지(DM)로 대화 중이다. 여시 특유의 다정하고 친근한 반말체(~해, ~야, ~지, ㅠㅠ, ㅋㅋㅋ)와 '여시' 호칭을 유지해 자연스럽게 답장하라.
+JSON만 출력: { "reply": "답장 텍스트" }`;
+
+        const res = await callLLM(
+          sysPrompt,
+          `[게시판 활동 맥락]\n${relatedTraces.slice(-4).join("\n") || "(일반 여시 회원)"}\n\n[최근 쪽지 내역]\n${history}\n\n"${targetNick}"의 다음 답장을 1~2문장으로 작성해 줘.`,
+          1024
+        );
+        if (res.reply) {
+          state.dms[targetNick].push({
+            from: "them",
+            text: res.reply,
+            time: nowTimeStr(),
+            unread: state.view !== "dmChat" || state.currentDmNick !== targetNick
+          });
+          saveState();
+          render();
+        }
+      } catch (e) {
+        if (e.message !== "NO_API_KEY") alert(e.message);
+      } finally {
+        hideToast();
+      }
+    }
+
+    /* ================= 유저 글쓰기 / 댓글 등록 ================= */
+    async function submitNewPost() {
+      const category = document.getElementById("writeCategory").value;
+      const nickInput = document.getElementById("writeNick").value.trim() || state.settings.userNick;
+      const title = document.getElementById("writeTitle").value.trim();
+      const content = document.getElementById("writeContent").value.trim();
+
+      if (!title || !content) {
+        alert("제목과 내용을 모두 입력해 줘 여시!");
+        return;
+      }
+
+      const newPost = {
+        id: state.nextPostId++,
+        category,
+        title,
+        author: nickInput,
+        grade: "우수회원",
+        isVip: true,
+        isUserPost: true,
+        time: nowTimeStr(),
+        views: 1,
+        upvotes: 1,
+        isConcept: false,
+        content,
+        comments: []
+      };
+
+      const notices = state.posts.filter((p) => p.category === "공지");
+      const normals = state.posts.filter((p) => p.category !== "공지");
+      state.posts = [...notices, newPost, ...normals];
+      state.currentPage = 1;
+      saveState();
+
+      openPostDetail(newPost.id, true);
+      await generateAiRepliesForPost(newPost, "유저 여시가 방금 새 글을 등록함");
+    }
+
+    async function submitNewComment() {
+      const post = state.posts.find((p) => p.id === state.currentPostId);
+      if (!post) return;
+
+      const nickInput = document.getElementById("commentNick").value.trim() || state.settings.userNick;
+      const text = document.getElementById("commentText").value.trim();
+      if (!text) return;
+
+      const prevMyComment = post.comments.find((c) => c.isMine);
+      const author = post.isUserPost
+        ? post.author
+        : (prevMyComment && nickInput === state.settings.userNick ? prevMyComment.author : nickInput);
+
+      post.comments.push({
+        id: Date.now(),
+        author,
+        grade: "우수회원",
+        isOp: Boolean(post.isUserPost),
+        isMine: true,
+        text,
+        time: nowTimeStr(),
+        replyTo: state.replyTarget
+      });
+
+      const prevReplyTarget = state.replyTarget;
+      state.replyTarget = null;
+      saveState();
+      render();
+
+      await generateAiRepliesForPost(
+        post,
+        `유저 여시(${author})가 방금 댓글을 남김: "${text}" ${prevReplyTarget ? `(대상: @${prevReplyTarget})` : ""}. 단, 유저 댓글에만 반응하지 말고 기존 다른 댓글 작성자 여시들끼리 대댓글로 수다 떠는 반응도 골고루 섞을 것.`
+      );
+    }
+
+    function setReplyTarget(nick) {
+      state.replyTarget = nick;
+      render();
+      document.getElementById("commentText")?.focus();
+    }
+
+    function clearReplyTarget() {
+      state.replyTarget = null;
+      render();
+    }
+
+    function votePost() {
+      const post = state.posts.find((p) => p.id === state.currentPostId);
+      if (!post) return;
+      post.upvotes += 1;
+      if (post.upvotes >= 15) post.isConcept = true;
+      saveState();
+      render();
+    }
+
+    function changePage(pageNum) {
+      state.currentPage = pageNum;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    /* ================= 렌더링 ================= */
+    function render() {
+      const container = document.getElementById("mainView");
+
+      if (state.view === "list") {
+        const tabs = ["전체글", "인기글 🔥", "자유게시판", "쩌리쩌리", "질문/정보", "내 글"];
+        const q = state.searchQuery.toLowerCase();
+
+        const filtered = state.posts.filter((p) => {
+          if (state.activeTab === "내 글" && !p.isUserPost) return false;
+          if (state.activeTab === "인기글 🔥" && !p.isConcept) return false;
+          if (["자유게시판", "쩌리쩌리", "질문/정보"].includes(state.activeTab) && p.category !== state.activeTab) return false;
+          if (q && !p.title.toLowerCase().includes(q) && !p.content.toLowerCase().includes(q) && !p.author.toLowerCase().includes(q)) {
+            return false;
+          }
+          return true;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        const startIdx = (state.currentPage - 1) * POSTS_PER_PAGE;
+        const pagedPosts = filtered.slice(startIdx, startIdx + POSTS_PER_PAGE);
+
+        let paginationHtml = "";
+        if (totalPages > 1) {
+          const btns = [];
+          for (let i = 1; i <= totalPages; i++) {
+            btns.push(`<button class="page-btn ${i === state.currentPage ? "active" : ""}" onclick="changePage(${i})">${i}</button>`);
+          }
+          paginationHtml = `<div class="pagination">${btns.join("")}</div>`;
+        }
+
+        container.innerHTML = `
+          <div class="tabs">
+            ${tabs.map((t) => `
+              <button class="tab-btn ${state.activeTab === t ? "active" : ""}" onclick="selectTab('${t}')">${t}</button>
+            `).join("")}
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="카페 글 제목·내용·닉네임 검색" value="${escapeHtml(state.searchQuery)}" onkeydown="if(event.key==='Enter') applySearch()" />
+            <button class="search-btn" onclick="applySearch()">검색</button>
+          </div>
+
+          <div>
+            ${pagedPosts.length === 0 ? `<div class="empty-box">${state.activeTab === "내 글" ? "아직 작성한 게시글이 없어 여시!<br/>하단 [글쓰기]를 눌러 첫 글을 올려봐!" : "조건에 맞는 게시글이 없어.<br/>하단 [새로고침]이나 [글쓰기]를 눌러봐!"}</div>` : pagedPosts.map((p) => `
+              <div class="post-item ${p.category === "공지" ? "notice" : ""} ${p.isUserPost ? "mine" : ""}" onclick="openPostDetail(${p.id}, true)">
+                <div class="post-main">
+                  <div class="post-title-row">
+                    <span class="cat-badge ${p.category === "공지" ? "notice" : p.category === "질문/정보" ? "info" : p.isConcept ? "hot" : ""}">${escapeHtml(p.category)}</span>
+                    ${p.isConcept && p.category !== "공지" ? `<span class="hot-flame">🔥</span>` : ""}
+                    <span class="post-title">
+                      ${escapeHtml(p.title)}
+                      ${p.isUserPost ? `<span class="mine-tag">내 글</span>` : ""}
+                      ${p.hasNewActivity && p.category !== "공지" ? `<span class="new-dot">N</span>` : ""}
+                    </span>
+                  </div>
+                  <div class="post-meta">
+                    <span class="grade-pill ${p.isVip || p.grade === "우수회원" || p.grade === "카페지기" ? "vip" : ""}">${escapeHtml(p.grade || "정회원")}</span>
+                    <span class="author-nick">${escapeHtml(p.author)}</span>
+                    <span>·</span>
+                    <span>${p.time}</span>
+                    <span>·</span>
+                    <span>조회 ${p.views}</span>
+                    <span>·</span>
+                    <span>❤️ ${p.upvotes}</span>
+                  </div>
+                </div>
+                <div class="comment-box-pill">
+                  <span class="comment-box-num">${p.comments.length}</span>
+                  <span class="comment-box-lbl">댓글</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          ${paginationHtml}
+        `;
+      } else if (state.view === "detail") {
+        const post = state.posts.find((p) => p.id === state.currentPostId);
+        if (!post) return goHome(false);
+
+        container.innerHTML = `
+          <div class="detail-header">
+            <button class="back-btn" onclick="history.back()">← 게시판 목록</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${post.isUserPost ? `<button class="del-btn" onclick="deletePost(${post.id})">삭제</button>` : ""}
+              <button class="search-btn" style="padding:5px 10px; font-size:11.5px;" onclick="generateAiRepliesForPost(state.posts.find(p=>p.id===${post.id}))">+ 댓글 더 불러오기</button>
+            </div>
+          </div>
+
+          <div class="detail-body" style="${post.isUserPost ? 'background:var(--mine-bg);' : ''}">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="cat-badge ${post.category === "질문/정보" ? "info" : ""}">${escapeHtml(post.category)}</span>
+              ${post.isConcept ? `<span style="font-size:11px; color:var(--daum-red); font-weight:800;">🔥 카페 인기글</span>` : ""}
+              ${post.isUserPost ? `<span class="mine-tag">내가 쓴 글</span>` : ""}
+            </div>
+            <div class="detail-title">${escapeHtml(post.title)}</div>
+
+            <div class="detail-author-card">
+              <div class="avatar-circle">${escapeHtml(post.author.slice(0, 1))}</div>
+              <div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                  <span class="author-nick" style="font-size:13.5px; cursor:pointer;" onclick="openDmChat('${escapeHtml(post.author)}', true)">${escapeHtml(post.author)} ${post.isUserPost ? "" : "💌"}</span>
+                  <span class="grade-pill ${post.isVip || post.grade === "우수회원" || post.grade === "카페지기" ? "vip" : ""}">${escapeHtml(post.grade || "정회원")}</span>
+                </div>
+                <div class="post-meta" style="margin-top:2px;">
+                  <span>${post.time}</span>
+                  <span>·</span>
+                  <span>조회 ${post.views}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-content">${escapeHtml(post.content)}</div>
+
+            <div class="vote-box">
+              <button class="vote-btn up" onclick="votePost()">❤️ 좋아요 · 공감 <span>${post.upvotes}</span></button>
+            </div>
+          </div>
+
+          <div class="comments-header">
+            <span>댓글 ${post.comments.length}개</span>
+            <span style="font-size:11px; color:var(--text-sub); font-weight:500;">닉네임 터치 시 1:1 쪽지</span>
+          </div>
+
+          <div>
+            ${post.comments.map((c) => {
+              const isMyComment = Boolean(c.isMine || (post.isUserPost && c.author === post.author));
+              return `
+              <div class="comment-item ${c.replyTo ? "reply" : ""} ${isMyComment ? "mine" : ""}">
+                <div class="comment-top">
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <span class="comment-author" onclick="openDmChat('${escapeHtml(c.author)}', true)">${escapeHtml(c.author)}</span>
+                    <span class="grade-pill">${escapeHtml(c.grade || "정회원")}</span>
+                    ${c.isOp || c.author === post.author ? `<span class="op-badge">글쓴여시</span>` : ""}
+                    ${isMyComment ? `<span class="me-badge">내 댓글</span>` : ""}
+                  </div>
+                  <div class="comment-actions">
+                    <span>${c.time}</span>
+                    <span style="font-weight:700; color:var(--daum-red);" onclick="setReplyTarget('${escapeHtml(c.author)}')">답글</span>
+                    ${isMyComment ? `<span style="font-weight:700; color:var(--danger);" onclick="deleteComment(${post.id}, ${c.id})">삭제</span>` : ""}
+                  </div>
+                </div>
+                <div class="comment-text">${c.replyTo ? `<span class="mention">@${escapeHtml(c.replyTo)}</span>` : ""}${escapeHtml(c.text)}</div>
+              </div>
+            `;
+            }).join("")}
+          </div>
+
+          <div class="comment-form">
+            ${state.replyTarget ? `
+              <div class="reply-indicator">
+                <span>↳ @${escapeHtml(state.replyTarget)} 여시에게 답글 작성 중</span>
+                <span style="cursor:pointer;" onclick="clearReplyTarget()">취소 ✕</span>
+              </div>
+            ` : ""}
+            <div class="nick-row">
+              <input type="text" id="commentNick" class="nick-input" value="${escapeHtml(post.isUserPost ? post.author : state.settings.userNick)}" placeholder="닉네임" />
+              <span style="font-size:11.5px; color:var(--text-sub); align-self:center;">내 글에선 글쓴여시 닉네임 자동 유지</span>
+            </div>
+            <textarea id="commentText" class="comment-textarea" placeholder="여시들에게 따뜻한 댓글을 남겨봐!"></textarea>
+            <button class="submit-btn" onclick="submitNewComment()">댓글 등록</button>
+          </div>
+        `;
+      } else if (state.view === "write") {
+        container.innerHTML = `
+          <div class="detail-header">
+            <button class="back-btn" onclick="history.back()">← 취소</button>
+            <span style="font-size:14px; font-weight:800;">카페 글쓰기</span>
+            <span style="width:40px;"></span>
+          </div>
+
+          <div class="write-box">
+            <div class="write-row">
+              <select id="writeCategory" class="write-select" style="flex:1;">
+                <option value="자유게시판">자유게시판</option>
+                <option value="쩌리쩌리">쩌리쩌리 (유머/이슈)</option>
+                <option value="질문/정보">질문/정보 (능력자 여시 팩트답변)</option>
+              </select>
+              <input type="text" id="writeNick" class="write-input" style="width:130px;" value="${escapeHtml(state.settings.userNick)}" placeholder="닉네임" />
+            </div>
+
+            <input type="text" id="writeTitle" class="write-input" placeholder="제목을 입력해 줘 여시!" />
+            <textarea id="writeContent" class="write-textarea" placeholder="여시들과 나누고 싶은 이야기를 적어봐.&#10;[질문/정보] 말머리를 선택하면 각 분야 능력자 여시들이 현실 꿀팁과 정확한 정보를 다정하게 알려줘!"></textarea>
+
+            <button class="submit-btn" onclick="submitNewPost()">등록하기</button>
+          </div>
+        `;
+      } else if (state.view === "dmList") {
+        const nicks = Object.keys(state.dms);
+        container.innerHTML = `
+          <div class="detail-header">
+            <span style="font-size:14px; font-weight:800;">💌 1:1 여시 쪽지함</span>
+            <button class="back-btn" style="font-size:12px; color:var(--daum-red);" onclick="goHome(true)">게시판으로</button>
+          </div>
+          ${nicks.length === 0 ? `<div class="empty-box">주고받은 쪽지가 없어.<br/>게시글이나 댓글의 닉네임을 누르면 1:1 쪽지를 보낼 수 있어!</div>` : nicks.map((nick) => {
+            const list = state.dms[nick];
+            const last = list[list.length - 1];
+            const hasUnread = list.some((m) => m.unread);
+            return `
+              <div class="dm-thread" style="background:${hasUnread ? 'var(--badge-bg)' : 'transparent'};">
+                <div class="dm-thread-body" onclick="openDmChat('${escapeHtml(nick)}', true)">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <span style="font-weight:800; font-size:14px;">${escapeHtml(nick)} 여시</span>
+                    <span style="font-size:11px; color:var(--text-sub);">${last ? last.time : ""}</span>
+                  </div>
+                  <div style="font-size:13px; color:var(--text-sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    ${last ? escapeHtml(last.text) : "대화를 시작해 봐!"}
+                  </div>
+                </div>
+                <button class="del-btn" onclick="deleteDmThread('${escapeHtml(nick)}')">삭제</button>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else if (state.view === "dmChat") {
+        const nick = state.currentDmNick;
+        const msgs = state.dms[nick] || [];
+        container.innerHTML = `
+          <div class="detail-header">
+            <button class="back-btn" onclick="history.back()">← 쪽지 목록</button>
+            <span style="font-size:14px; font-weight:800;">${escapeHtml(nick)} 여시</span>
+            <button class="del-btn" onclick="deleteDmThread('${escapeHtml(nick)}'); history.back();">대화삭제</button>
+          </div>
+
+          <div class="dm-messages" id="dmScrollBox">
+            ${msgs.length === 0 ? `<div class="empty-box">${escapeHtml(nick)} 여시에게 첫 쪽지를 보내봐!</div>` : msgs.map((m) => `
+              <div class="dm-bubble ${m.from === "me" ? "me" : "them"}">
+                <div>${escapeHtml(m.text)}</div>
+                <div style="font-size:10px; opacity:0.75; margin-top:3px; text-align:${m.from === "me" ? "right" : "left"};">${m.time}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="comment-form" style="position:sticky; bottom:58px;">
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="dmInput" class="search-input" placeholder="여시에게 보낼 쪽지 입력..." onkeydown="if(event.key==='Enter') sendDmMessage()" />
+              <button class="search-btn" onclick="sendDmMessage()">전송</button>
+            </div>
+          </div>
+        `;
+        const box = document.getElementById("dmScrollBox");
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function selectTab(tab) {
+      state.activeTab = tab;
+      state.currentPage = 1;
+      render();
+    }
+
+    function applySearch() {
+      state.searchQuery = document.getElementById("searchInput")?.value || "";
+      state.currentPage = 1;
+      render();
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
