@@ -186,7 +186,7 @@
       margin-top: 3px;
     }
 
-    /* 글 상세 상단 화이트 헤더 (1000053061.jpg 기준) */
+    /* 글 상세 상단 화이트 헤더 */
     .detail-top-header {
       background: var(--surface);
       color: var(--text);
@@ -516,7 +516,7 @@
       background: var(--surface-sub);
     }
 
-    /* 상세 본문 (1000053061.jpg 기준) */
+    /* 상세 본문 */
     .detail-head-box {
       padding: 16px 14px 14px;
       border-bottom: 1px solid var(--border);
@@ -552,7 +552,7 @@
       border-bottom: 8px solid var(--surface-sub);
     }
 
-    /* 댓글 섹션 (1000053061.jpg 기준) */
+    /* 댓글 섹션 */
     .comment-sec-header {
       padding: 11px 14px;
       border-bottom: 1px solid var(--border);
@@ -919,7 +919,7 @@
     <div id="bottomBarArea"></div>
   </div>
 
-  <!-- 사이드 서랍 메뉴 -->
+  <!-- 우측 사이드 서랍 메뉴 -->
   <div class="drawer-backdrop" id="sideDrawer" style="display:none;" onclick="if(event.target.id==='sideDrawer') closeSideDrawer()">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div class="drawer-top">
@@ -936,7 +936,7 @@
           <div class="yeosi-char-avatar">😐</div>
           <div>
             <div style="font-weight:700; font-size:14.5px;" id="drawerNickDisplay">흑당버블티</div>
-            <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">6등급 · 작성한 글</div>
+            <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;" id="drawerGradeDisplay">6등급 · 작성한 글</div>
           </div>
         </div>
         <button style="border:1px solid var(--border); background:var(--surface-sub); color:var(--text); padding:5px 8px; border-radius:6px; font-size:12px; cursor:pointer;" onclick="promptChangeNickname()" title="닉네임 변경">✏️</button>
@@ -970,11 +970,38 @@
     </div>
   </div>
 
+  <!-- 두 손가락 길게 누르기 관리자 전환 팝업 -->
+  <div class="modal-backdrop" id="adminGestureModal" style="display:none;" onclick="closeModalOnBg(event, 'adminGestureModal')">
+    <div class="modal-card" style="max-width:340px; text-align:center;">
+      <div class="modal-title" style="justify-content:center;">
+        <span id="adminGestureTitle">대빵(관리자) 모드 전환</span>
+      </div>
+      <div style="font-size:13px; color:var(--text-sub); line-height:1.5;" id="adminGestureDesc">
+        모든 게시글 및 댓글의 수정·삭제 권한을 활성화할까?
+      </div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="write-comment-pill-btn" style="flex:1; justify-content:center;" onclick="closeModal('adminGestureModal')">취소</button>
+        <button class="red-btn" style="flex:1; padding:9px;" id="adminGestureConfirmBtn" onclick="confirmToggleAdmin()">전환하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게시글 / 댓글 수정 모달 (관리자 전용) -->
+  <div class="modal-backdrop" id="adminEditModal" style="display:none;" onclick="closeModalOnBg(event, 'adminEditModal')">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span id="adminEditModalTitle">수정</span>
+        <button style="border:none; background:transparent; font-size:16px; cursor:pointer; color:var(--text);" onclick="closeModal('adminEditModal')">✕</button>
+      </div>
+      <div id="adminEditBody"></div>
+    </div>
+  </div>
+
   <!-- API 설정 모달 -->
   <div class="modal-backdrop" id="settingsModal" style="display:none;" onclick="closeModalOnBg(event, 'settingsModal')">
     <div class="modal-card">
       <div class="modal-title">
-        <span>ⓘ 커뮤니티 설정</span>
+        <span>ⓘ 설정</span>
         <button style="border:none; background:transparent; font-size:16px; cursor:pointer; color:var(--text);" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
@@ -1021,6 +1048,11 @@
         <textarea id="cfgGalVibe" class="comment-textarea" style="min-height:80px;"></textarea>
       </div>
 
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--surface-sub); border-radius:8px; border:1px solid var(--border);">
+        <span style="font-size:12.5px; font-weight:600;">대빵(관리자) 모드</span>
+        <button type="button" class="red-btn" id="cfgAdminToggleBtn" style="padding:5px 10px; font-size:12px;" onclick="toggleAdminFromSettings()">OFF</button>
+      </div>
+
       <button class="red-btn" style="padding:10px; font-size:13.5px;" onclick="saveSettings()">설정 저장</button>
 
       <div style="display:flex; gap:8px;">
@@ -1030,7 +1062,7 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button class="write-comment-pill-btn" style="flex:1; justify-content:center;" onclick="removeDuplicatePosts()">🧹 중복 글 정리</button>
+        <button id="dedupeAdminBtn" class="write-comment-pill-btn" style="flex:1; justify-content:center; display:none;" onclick="removeDuplicatePosts()">🧹 중복 글 정리</button>
         <button class="write-comment-pill-btn" style="flex:1; justify-content:center; color:var(--yeosi-red);" onclick="resetAllData()">초기화</button>
       </div>
     </div>
@@ -1077,6 +1109,7 @@
     })();
 
     const STORAGE_KEY = "yeosi_real_sim_v2";
+    const SPECIFIC_BOARDS = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
     const POSTS_PER_PAGE = 10;
 
     const DEFAULT_SETTINGS = {
@@ -1175,12 +1208,169 @@
       showCommentInput: false,
       openCommentMenuId: null,
       currentDmNick: null,
-      nextPostId: 1005
+      nextPostId: 1005,
+      isAdmin: false
     };
 
     let autoTimer = null;
     let autoRunCount = 0;
     let isBusy = false;
+
+    /* ================= 두 손가락 꾹 누르기 관리자 전환 제스처 ================= */
+    let twoFingerTimer = null;
+    let twoFingerStartPos = [];
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        twoFingerStartPos = [
+          { x: e.touches[0].clientX, y: e.touches[0].clientY },
+          { x: e.touches[1].clientX, y: e.touches[1].clientY }
+        ];
+        clearTimeout(twoFingerTimer);
+        twoFingerTimer = setTimeout(() => {
+          openAdminGestureModal();
+        }, 800);
+      } else {
+        clearTimeout(twoFingerTimer);
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && twoFingerStartPos.length === 2 && twoFingerTimer) {
+        const dx0 = Math.abs(e.touches[0].clientX - twoFingerStartPos[0].x);
+        const dy0 = Math.abs(e.touches[0].clientY - twoFingerStartPos[0].y);
+        const dx1 = Math.abs(e.touches[1].clientX - twoFingerStartPos[1].x);
+        const dy1 = Math.abs(e.touches[1].clientY - twoFingerStartPos[1].y);
+        if (dx0 > 24 || dy0 > 24 || dx1 > 24 || dy1 > 24) {
+          clearTimeout(twoFingerTimer);
+          twoFingerTimer = null;
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchend", () => {
+      clearTimeout(twoFingerTimer);
+      twoFingerTimer = null;
+    }, { passive: true });
+
+    function openAdminGestureModal() {
+      const titleEl = document.getElementById("adminGestureTitle");
+      const descEl = document.getElementById("adminGestureDesc");
+      const btnEl = document.getElementById("adminGestureConfirmBtn");
+
+      if (!state.isAdmin) {
+        titleEl.textContent = "대빵(관리자) 모드로 전환할까?";
+        descEl.textContent = "전환하면 타인 게시글·댓글 수정 및 삭제, 중복 글 정리 기능을 사용할 수 있어.";
+        btnEl.textContent = "관리자 전환";
+      } else {
+        titleEl.textContent = "일반 회원 모드로 돌아갈까?";
+        descEl.textContent = "관리자 전용 수정·삭제 메뉴가 다시 숨겨져.";
+        btnEl.textContent = "일반 모드 전환";
+      }
+      document.getElementById("adminGestureModal").style.display = "flex";
+    }
+
+    function confirmToggleAdmin() {
+      state.isAdmin = !state.isAdmin;
+      closeModal("adminGestureModal");
+      syncAdminSettingsUi();
+      render();
+      showToast(state.isAdmin ? "대빵(관리자) 모드 활성화됨" : "일반 회원 모드로 전환됨");
+      setTimeout(hideToast, 2000);
+    }
+
+    function toggleAdminFromSettings() {
+      state.isAdmin = !state.isAdmin;
+      syncAdminSettingsUi();
+      render();
+    }
+
+    function syncAdminSettingsUi() {
+      const btn = document.getElementById("cfgAdminToggleBtn");
+      const dedupeBtn = document.getElementById("dedupeAdminBtn");
+      if (btn) {
+        btn.textContent = state.isAdmin ? "ON (활성)" : "OFF";
+        btn.style.background = state.isAdmin ? "var(--yeosi-red)" : "#6b7280";
+      }
+      if (dedupeBtn) {
+        dedupeBtn.style.display = state.isAdmin ? "inline-flex" : "none";
+      }
+    }
+
+    /* ================= 관리자 수정 모달 (게시글 / 댓글) ================= */
+    function openAdminEditPostModal(postId) {
+      if (!state.isAdmin) return;
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      document.getElementById("adminEditModalTitle").textContent = "게시글 수정";
+      document.getElementById("adminEditBody").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label class="field-label">게시판</label>
+            <select id="editPostCategory" class="write-select" style="width:100%;">
+              ${SPECIFIC_BOARDS.map((b) => `<option value="${b}" ${post.category === b ? "selected" : ""}>${boardDisplayName(b)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">제목</label>
+            <input type="text" id="editPostTitle" class="write-input" style="width:100%;" value="${escapeHtml(post.title)}" />
+          </div>
+          <div>
+            <label class="field-label">본문</label>
+            <textarea id="editPostContent" class="write-textarea" style="min-height:180px;">${escapeHtml(post.content)}</textarea>
+          </div>
+          <button class="red-btn" style="padding:10px;" onclick="saveAdminPostEdit(${post.id})">저장</button>
+        </div>
+      `;
+      document.getElementById("adminEditModal").style.display = "flex";
+    }
+
+    function saveAdminPostEdit(postId) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+      const nextCat = document.getElementById("editPostCategory").value;
+      const nextTitle = document.getElementById("editPostTitle").value.trim();
+      const nextContent = document.getElementById("editPostContent").value.trim();
+      if (!nextTitle || !nextContent) return;
+
+      post.category = nextCat;
+      post.title = nextTitle;
+      post.content = nextContent;
+      saveState();
+      closeModal("adminEditModal");
+      render();
+    }
+
+    function openAdminEditCommentModal(postId, commentId) {
+      if (!state.isAdmin) return;
+      const post = state.posts.find((p) => p.id === postId);
+      const comment = post?.comments.find((c) => c.id === commentId);
+      if (!comment) return;
+
+      state.openCommentMenuId = null;
+      document.getElementById("adminEditModalTitle").textContent = "댓글 수정";
+      document.getElementById("adminEditBody").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <textarea id="editCommentText" class="comment-textarea" style="min-height:100px;">${escapeHtml(comment.text)}</textarea>
+          <button class="red-btn" style="padding:10px;" onclick="saveAdminCommentEdit(${post.id}, ${comment.id})">저장</button>
+        </div>
+      `;
+      document.getElementById("adminEditModal").style.display = "flex";
+    }
+
+    function saveAdminCommentEdit(postId, commentId) {
+      const post = state.posts.find((p) => p.id === postId);
+      const comment = post?.comments.find((c) => c.id === commentId);
+      if (!comment) return;
+      const nextText = document.getElementById("editCommentText").value.trim();
+      if (!nextText) return;
+
+      comment.text = nextText;
+      saveState();
+      closeModal("adminEditModal");
+      render();
+    }
 
     function pushNavState(navObj) {
       try { history.pushState(navObj, "", ""); } catch (_) {}
@@ -1189,8 +1379,12 @@
     window.addEventListener("popstate", (e) => {
       const sModal = document.getElementById("settingsModal");
       const nModal = document.getElementById("notifModal");
+      const aModal = document.getElementById("adminGestureModal");
+      const eModal = document.getElementById("adminEditModal");
       const drawer = document.getElementById("sideDrawer");
       if (drawer && drawer.style.display === "flex") { drawer.style.display = "none"; return; }
+      if (aModal && aModal.style.display === "flex") { aModal.style.display = "none"; return; }
+      if (eModal && eModal.style.display === "flex") { eModal.style.display = "none"; return; }
       if (sModal && sModal.style.display === "flex") { sModal.style.display = "none"; return; }
       if (nModal && nModal.style.display === "flex") { nModal.style.display = "none"; return; }
 
@@ -1262,6 +1456,7 @@
     }
 
     function removeDuplicatePosts() {
+      if (!state.isAdmin) return;
       const ascending = [...state.posts].sort((a, b) => a.id - b.id);
       const kept = [];
       let removedCount = 0;
@@ -1399,6 +1594,7 @@
 
     function openSideDrawer() {
       document.getElementById("drawerNickDisplay").textContent = state.settings.userNick || "흑당버블티";
+      document.getElementById("drawerGradeDisplay").textContent = state.isAdmin ? "대빵(관리자) · 작성한 글" : "6등급 · 작성한 글";
       updateBadges();
       document.getElementById("sideDrawer").style.display = "flex";
     }
@@ -1499,6 +1695,9 @@
     }
 
     function deletePost(postId) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+      if (!post.isUserPost && !state.isAdmin) return;
       if (!confirm("이 글을 삭제할까?")) return;
       state.posts = state.posts.filter((p) => p.id !== postId);
       saveState();
@@ -1507,9 +1706,13 @@
 
     function deleteComment(postId, commentId) {
       const post = state.posts.find((p) => p.id === postId);
-      if (!post) return;
+      const comment = post?.comments.find((c) => c.id === commentId);
+      if (!post || !comment) return;
+      const isMyComment = Boolean(comment.isMine || (post.isUserPost && comment.isOp));
+      if (!isMyComment && !state.isAdmin) return;
       if (!confirm("댓글을 삭제할까?")) return;
       post.comments = post.comments.filter((c) => c.id !== commentId);
+      state.openCommentMenuId = null;
       saveState();
       render();
     }
@@ -1531,6 +1734,7 @@
         document.getElementById("cfgGalVibe").value = state.settings.galVibe;
         document.getElementById("cfgUserNick").value = state.settings.userNick;
         document.getElementById("fetchedModelSelect").style.display = "none";
+        syncAdminSettingsUi();
       } else if (id === "notifModal") {
         renderNotifList();
       }
@@ -1785,35 +1989,71 @@
       }
     }
 
-    /* ================= AI 액션 1: 목록 새글보기 (전체 게시판 리젠) ================= */
+    /* ================= AI 액션 1: 새글보기 (현재 선택한 게시판 단독 또는 전체) ================= */
     async function refreshGalleryPosts(isAuto = false) {
       if (isBusy) return;
       isBusy = true;
-      showToast(isAuto ? "새글 올라오는 중..." : "새글보기 불러오는 중...");
+
+      const isSingleBoard = SPECIFIC_BOARDS.includes(state.activeTab);
+      const targetBoard = isSingleBoard ? state.activeTab : null;
+
+      showToast(
+        isAuto
+          ? (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글 올라오는 중...` : "새글 올라오는 중...")
+          : (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글보기 불러오는 중...` : "새글보기 불러오는 중...")
+      );
+
       try {
-        const bannedTitles = state.posts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
-        const shuffledOld = [...state.posts].sort(() => Math.random() - 0.5).slice(0, 8);
+        const scopePosts = targetBoard
+          ? state.posts.filter((p) => p.category === targetBoard)
+          : state.posts;
+
+        const bannedTitles = scopePosts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
+        const shuffledOld = [...scopePosts].sort(() => Math.random() - 0.5).slice(0, 8);
         const oldCandidates = shuffledOld
           .map((p) => `ID:${p.id} | [${p.category}] "${p.title}" (댓글:${p.comments.length}개)`)
           .join("\n");
 
         const newPostCount = isAuto ? randInt(0, 2) : randInt(2, 3);
-        const lateCommentCount = state.posts.length > 0 ? randInt(1, 4) : 0;
+        const lateCommentCount = scopePosts.length > 0 ? randInt(1, 4) : 0;
 
-        const topicSeeds = [
-          "자유게시판: 배고픈데 야식 참기, 배달비 아까움",
-          "자유게시판: 인간관계 현타, 카톡 안읽씹, 일상 잡담",
-          "자유게시판: 다이소/올영 후기, 현실 질문",
-          "직장인 대나무숲: 상사/팀장 빌런 썰, 회의 기빨림",
-          "직장인 대나무숲: 퇴근 마려움, 월급루팡, 점심메뉴, 연차 눈치",
-          "야마방: 남친/소개팅 썸남 때문에 야마도는 고민",
-          "야마방: 집안/가족/친구 뒷담 및 인간관계 스트레스",
-          "야마방: 연애/성적인 고민, 섹텐/스킨십 솔직 고민",
-          "달글: 특정 취미나 상황 달글 (예: 러닝 달글, 다이어트 식단 달글, 자취방 인테리어 달글)"
-        ].sort(() => Math.random() - 0.5).slice(0, 3).join(", ");
+        const boardSeedsMap = {
+          "자유게시판": [
+            "배고픈데 야식 참기, 배달비 아까움",
+            "인간관계 현타, 카톡 안읽씹, 일상 잡담",
+            "다이소/올영 후기, 현실 질문, 주말 뭐할지 고민"
+          ],
+          "직장인 대나무숲": [
+            "상사/팀장 빌런 썰, 회의 기빨림",
+            "퇴근 마려움, 월급루팡, 점심메뉴, 연차 눈치",
+            "이직 고민, 면접 후기, 회사 동기/후임 스트레스"
+          ],
+          "야마방": [
+            "남친/소개팅 썸남 때문에 야마도는 고민",
+            "집안/가족/친구 뒷담 및 인간관계 스트레스",
+            "연애/성적인 고민, 섹텐/스킨십 솔직 고민"
+          ],
+          "달글": [
+            "운동/취미 달글 (예: 러닝 달글, 수영 달글, 필라테스 달글)",
+            "식단/다이어트/자취 살림 달글",
+            "드라마/덕질/출근길 실시간 수다 달글"
+          ]
+        };
+
+        const topicSeeds = targetBoard
+          ? boardSeedsMap[targetBoard].join(", ")
+          : Object.entries(boardSeedsMap).map(([k, v]) => `${k}: ${v[Math.floor(Math.random() * v.length)]}`).join(", ");
+
+        const boardConstraintRule = targetBoard
+          ? `6. [게시판 고정 엄수] 현재 유저가 "${targetBoard}" 게시판 내부에 있으므로, 생성하는 모든 newPosts의 category는 반드시 "${targetBoard}"로만 지정하라! 다른 게시판 글을 절대 섞지 마라.`
+          : `6. 게시판별 주제 엄수:
+   - "자유게시판": 일상 잡담, 유머, 소소한 질문
+   - "직장인 대나무숲": 퇴근 마려움, 상사 빌런, 회사 생활, 점심/월급/이직 썰
+   - "야마방": 단순 질문이 아닌 뒷담, 남친/연애 트러블, 성적인 고민, 집안/인간관계로 야마도는 글
+   - "달글": 제목을 "~ 달글" 형태로 지어 특정 주제를 열고, 본문과 댓글에서 여시들이 그 주제에 대해 계속 수다를 떠는 형식`;
 
         const rollDm = Math.random();
-        const userInvolvedPosts = state.posts.filter(isUserInvolvedPost);
+        const userInvolvedPosts = scopePosts.filter(isUserInvolvedPost);
         let dmDirective = "lateDm은 반드시 null로 출력하라.";
         if (rollDm < 0.10 && userInvolvedPosts.length > 0) {
           const pick = userInvolvedPosts[Math.floor(Math.random() * userInvolvedPosts.length)];
@@ -1829,17 +2069,13 @@
 3. 실제 여성시대 회원들처럼 담백하고 시니컬하면서도 웃긴 현실 반말체(~함, ~임, ~지, ~거야?, ~인듯, ㄴㄴ, ㅇㅇ, 개웃기네, 존나, 아 퇴근하고싶다, 헐)를 사용하라.
 4. 모든 게시판의 작성자(author)는 "여시"로 표기한다.
 5. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글을 절대 만들지 마라.
-6. 게시판별 주제 엄수:
-   - "자유게시판": 일상 잡담, 유머, 소소한 질문
-   - "직장인 대나무숲": 퇴근 마려움, 상사 빌런, 회사 생활, 점심/월급/이직 썰
-   - "야마방": 단순 질문이 아닌 뒷담, 남친/연애 트러블, 성적인 고민, 집안/인간관계로 야마도는 글
-   - "달글": 제목을 "~ 달글" 형태로 지어 특정 주제를 열고, 본문과 댓글에서 여시들이 그 주제에 대해 계속 수다를 떠는 형식
+${boardConstraintRule}
 
 출력 JSON 스키마:
 {
   "newPosts": [
     {
-      "category": "자유게시판 | 직장인 대나무숲 | 야마방 | 달글",
+      "category": "${targetBoard || "자유게시판 | 직장인 대나무숲 | 야마방 | 달글"}",
       "title": "새 글 제목",
       "author": "여시",
       "content": "본문 내용 (1~4줄)",
@@ -1860,7 +2096,10 @@
   "lateDm": null 또는 { "author": "닉네임", "message": "쪽지 내용" }
 }`;
 
-        const userPrompt = `[이미 올라온 글 제목 목록 - 중복 금지]
+        const userPrompt = `[대상 게시판]
+${targetBoard ? `${targetBoard} (오직 이 게시판의 글만 생성할 것)` : "전체 게시판"}
+
+[이미 올라온 글 제목 목록 - 중복 금지]
 ${bannedTitles || "(없음)"}
 
 [추천 소재 키워드]
@@ -1871,7 +2110,7 @@ ${oldCandidates || "(없음)"}
 
 지시:
 1) 새로운 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 0~4개)
-2) 기존 글에 달리는 새 댓글(lateComments) ${lateCommentCount}개 생성
+2) 위 기존 글 목록 중 무작위 글에 달리는 새 댓글(lateComments) ${lateCommentCount}개 생성
 3) ${dmDirective}`;
 
         const result = await callLLM(sysPrompt, userPrompt, 4096);
@@ -1880,7 +2119,7 @@ ${oldCandidates || "(없음)"}
         const tStr = nowTimeStr();
 
         lateComments.forEach((lc, idx) => {
-          const target = state.posts.find((p) => p.id === Number(lc.postId));
+          const target = scopePosts.find((p) => p.id === Number(lc.postId));
           if (!target) return;
           target.comments.push({
             id: Date.now() + 500 + idx,
@@ -1909,8 +2148,7 @@ ${oldCandidates || "(없음)"}
         newPosts.reverse().forEach((np) => {
           if (!np.title || isDuplicateTitle(np.title, state.posts)) return;
           const pid = state.nextPostId++;
-          const validCats = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
-          const cat = validCats.includes(np.category) ? np.category : "자유게시판";
+          const cat = targetBoard || (SPECIFIC_BOARDS.includes(np.category) ? np.category : "자유게시판");
           const isPop = Boolean(np.isPopular) || (np.comments && np.comments.length >= 4);
           state.posts.unshift({
             id: pid,
@@ -2256,6 +2494,8 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
       if (state.view === "detail") {
         const post = state.posts.find((p) => p.id === state.currentPostId);
         const cCount = post ? post.comments.length : 0;
+        const canManagePost = Boolean(post && (post.isUserPost || state.isAdmin));
+
         bottomArea.innerHTML = `
           <div class="yeosi-bottom-bar">
             <button class="b-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⌃</button>
@@ -2263,8 +2503,9 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
             <button class="b-text-btn" onclick="document.getElementById('commentSectionAnchor')?.scrollIntoView({behavior:'smooth'})">
               댓글 <span class="detail-reply-pill">${cCount}</span>
             </button>
-            <button class="b-text-btn" style="flex:0 0 46px;" onclick="if(${Boolean(post)}) generateAiCommentsOnly(state.posts.find(p=>p.id===${post ? post.id : 0}))" title="댓글 새로고침">↻</button>
-            ${post?.isUserPost ? `<button class="b-text-btn" style="flex:0 0 46px; color:var(--yeosi-red);" onclick="deletePost(${post.id})">삭제</button>` : `<button class="b-text-btn" style="flex:0 0 46px;" onclick="togglePostNotice(${post ? post.id : 0})">⋮</button>`}
+            <button class="b-text-btn" style="flex:0 0 44px;" onclick="if(${Boolean(post)}) generateAiCommentsOnly(state.posts.find(p=>p.id===${post ? post.id : 0}))" title="댓글 새로고침">↻</button>
+            ${state.isAdmin && post ? `<button class="b-text-btn" style="flex:0 0 42px; font-size:12px;" onclick="openAdminEditPostModal(${post.id})">수정</button>` : ""}
+            ${canManagePost ? `<button class="b-text-btn" style="flex:0 0 42px; font-size:12px; color:var(--yeosi-red);" onclick="deletePost(${post.id})">삭제</button>` : ""}
           </div>
         `;
       } else {
@@ -2300,7 +2541,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
         const filtered = state.posts.filter((p) => {
           if (state.activeTab === "내 글" && !p.isUserPost) return false;
           if (state.activeTab === "인기글" && !p.isPopular) return false;
-          if (["자유게시판", "직장인 대나무숲", "야마방", "달글"].includes(state.activeTab) && p.category !== state.activeTab) return false;
+          if (SPECIFIC_BOARDS.includes(state.activeTab) && p.category !== state.activeTab) return false;
           if (q && !p.title.toLowerCase().includes(q) && !p.content.toLowerCase().includes(q)) return false;
           return true;
         });
@@ -2389,6 +2630,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
           <div>
             ${post.comments.map((c, idx) => {
               const isMyComment = Boolean(c.isMine || (post.isUserPost && c.isOp));
+              const canDeleteComment = isMyComment || state.isAdmin;
               const isFirst = idx === 0;
               return `
               <div class="comment-item ${c.replyTo ? "reply" : ""} ${isMyComment ? "mine" : ""}">
@@ -2414,7 +2656,8 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
                   <div class="comment-menu-pop" onclick="event.stopPropagation()">
                     <div class="comment-menu-item" onclick="openCommentComposer('여시')">답글 쓰기</div>
                     <div class="comment-menu-item" onclick="openDmChat('', true)">쪽지 보내기</div>
-                    ${isMyComment ? `<div class="comment-menu-item" style="color:var(--yeosi-red);" onclick="deleteComment(${post.id}, ${c.id})">삭제</div>` : ""}
+                    ${state.isAdmin ? `<div class="comment-menu-item" onclick="openAdminEditCommentModal(${post.id}, ${c.id})">수정</div>` : ""}
+                    ${canDeleteComment ? `<div class="comment-menu-item" style="color:var(--yeosi-red);" onclick="deleteComment(${post.id}, ${c.id})">삭제</div>` : ""}
                   </div>
                 ` : ""}
 
@@ -2462,6 +2705,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
           </div>
         `;
       } else if (state.view === "write") {
+        const defaultCat = SPECIFIC_BOARDS.includes(state.activeTab) ? state.activeTab : "자유게시판";
         container.innerHTML = `
           <div class="detail-top-header">
             <span style="cursor:pointer; font-size:15px;" onclick="history.back()">✕</span>
@@ -2471,10 +2715,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
 
           <div class="write-box">
             <select id="writeCategory" class="write-select" style="width:100%;">
-              <option value="자유게시판">자유게시판</option>
-              <option value="직장인 대나무숲">직장인 대나무숲</option>
-              <option value="야마방">야마방🤬</option>
-              <option value="달글">달글</option>
+              ${SPECIFIC_BOARDS.map((b) => `<option value="${b}" ${defaultCat === b ? "selected" : ""}>${boardDisplayName(b)}</option>`).join("")}
             </select>
 
             <input type="text" id="writeTitle" class="write-input" placeholder="제목" />
