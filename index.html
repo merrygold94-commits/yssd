@@ -1108,7 +1108,9 @@
       }
     })();
 
-    const STORAGE_KEY = "yeosi_real_sim_v3";
+    /* 앞으로 업데이트되어도 절대 변경하지 않는 영구 저장소 키 */
+    const STORAGE_KEY = "yeosi_cafe_persistent_data";
+    const LEGACY_KEYS = ["yeosi_real_sim_v3", "yeosi_real_sim_v2", "yeosi_real_sim_v1", "yeosi_cafe_sim_main"];
     const SPECIFIC_BOARDS = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
     const POSTS_PER_PAGE = 10;
 
@@ -1219,9 +1221,7 @@
     /* AI 출력 텍스트 후처리: 문장 끝 온점(.) 제거 + 금지 워딩 필터 */
     function cleanYeosiText(str) {
       let s = String(str || "").trim();
-      // 문장 끝이나 줄바꿈 직전의 단독 온점(.) 제거 (.. 또는 ... 은 유지)
       s = s.replace(/(?<!\.)\.(?=\s*($|\n))/g, "");
-      // 금지 워딩 정제
       s = s.replace(/년들/g, "애들").replace(/그\s*년/g, "그 애").replace(/미친\s*년/g, "미친 사람");
       return s;
     }
@@ -1407,26 +1407,86 @@
       else goHome(false);
     });
 
+    /* ================= 영구 데이터 로드 & 구버전 자동 통합 ================= */
     function loadState() {
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (raw) {
-          state.settings = { ...DEFAULT_SETTINGS, ...(raw.settings || {}) };
-          if (Array.isArray(raw.posts) && raw.posts.length > 0) {
-            state.posts = raw.posts.sort((a, b) => b.id - a.id);
-            state.nextPostId = Math.max(1005, ...raw.posts.map((p) => Number(p.id) || 1000)) + 1;
+        const primaryRaw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        const legacyRaws = LEGACY_KEYS
+          .map((k) => {
+            try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; }
+          })
+          .filter(Boolean);
+
+        // 가장 최신 유효 설정 병합
+        let mergedSettings = { ...DEFAULT_SETTINGS };
+        [...legacyRaws].reverse().forEach((r) => {
+          if (r?.settings) {
+            if (r.settings.provider) mergedSettings.provider = r.settings.provider;
+            if (r.settings.apiKey) mergedSettings.apiKey = r.settings.apiKey;
+            if (r.settings.model) mergedSettings.model = r.settings.model;
+            if (r.settings.autoSec) mergedSettings.autoSec = r.settings.autoSec;
+            if (r.settings.userNick) mergedSettings.userNick = r.settings.userNick;
+            if (typeof r.settings.darkMode === "boolean") mergedSettings.darkMode = r.settings.darkMode;
           }
-          state.notifs = (raw.notifs || []).slice(0, 50);
-          state.dms = raw.dms || {};
-        } else {
-          const prevRaw = JSON.parse(localStorage.getItem("yeosi_real_sim_v2") || localStorage.getItem("yeosi_real_sim_v1") || localStorage.getItem("dc_ai_sim_main") || "null");
-          if (prevRaw?.settings?.apiKey) {
-            state.settings.provider = prevRaw.settings.provider || "openrouter";
-            state.settings.apiKey = prevRaw.settings.apiKey;
-            state.settings.model = prevRaw.settings.model || "google/gemini-3-flash-preview";
-            saveState();
-          }
+        });
+        if (primaryRaw?.settings) {
+          mergedSettings = { ...mergedSettings, ...primaryRaw.settings };
         }
+        state.settings = mergedSettings;
+
+        // 게시글 통합 (영구 저장소 + 구버전 v3/v2/v1 모든 게시글 보존)
+        const postMap = new Map();
+        const collectPosts = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((p) => {
+            if (!p || !p.title) return;
+            // 기본 샘플 글(1001~1004)은 primary가 없을 때만, 유저가 생성/리젠한 글은 모두 보존
+            if (!postMap.has(p.id)) {
+              postMap.set(p.id, p);
+            } else {
+              // 댓글 수가 더 많은 쪽 유지
+              const prev = postMap.get(p.id);
+              if ((p.comments?.length || 0) > (prev.comments?.length || 0)) {
+                postMap.set(p.id, p);
+              }
+            }
+          });
+        };
+
+        if (primaryRaw?.posts) collectPosts(primaryRaw.posts);
+        legacyRaws.forEach((r) => collectPosts(r?.posts));
+
+        if (postMap.size > 0) {
+          state.posts = Array.from(postMap.values()).sort((a, b) => b.id - a.id);
+          state.nextPostId = Math.max(1005, ...state.posts.map((p) => Number(p.id) || 1000)) + 1;
+        }
+
+        // 알림 & 쪽지 통합
+        const mergedNotifs = [];
+        const seenNotif = new Set();
+        const collectNotifs = (arr) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((n) => {
+            const sig = `${n.time}_${n.message}`;
+            if (!seenNotif.has(sig)) {
+              seenNotif.add(sig);
+              mergedNotifs.push(n);
+            }
+          });
+        };
+        if (primaryRaw?.notifs) collectNotifs(primaryRaw.notifs);
+        legacyRaws.forEach((r) => collectNotifs(r?.notifs));
+        state.notifs = mergedNotifs.slice(0, 60);
+
+        const mergedDms = {};
+        [...legacyRaws].reverse().forEach((r) => {
+          if (r?.dms) Object.assign(mergedDms, r.dms);
+        });
+        if (primaryRaw?.dms) Object.assign(mergedDms, primaryRaw.dms);
+        state.dms = mergedDms;
+
+        // 통합된 결과를 영구 저장소에 즉시 기록
+        saveState();
       } catch (_) {}
 
       if (state.settings.darkMode) document.body.classList.add("dark");
