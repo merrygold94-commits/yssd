@@ -21,7 +21,7 @@
       --header-bg: #111111;
       --star-yellow: #facc15;
       --circle-bg: #f3f4f6;
-      --mine-bg: #fff8f8;
+      --mine-bg: #fff9f9;
     }
 
     body.dark {
@@ -50,7 +50,7 @@
       background: #f2f2f2;
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 54px;
+      padding-bottom: 50px;
     }
 
     .app-container {
@@ -63,7 +63,7 @@
       position: relative;
     }
 
-    /* 실제 여시 앱 블랙 상단 헤더 */
+    /* 블랙 상단 헤더 */
     .black-header {
       background: var(--header-bg);
       color: #ffffff;
@@ -84,7 +84,7 @@
       background: transparent;
       border: none;
       color: #fff;
-      font-size: 20px;
+      font-size: 21px;
       cursor: pointer;
       padding: 2px 6px 2px 0;
       line-height: 1;
@@ -93,7 +93,7 @@
     .top-icons {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .top-icon-btn {
@@ -112,7 +112,7 @@
     .auto-pill {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.35);
       background: transparent;
@@ -163,8 +163,6 @@
       font-size: 13px;
       color: #fff;
       flex-shrink: 0;
-      text-align: center;
-      line-height: 1.1;
     }
 
     .cafe-meta-box {
@@ -188,8 +186,8 @@
       margin-top: 3px;
     }
 
-    /* 서브 게시판 전용 심플 화이트 헤더 (자유게시판/직겟 뷰용) */
-    .sub-board-header {
+    /* 글 상세 상단 화이트 헤더 (1000053061.jpg 기준) */
+    .detail-top-header {
       background: var(--surface);
       color: var(--text);
       padding: 12px 14px;
@@ -202,32 +200,37 @@
       z-index: 30;
     }
 
-    .sub-board-title {
-      font-size: 16px;
+    .detail-board-center {
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      color: var(--text);
+      cursor: pointer;
     }
 
-    .sub-board-bar {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--border);
+    .detail-header-icons {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--text-sub);
+      gap: 14px;
     }
 
-    /* 메인 탭 (최신글 / 인기글 / 직겟 / 콧멍에트) */
+    /* 좌우 스크롤 가능 메인 탭 */
     .main-tabs {
       display: flex;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .main-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .main-tab-btn {
-      flex: 1;
-      padding: 13px 4px 11px;
+      flex: 0 0 auto;
+      padding: 13px 15px 11px;
       border: none;
       background: transparent;
       color: var(--text-sub);
@@ -273,7 +276,7 @@
       flex: 1;
     }
 
-    /* 실제 여시 리스트 아이템 (3단 구조 + 우측 원형 댓글 카운트) */
+    /* 게시글 리스트 아이템 */
     .post-row {
       padding: 13px 14px;
       border-bottom: 1px solid var(--border);
@@ -312,7 +315,7 @@
       color: var(--text-sub);
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -350,7 +353,7 @@
       flex-shrink: 0;
     }
 
-    /* 검색 인풋 바 (검색하기 누를 때 토글) */
+    /* 검색 바 */
     .search-drawer {
       padding: 8px 14px;
       background: var(--surface-sub);
@@ -382,7 +385,7 @@
       white-space: nowrap;
     }
 
-    /* 실제 여시 앱 하단 바: [ ^ | 검색하기 | 글쓰기 | 새글보기 ] */
+    /* 하단 바 */
     .yeosi-bottom-bar {
       position: fixed;
       bottom: 0;
@@ -401,7 +404,7 @@
     }
 
     .b-top-btn {
-      width: 52px;
+      width: 50px;
       height: 100%;
       border: none;
       border-right: 1px solid var(--border);
@@ -423,13 +426,26 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
 
     .b-text-btn:active {
       background: var(--surface-sub);
     }
 
-    /* 우측 사이드 서랍 메뉴 (실제 햄버거 버튼 메뉴) */
+    .detail-reply-pill {
+      background: var(--yeosi-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* 우측 사이드 서랍 메뉴 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -461,9 +477,9 @@
       padding: 16px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
-      cursor: pointer;
     }
 
     .yeosi-char-avatar {
@@ -500,66 +516,73 @@
       background: var(--surface-sub);
     }
 
-    /* 상세 페이지 */
-    .detail-body {
-      padding: 16px 14px;
+    /* 상세 본문 (1000053061.jpg 기준) */
+    .detail-head-box {
+      padding: 16px 14px 14px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .detail-board-tag {
-      font-size: 12px;
-      color: var(--yeosi-red);
-      font-weight: 700;
-      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .detail-title {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.38;
-      margin-bottom: 12px;
-    }
-
-    .detail-author-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .detail-content {
-      font-size: 14.5px;
-      line-height: 1.65;
-      margin: 18px 0 24px;
-      white-space: pre-wrap;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
       word-break: break-word;
     }
 
-    .like-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
+    .detail-meta-line {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .like-btn.active {
-      border-color: var(--yeosi-red);
-      color: var(--yeosi-red);
-      background: var(--yeosi-red-soft);
+    .detail-content {
+      padding: 18px 14px 28px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border-bottom: 8px solid var(--surface-sub);
     }
 
-    /* 댓글 영역 */
+    /* 댓글 섹션 (1000053061.jpg 기준) */
+    .comment-sec-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .comment-sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comment-refresh-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 19px;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
     .comment-item {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
+      position: relative;
     }
 
     .comment-item.reply {
@@ -571,41 +594,139 @@
       background: var(--mine-bg);
     }
 
-    .comment-top {
+    .comment-top-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      font-size: 12px;
+      align-items: flex-start;
+      margin-bottom: 5px;
     }
 
     .comment-author {
-      font-weight: 700;
-      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
       cursor: pointer;
     }
 
-    .op-tag {
+    .comment-time-row {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 1px;
+    }
+
+    .comment-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .c-pill {
       font-size: 10px;
-      color: var(--yeosi-red);
+      padding: 1px 6px;
+      border-radius: 999px;
       border: 1px solid var(--yeosi-red);
-      padding: 0 4px;
-      border-radius: 3px;
-      margin-left: 4px;
+      color: var(--yeosi-red);
       font-weight: 700;
     }
 
+    .c-pill.gray {
+      border-color: #cccccc;
+      color: var(--text-sub);
+    }
+
+    .comment-more-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .comment-menu-pop {
+      position: absolute;
+      right: 14px;
+      top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .comment-menu-item {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comment-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .comment-menu-item:active {
+      background: var(--surface-sub);
+    }
+
     .comment-text {
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.5;
+      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
+      margin-top: 4px;
     }
 
     .mention {
       color: var(--yeosi-red);
       font-weight: 700;
       margin-right: 4px;
+    }
+
+    .write-comment-pill-wrap {
+      padding: 18px 14px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .write-comment-pill-btn {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prev-next-box {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prev-next-row {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .prev-next-row:last-child {
+      border-bottom: none;
     }
 
     .comment-form {
@@ -648,7 +769,7 @@
     }
 
     .write-textarea {
-      min-height: 220px;
+      min-height: 240px;
       padding: 11px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -780,11 +901,12 @@
     }
   </style>
 </head>
-<body>
-  <div class="loading-toast" id="loadingToast">새글 불러오는 중...</div>
+<body onclick="closeCommentMenus()">
+  <div class="loading-toast" id="loadingToast">불러오는 중...</div>
 
   <div class="app-container" id="app">
     <div id="topHeaderArea"></div>
+
     <div id="searchDrawerArea" style="display:none;">
       <div class="search-drawer">
         <input type="text" id="searchInput" class="search-input" placeholder="검색어 입력" onkeydown="if(event.key==='Enter') applySearch()" />
@@ -794,19 +916,12 @@
     </div>
 
     <div id="mainView"></div>
-
-    <!-- 실제 여시 앱 하단 바 -->
-    <div class="yeosi-bottom-bar">
-      <button class="b-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="맨 위로">⌃</button>
-      <button class="b-text-btn" onclick="toggleSearchDrawer()">검색하기</button>
-      <button class="b-text-btn" onclick="openWriteView(true)">글쓰기</button>
-      <button class="b-text-btn" onclick="refreshGalleryPosts()">새글보기</button>
-    </div>
+    <div id="bottomBarArea"></div>
   </div>
 
-  <!-- 사이드 서랍 메뉴 (실제 여시 앱 ☰ 메뉴) -->
+  <!-- 사이드 서랍 메뉴 -->
   <div class="drawer-backdrop" id="sideDrawer" style="display:none;" onclick="if(event.target.id==='sideDrawer') closeSideDrawer()">
-    <div class="drawer-panel">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
       <div class="drawer-top">
         <button style="border:none; background:transparent; font-size:18px; cursor:pointer; color:var(--text);" onclick="closeSideDrawer()">✕</button>
         <div style="display:flex; gap:14px; align-items:center;">
@@ -816,33 +931,40 @@
         </div>
       </div>
 
-      <div class="drawer-profile" onclick="closeSideDrawer(); selectMainTab('내 글');">
-        <div class="yeosi-char-avatar">😐</div>
-        <div>
-          <div style="font-weight:700; font-size:14.5px;" id="drawerNickDisplay">흑당버블티</div>
-          <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">6등급 · 내가 쓴 글 보기</div>
+      <div class="drawer-profile">
+        <div style="display:flex; align-items:center; gap:12px; cursor:pointer; flex:1;" onclick="closeSideDrawer(); selectMainTab('내 글');">
+          <div class="yeosi-char-avatar">😐</div>
+          <div>
+            <div style="font-weight:700; font-size:14.5px;" id="drawerNickDisplay">흑당버블티</div>
+            <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">6등급 · 작성한 글</div>
+          </div>
         </div>
+        <button style="border:1px solid var(--border); background:var(--surface-sub); color:var(--text); padding:5px 8px; border-radius:6px; font-size:12px; cursor:pointer;" onclick="promptChangeNickname()" title="닉네임 변경">✏️</button>
       </div>
 
       <div class="drawer-sec-title">즐겨찾기 게시판</div>
       <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('최신글');">
-        <span>📄 전체 최신글</span>
+        <span>📄 최신글</span>
         <span style="color:var(--star-yellow);">★</span>
       </div>
       <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('자유게시판');">
         <span>📄 자유게시판 <span class="n-badge">N</span></span>
         <span style="color:var(--star-yellow);">★</span>
       </div>
-      <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('직겟');">
-        <span>📄 직겟 (직장인게시판) <span class="n-badge">N</span></span>
+      <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('직장인 대나무숲');">
+        <span>📄 직장인 대나무숲 <span class="n-badge">N</span></span>
         <span style="color:var(--star-yellow);">★</span>
       </div>
-      <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('콧멍에트');">
-        <span>📄 콧멍에트 (정보/질문) <span class="n-badge">N</span></span>
+      <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('야마방');">
+        <span>📄 야마방🤬 <span class="n-badge">N</span></span>
+        <span style="color:var(--star-yellow);">★</span>
+      </div>
+      <div class="drawer-item" onclick="closeSideDrawer(); selectMainTab('달글');">
+        <span>📄 달글 <span class="n-badge">N</span></span>
         <span style="color:var(--star-yellow);">★</span>
       </div>
       <div class="drawer-item" onclick="closeSideDrawer(); openDmList(true);">
-        <span>💌 1:1 쪽지함</span>
+        <span>💌 쪽지함</span>
         <span id="drawerDmCount" style="font-size:12px; color:var(--yeosi-red); font-weight:700;"></span>
       </div>
     </div>
@@ -852,7 +974,7 @@
   <div class="modal-backdrop" id="settingsModal" style="display:none;" onclick="closeModalOnBg(event, 'settingsModal')">
     <div class="modal-card">
       <div class="modal-title">
-        <span>ⓘ 여성시대 AI 커뮤니티 설정</span>
+        <span>ⓘ 커뮤니티 설정</span>
         <button style="border:none; background:transparent; font-size:16px; cursor:pointer; color:var(--text);" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
@@ -865,14 +987,14 @@
       </div>
 
       <div>
-        <label class="field-label">API Key (로컬 저장)</label>
+        <label class="field-label">API Key</label>
         <input type="password" id="cfgApiKey" class="write-input" style="width:100%;" placeholder="sk-or-... 또는 AIza..." />
       </div>
 
       <div>
         <label class="field-label">모델명</label>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="cfgModel" class="write-input" style="flex:1; min-width:0;" placeholder="모델 ID 입력 또는 불러오기" />
+          <input type="text" id="cfgModel" class="write-input" style="flex:1; min-width:0;" />
           <button type="button" id="fetchModelsBtn" class="red-btn" onclick="fetchAvailableGeminiModels()">🔍 모델 조회</button>
         </div>
         <select id="fetchedModelSelect" class="write-select" style="width:100%; margin-top:6px; display:none;" onchange="onSelectFetchedModel()"></select>
@@ -880,7 +1002,7 @@
       </div>
 
       <div>
-        <label class="field-label">자동 리젠 주기 (상단 [자동] 버튼)</label>
+        <label class="field-label">자동 리젠 주기</label>
         <select id="cfgAutoSec" class="write-select" style="width:100%;">
           <option value="60">1분마다 자동 리젠 (최대 5회)</option>
           <option value="120" selected>2분마다 자동 리젠 (최대 5회)</option>
@@ -889,27 +1011,27 @@
       </div>
 
       <div>
-        <label class="field-label">카페 이름 & 회원 말투 프롬프트</label>
-        <input type="text" id="cfgGalName" class="write-input" style="width:100%; margin-bottom:6px;" />
-        <textarea id="cfgGalVibe" class="comment-textarea" style="min-height:80px;"></textarea>
+        <label class="field-label">내 프로필 닉네임</label>
+        <input type="text" id="cfgUserNick" class="write-input" style="width:100%;" />
       </div>
 
       <div>
-        <label class="field-label">내 프로필 닉네임 (익명 게시판에선 '여시'로 자동 표기됨)</label>
-        <input type="text" id="cfgUserNick" class="write-input" style="width:100%;" value="흑당버블티" />
+        <label class="field-label">카페 이름 & 회원 말투 설정</label>
+        <input type="text" id="cfgGalName" class="write-input" style="width:100%; margin-bottom:6px;" />
+        <textarea id="cfgGalVibe" class="comment-textarea" style="min-height:80px;"></textarea>
       </div>
 
       <button class="red-btn" style="padding:10px; font-size:13.5px;" onclick="saveSettings()">설정 저장</button>
 
       <div style="display:flex; gap:8px;">
-        <button class="like-btn" style="flex:1; justify-content:center;" onclick="exportBackupJson()">💾 백업 저장</button>
-        <button class="like-btn" style="flex:1; justify-content:center;" onclick="document.getElementById('importFile').click()">📂 백업 복원</button>
+        <button class="write-comment-pill-btn" style="flex:1; justify-content:center;" onclick="exportBackupJson()">💾 백업 저장</button>
+        <button class="write-comment-pill-btn" style="flex:1; justify-content:center;" onclick="document.getElementById('importFile').click()">📂 백업 복원</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackupJson(event)" />
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button class="like-btn" style="flex:1; justify-content:center;" onclick="removeDuplicatePosts()">🧹 중복 글 정리</button>
-        <button class="like-btn" style="flex:1; justify-content:center; color:var(--yeosi-red);" onclick="resetAllData()">초기화</button>
+        <button class="write-comment-pill-btn" style="flex:1; justify-content:center;" onclick="removeDuplicatePosts()">🧹 중복 글 정리</button>
+        <button class="write-comment-pill-btn" style="flex:1; justify-content:center; color:var(--yeosi-red);" onclick="resetAllData()">초기화</button>
       </div>
     </div>
   </div>
@@ -954,7 +1076,7 @@
       }
     })();
 
-    const STORAGE_KEY = "yeosi_real_sim_v1";
+    const STORAGE_KEY = "yeosi_real_sim_v2";
     const POSTS_PER_PAGE = 10;
 
     const DEFAULT_SETTINGS = {
@@ -963,7 +1085,7 @@
       model: "google/gemini-3-flash-preview",
       autoSec: 120,
       galName: "＊여성시대＊ 차분한 20대들의 알흠다운 공간",
-      galVibe: "실제 다음 카페 여성시대 회원들의 담백하고 현실적인 말투. 절대 금지: '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~', 남초에서 여자 흉내 내듯 과장되게 우는 말투. 실제 여시들은 무심하고 시니컬하면서도 웃긴 생활 반말(~함, ~임, ~지, ~거야?, ~인듯, 개웃기네, 존나, 아 퇴근마렵다, 이거 나만 이럼?, 헐 대박)을 쓴다. 자유게시판/직겟은 대부분 닉네임이 익명('여시')으로 표시되며, 댓글에서도 번호나 호칭 대신 자연스럽게 반말로 툭툭 던지듯 대화한다. [직겟]은 직장인들의 퇴근 염원, 상사/동료 빌런 썰, 점심메뉴, 월급/연차 얘기 위주이며, [콧멍에트]는 현직자/경험자 여시들이 등장해 담백한 반말로 정확한 현실 꿀팁과 팩트를 알려준다.",
+      galVibe: "실제 다음 카페 여성시대 회원들의 담백하고 현실적인 반말체. 절대 금지: '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~', 과장되게 우는 말투. 실제 여시들처럼 무심하고 시니컬하면서도 웃긴 현실 반말(~함, ~임, ~지, ~거야?, ~인듯, ㄴㄴ, ㅇㅇ, 개웃기네, 존나, 아 퇴근마렵다, 헐)을 쓴다. 참고: 여성시대 운영진 명칭은 '대빵'이며, '여시지기' 같은 표현은 절대 쓰지 않는다. 게시판별 성격: [자유게시판] 일상 잡담·질문, [직장인 대나무숲] 퇴근 염원·상사 빌런·회사 썰, [야마방] 뒷담·성적인 고민·집안/인간관계 스트레스·남친 관련 야마도는 글, [달글] 하나의 주제(예: 요가 달글)를 세워두고 댓글로 그 주제에 대해 여시들끼리 계속 수다 떠는 스레드형 게시판.",
       userNick: "흑당버블티",
       darkMode: false
     };
@@ -971,65 +1093,70 @@
     const INITIAL_POSTS = [
       {
         id: 1001,
-        category: "공지",
-        title: "최근 자게여시들 추천 개미친놈들✊ 🔴",
-        author: "여시지기",
-        isAnon: false,
-        time: "공지",
-        views: 18420,
-        upvotes: 312,
+        category: "자유게시판",
+        isNotice: true,
         isPopular: true,
-        content: "1. 게시판 성격에 맞게 글 작성하기 (직장인 썰은 직겟, 정보·질문은 콧멍에트)\n2. 콧멍에트에 질문 올리면 현직자 여시들이 현실 조언 달아줌\n3. 닉네임 누르면 1:1 쪽지 가능",
+        title: "최근 자게여시들 추천 개미친놈들✊ 🔴",
+        author: "여시",
+        time: "18:10",
+        views: 18420,
+        content: "요즘 자게 올라오는 썰들 퀄리티 미쳤음 다들 개웃겨서 출근길에 폰 보다가 웃참 실패함 ㅋㅋㅋㅋ",
         comments: [
-          { id: 1, author: "여시", text: "확인완", time: "12:01", replyTo: null }
+          { id: 1, author: "여시", text: "인정 ㅋㅋㅋㅋㅋ 어제 새벽반 레전드였음", time: "18:12", replyTo: null },
+          { id: 2, author: "여시", text: "공지 올라온거 개웃기네", time: "18:15", replyTo: null }
         ]
       },
       {
         id: 1002,
-        category: "직겟",
-        title: "오늘 팀장님이 회의하다가 갑자기 본인 MBTI 읊는데 진짜 기빨림",
-        author: "여시",
-        isAnon: true,
-        time: "23:31",
-        views: 412,
-        upvotes: 24,
+        category: "야마방",
+        isNotice: false,
         isPopular: true,
-        content: "업무 보고하고 있는데 갑자기 자기는 원래 T라서 공감을 잘 못한다느니 어쩌고 20분째 자기소개함\n아니 팀장님 MBTI 안 궁금하고요 결재나 빨리 해주세요 제발...",
+        title: "소개팅하고 왔는데 대화 하는거랑은 괜찮은데 외적인거에서 걸리면 어때....",
+        author: "여시",
+        time: "19:45",
+        views: 175,
+        content: "키 정확히는 모르겠는데 내 키가 163인데 어깨 높이가 나랑 같아...\n커봤자 170 되려나... 그리고 얼굴도 쌍커풀 진해서 약간 피곤?해보이는 인상이고...\n남성성이 안느껴져 ㅋㅋㅋㅋㅋㅋ 체구도 작고.... 좋게 말해야 동안? 약간 남동생 느낌.....? ㅋㅋㅋㅋㅋㅋ\n아 대화 너무 잘통해서 고민이다",
         comments: [
-          { id: 11, author: "여시", text: "개웃기네 ㅋㅋㅋㅋㅋ 나이 먹고 MBTI 과몰입하는 상사 진짜 최악임", time: "23:32", replyTo: null },
-          { id: 12, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었음 하", time: "23:33", replyTo: null },
-          { id: 13, author: "여시", text: "나도 저번에 부장님이 자기는 I라서 회식 싫다면서 3차까지 끌고감", time: "23:34", replyTo: null }
+          { id: 11, author: "여시", text: "ㄴㄴㄴㄴㄴ", time: "19:46", replyTo: null },
+          { id: 12, author: "여시", text: "친구", time: "19:46", replyTo: null },
+          { id: 13, author: "여시", text: "외로우면 만나고 아니면 버려ㅜ 좆만이랑 연말에 데이트 어케함", time: "19:47", replyTo: null },
+          { id: 14, author: "여시", text: "노우.. 나도 저번주 소개팅남 대화 잘통했는데 키150후반..? 160초반이라 포기ㅋ.. 키가 나보다 작앗어..", time: "19:49", replyTo: null },
+          { id: 15, author: "여시", text: "ㄴㄴㄴㄴ...... 여시가 키 안 본다고 했어? 체구 작은 170짜리 소개시켜준 주선자 뭐임........", time: "19:51", replyTo: null },
+          { id: 16, author: "여시", isOp: true, text: "키 본다고 했음 ㅜ 주선자는 174-175 정도라 했는데 절대 이 키 아님... ㅎ", time: "19:53", replyTo: "여시" },
+          { id: 17, author: "여시", text: "난 이성은 섹텐이있어야해서 불가", time: "19:53", replyTo: null },
+          { id: 18, author: "여시", text: "ㄴㄴㄴㄴㄴ 절대", time: "20:27", replyTo: null }
         ]
       },
       {
         id: 1003,
-        category: "자유게시판",
-        title: "카톡때문에 인간관계 현타오고 인간혐오 생기려고 하는데 이런경험해본 여시있어?",
-        author: "여시",
-        isAnon: true,
-        time: "23:35",
-        views: 198,
-        upvotes: 15,
+        category: "직장인 대나무숲",
+        isNotice: false,
         isPopular: false,
-        content: "단톡방이랑 개인톡 쌓여있는거 보기만 해도 숨막히고 답장하기 너무 귀찮음\n예전엔 안 이랬는데 요즘 그냥 폰 비행기모드 해놓고 잠수타고 싶어",
+        title: "오늘 팀장님이 회의하다가 갑자기 본인 MBTI 읊는데 진짜 기빨림",
+        author: "여시",
+        time: "22:14",
+        views: 312,
+        content: "업무 보고하고 있는데 갑자기 자기는 원래 T라서 공감을 잘 못한다느니 어쩌고 20분째 자기소개함\n아니 팀장님 MBTI 안 궁금하고요 결재나 빨리 해주세요 제발...",
         comments: [
-          { id: 21, author: "여시", text: "나 지금 안읽씹 40개 넘음 걍 기력 딸리면 다 그렇게 되는듯", time: "23:36", replyTo: null },
-          { id: 22, author: "여시", text: "완전 정상임 나도 주말엔 카톡 아예 안 봄", time: "23:37", replyTo: null }
+          { id: 21, author: "여시", text: "개웃기네 ㅋㅋㅋㅋㅋ 나이 먹고 MBTI 과몰입하는 상사 진짜 최악임", time: "22:15", replyTo: null },
+          { id: 22, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었음 하", time: "22:16", replyTo: null }
         ]
       },
       {
         id: 1004,
-        category: "직겟",
-        title: "월급날인데 카드값 나가니까 통장에 12만원 남음 실화냐",
-        author: "여시",
-        isAnon: true,
-        time: "23:37",
-        views: 89,
-        upvotes: 9,
+        category: "달글",
+        isNotice: false,
         isPopular: false,
-        content: "내가 지난달에 도대체 뭘 샀길래 이 모양이지\n이번 달 숨만 쉬고 살아야 함..",
+        title: "요가 달글 🧘‍♀️ (매트 추천 / 동작 / 수련 일기 자유)",
+        author: "여시",
+        time: "21:30",
+        views: 289,
+        content: "요가하는 여시들 다 모여라\n하타 빈야사 아쉬탕가 다 상관없음 오늘 수련한거랑 매트 정보 자유롭게 떠들자",
         comments: [
-          { id: 31, author: "여시", text: "내 통장 사찰하지 마", time: "23:38", replyTo: null }
+          { id: 31, author: "여시", text: "나 오늘 3개월 만에 핀차 성공해서 기분 개좋음 ㅋㅋㅋㅋ", time: "21:32", replyTo: null },
+          { id: 32, author: "여시", text: "헐 핀차 부러워 난 아직 돌핀에서도 팔 부들부들 떨림", time: "21:34", replyTo: null },
+          { id: 33, author: "여시", text: "여시들 매트 만두카 프로 vs 룰루레몬 더매트 뭐가 덜 미끄러워? 땀 많은 편임", time: "21:38", replyTo: null },
+          { id: 34, author: "여시", text: "땀 많으면 무조건 룰루레몬 더매트! 만두카는 길들이기 전까지 좀 미끄러움", time: "21:40", replyTo: "여시" }
         ]
       }
     ];
@@ -1045,6 +1172,8 @@
       view: "list",
       currentPostId: null,
       replyTarget: null,
+      showCommentInput: false,
+      openCommentMenuId: null,
       currentDmNick: null,
       nextPostId: 1005
     };
@@ -1080,15 +1209,13 @@
         if (raw) {
           state.settings = { ...DEFAULT_SETTINGS, ...(raw.settings || {}) };
           if (Array.isArray(raw.posts) && raw.posts.length > 0) {
-            const notices = raw.posts.filter((p) => p.category === "공지");
-            const normals = raw.posts.filter((p) => p.category !== "공지").sort((a, b) => b.id - a.id);
-            state.posts = [...notices, ...normals];
+            state.posts = raw.posts.sort((a, b) => b.id - a.id);
             state.nextPostId = Math.max(1005, ...raw.posts.map((p) => Number(p.id) || 1000)) + 1;
           }
           state.notifs = (raw.notifs || []).slice(0, 50);
           state.dms = raw.dms || {};
         } else {
-          const prevRaw = JSON.parse(localStorage.getItem("yeosi_cafe_sim_main") || localStorage.getItem("dc_ai_sim_main") || "null");
+          const prevRaw = JSON.parse(localStorage.getItem("yeosi_real_sim_v1") || localStorage.getItem("dc_ai_sim_main") || "null");
           if (prevRaw?.settings?.apiKey) {
             state.settings.provider = prevRaw.settings.provider || "openrouter";
             state.settings.apiKey = prevRaw.settings.apiKey;
@@ -1135,18 +1262,16 @@
     }
 
     function removeDuplicatePosts() {
-      const notices = state.posts.filter((p) => p.category === "공지");
-      const normals = state.posts.filter((p) => p.category !== "공지");
-      const ascending = [...normals].sort((a, b) => a.id - b.id);
+      const ascending = [...state.posts].sort((a, b) => a.id - b.id);
       const kept = [];
       let removedCount = 0;
 
       ascending.forEach((p) => {
-        if (p.isUserPost || !isDuplicateTitle(p.title, kept)) kept.push(p);
+        if (p.isUserPost || p.isNotice || !isDuplicateTitle(p.title, kept)) kept.push(p);
         else removedCount += 1;
       });
 
-      state.posts = [...notices, ...kept.sort((a, b) => b.id - a.id)];
+      state.posts = kept.sort((a, b) => b.id - a.id);
       saveState();
       closeModal("settingsModal");
       goHome(true);
@@ -1237,7 +1362,7 @@
         }
         if (state.view === "detail" && state.currentPostId) {
           const post = state.posts.find((p) => p.id === state.currentPostId);
-          if (post) await generateAiRepliesForPost(post, "시간 지나서 댓글 추가됨", true);
+          if (post) await generateAiCommentsOnly(post, "시간 지나서 댓글 추가됨", true);
         } else {
           await refreshGalleryPosts(true);
         }
@@ -1250,7 +1375,7 @@
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
-    function randomNicknameForNickBoard() {
+    function randomNicknameForDm() {
       const pool = [
         "흑당버블티", "블루베리롤케이크", "아아수혈중", "퇴사하고싶다", "배고픈직장인",
         "잠만보", "마라탕후루", "초코우유", "출근싫어", "집에보내줘"
@@ -1282,6 +1407,15 @@
       document.getElementById("sideDrawer").style.display = "none";
     }
 
+    function promptChangeNickname() {
+      const next = prompt("변경할 프로필 닉네임을 입력해줘:", state.settings.userNick || "흑당버블티");
+      if (next && next.trim()) {
+        state.settings.userNick = next.trim();
+        saveState();
+        document.getElementById("drawerNickDisplay").textContent = state.settings.userNick;
+      }
+    }
+
     function toggleSearchDrawer() {
       const el = document.getElementById("searchDrawerArea");
       el.style.display = el.style.display === "none" ? "block" : "none";
@@ -1302,6 +1436,7 @@
       state.activeTab = "최신글";
       state.currentPostId = null;
       state.replyTarget = null;
+      state.showCommentInput = false;
       if (pushHistory) pushNavState({ view: "list" });
       render();
     }
@@ -1323,6 +1458,8 @@
       state.view = "detail";
       state.currentPostId = postId;
       state.replyTarget = null;
+      state.showCommentInput = false;
+      state.openCommentMenuId = null;
       if (pushHistory) pushNavState({ view: "detail", postId });
       saveState();
       render();
@@ -1343,7 +1480,7 @@
     }
 
     function openDmChat(nick, pushHistory = true) {
-      const target = (!nick || nick === "여시") ? randomNicknameForNickBoard() : nick;
+      const target = (!nick || nick === "여시") ? randomNicknameForDm() : nick;
       if (target === state.settings.userNick) return;
       if (!state.dms[target]) state.dms[target] = [];
       state.dms[target].forEach((m) => (m.unread = false));
@@ -1542,11 +1679,15 @@
       return Array.isArray(post.comments) && post.comments.some((c) => c.isMine);
     }
 
+    function boardDisplayName(cat) {
+      return cat === "야마방" ? "야마방🤬" : cat;
+    }
+
     /* ================= LLM API 호출 ================= */
     async function callLLM(systemPrompt, userPrompt, maxTokens = 4096) {
       const { provider, apiKey, model } = state.settings;
       if (!apiKey) {
-        alert("우측 상단 ⓘ 버튼을 눌러 API 키를 먼저 입력해줘");
+        alert("우측 상단 ⓘ 버튼 눌러서 API 키 먼저 입력해줘");
         openModal("settingsModal");
         throw new Error("NO_API_KEY");
       }
@@ -1644,59 +1785,65 @@
       }
     }
 
-    /* ================= AI 액션 1: 새글보기 (새로고침) ================= */
+    /* ================= AI 액션 1: 목록 새글보기 (전체 게시판 리젠) ================= */
     async function refreshGalleryPosts(isAuto = false) {
       if (isBusy) return;
       isBusy = true;
       showToast(isAuto ? "새글 올라오는 중..." : "새글보기 불러오는 중...");
       try {
-        const normalPosts = state.posts.filter((p) => p.category !== "공지");
-        const bannedTitles = normalPosts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
-
-        const shuffledOld = [...normalPosts].sort(() => Math.random() - 0.5).slice(0, 8);
+        const bannedTitles = state.posts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
+        const shuffledOld = [...state.posts].sort(() => Math.random() - 0.5).slice(0, 8);
         const oldCandidates = shuffledOld
           .map((p) => `ID:${p.id} | [${p.category}] "${p.title}" (댓글:${p.comments.length}개)`)
           .join("\n");
 
         const newPostCount = isAuto ? randInt(0, 2) : randInt(2, 3);
-        const lateCommentCount = normalPosts.length > 0 ? randInt(1, 4) : 0;
+        const lateCommentCount = state.posts.length > 0 ? randInt(1, 4) : 0;
 
         const topicSeeds = [
-          "직겟: 상사/팀장 빌런 썰, 회의 기빨림", "직겟: 퇴근 마려움, 월급루팡, 연차 눈치",
-          "직겟: 점심메뉴 고민, 회식 싫어죽겠음", "직겟: 이직 고민, 면접 후기, 연봉 협상",
-          "자유게시판: 배고픈데 야식 참기, 배달비 아까움", "자유게시판: 인간관계 현타, 카톡 안읽씹",
-          "자유게시판: 다이소/올영 꿀템, 쇼핑 후기", "자유게시판: 드라마/예능/유튜브 잡담",
-          "콧멍에트: 자취/청약/적금/카드 혜택 질문", "콧멍에트: 자격증/이직/실무 관련 현실 질문"
+          "자유게시판: 배고픈데 야식 참기, 배달비 아까움",
+          "자유게시판: 인간관계 현타, 카톡 안읽씹, 일상 잡담",
+          "자유게시판: 다이소/올영 후기, 현실 질문",
+          "직장인 대나무숲: 상사/팀장 빌런 썰, 회의 기빨림",
+          "직장인 대나무숲: 퇴근 마려움, 월급루팡, 점심메뉴, 연차 눈치",
+          "야마방: 남친/소개팅 썸남 때문에 야마도는 고민",
+          "야마방: 집안/가족/친구 뒷담 및 인간관계 스트레스",
+          "야마방: 연애/성적인 고민, 섹텐/스킨십 솔직 고민",
+          "달글: 특정 취미나 상황 달글 (예: 러닝 달글, 다이어트 식단 달글, 자취방 인테리어 달글)"
         ].sort(() => Math.random() - 0.5).slice(0, 3).join(", ");
 
         const rollDm = Math.random();
-        const userInvolvedPosts = normalPosts.filter(isUserInvolvedPost);
+        const userInvolvedPosts = state.posts.filter(isUserInvolvedPost);
         let dmDirective = "lateDm은 반드시 null로 출력하라.";
         if (rollDm < 0.10 && userInvolvedPosts.length > 0) {
           const pick = userInvolvedPosts[Math.floor(Math.random() * userInvolvedPosts.length)];
-          dmDirective = `이번 턴에는 낮은 확률로 1:1 쪽지(lateDm)가 1개 온다. 대상 글 ID:${pick.id} ("${pick.title}"). 공개 댓글로 물어보기 조심스러운 병원/업체명 문의나 개인적인 질문을 담백한 여시 말투로 짧게 보내라.`;
+          dmDirective = `이번 턴에는 낮은 확률로 1:1 쪽지(lateDm)가 1개 온다. 대상 글 ID:${pick.id} ("${pick.title}"). 공개 댓글로 물어보기 조심스러운 정보나 개인적인 질문을 담백한 여시 말투로 짧게 보내라.`;
         }
 
         const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 실시간 게시판 시뮬레이터다.
 분위기: ${state.settings.galVibe}
 
-절대 금지 사항 (매우 중요):
-1. '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 남초식 가짜 여초 흉내 말투를 절대 쓰지 마라!
-2. 실제 여성시대 자게/직겟 회원들처럼 담백하고 시니컬하면서도 웃긴 현실 반말체(~함, ~임, ~지, ~거야?, ~인듯, 개웃기네, 존나, 아 퇴근하고싶다, 님들아 이거 나만 이럼?, 헐)를 사용하라.
-3. 자유게시판, 직겟, 콧멍에트는 기본적으로 익명 게시판이므로 작성자(author)는 대부분 "여시"로 표기한다.
-4. [중복 절대 금지] 아래 '이미 올라온 글 제목 목록'과 비슷한 주제·제목의 새 글을 절대 만들지 마라.
-5. "직겟"은 직장인 게시판이다. 퇴근하고 싶다, 상사 웃기다/짜증난다, 오늘 회사에서 이런 일 있었다, 점심 뭐 먹지 같은 직장인 일상 글을 써라.
-6. "콧멍에트"는 정보/질문 게시판이다. 현직자나 경험자 여시들이 등장해 담백한 반말로 정확한 현실 꿀팁과 팩트를 알려줘라.
+절대 금지 사항:
+1. '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 남초식 가짜 여초 흉내 말투 절대 금지!
+2. 운영진 명칭이 언급될 경우 반드시 '대빵'이라고 부르며, '여시지기' 같은 단어는 절대 쓰지 마라.
+3. 실제 여성시대 회원들처럼 담백하고 시니컬하면서도 웃긴 현실 반말체(~함, ~임, ~지, ~거야?, ~인듯, ㄴㄴ, ㅇㅇ, 개웃기네, 존나, 아 퇴근하고싶다, 헐)를 사용하라.
+4. 모든 게시판의 작성자(author)는 "여시"로 표기한다.
+5. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글을 절대 만들지 마라.
+6. 게시판별 주제 엄수:
+   - "자유게시판": 일상 잡담, 유머, 소소한 질문
+   - "직장인 대나무숲": 퇴근 마려움, 상사 빌런, 회사 생활, 점심/월급/이직 썰
+   - "야마방": 단순 질문이 아닌 뒷담, 남친/연애 트러블, 성적인 고민, 집안/인간관계로 야마도는 글
+   - "달글": 제목을 "~ 달글" 형태로 지어 특정 주제를 열고, 본문과 댓글에서 여시들이 그 주제에 대해 계속 수다를 떠는 형식
 
 출력 JSON 스키마:
 {
   "newPosts": [
     {
-      "category": "자유게시판 | 직겟 | 콧멍에트",
-      "title": "실제 여시 제목 스타일의 새 글 제목",
+      "category": "자유게시판 | 직장인 대나무숲 | 야마방 | 달글",
+      "title": "새 글 제목",
       "author": "여시",
-      "content": "본문 내용 (1~4줄, 구어체/독백체)",
-      "upvotes": 0~35,
+      "content": "본문 내용 (1~4줄)",
+      "isPopular": true/false,
       "comments": [
         { "author": "여시", "text": "담백하고 현실적인 댓글", "replyTo": null }
       ]
@@ -1706,7 +1853,7 @@
     {
       "postId": 기존글ID숫자,
       "author": "여시",
-      "text": "댓글 내용",
+      "text": "댓글 내용 (달글이면 해당 달글 주제에 맞는 수다)",
       "replyTo": null
     }
   ],
@@ -1723,7 +1870,7 @@ ${topicSeeds}
 ${oldCandidates || "(없음)"}
 
 지시:
-1) 새로운 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 0~3개)
+1) 새로운 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 0~4개)
 2) 기존 글에 달리는 새 댓글(lateComments) ${lateCommentCount}개 생성
 3) ${dmDirective}`;
 
@@ -1732,11 +1879,8 @@ ${oldCandidates || "(없음)"}
         const lateComments = Array.isArray(result.lateComments) ? result.lateComments : [];
         const tStr = nowTimeStr();
 
-        const notices = state.posts.filter((p) => p.category === "공지");
-        const normals = state.posts.filter((p) => p.category !== "공지");
-
         lateComments.forEach((lc, idx) => {
-          const target = normals.find((p) => p.id === Number(lc.postId));
+          const target = state.posts.find((p) => p.id === Number(lc.postId));
           if (!target) return;
           target.comments.push({
             id: Date.now() + 500 + idx,
@@ -1749,6 +1893,7 @@ ${oldCandidates || "(없음)"}
           });
           target.views += randInt(4, 25);
           target.hasNewActivity = true;
+          if (target.comments.length >= 12) target.isPopular = true;
 
           if (target.isUserPost || lc.replyTo) {
             state.notifs.unshift({
@@ -1762,19 +1907,20 @@ ${oldCandidates || "(없음)"}
         });
 
         newPosts.reverse().forEach((np) => {
-          if (!np.title || isDuplicateTitle(np.title, normals)) return;
+          if (!np.title || isDuplicateTitle(np.title, state.posts)) return;
           const pid = state.nextPostId++;
-          const upvotes = Number(np.upvotes) || randInt(0, 18);
-          normals.unshift({
+          const validCats = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
+          const cat = validCats.includes(np.category) ? np.category : "자유게시판";
+          const isPop = Boolean(np.isPopular) || (np.comments && np.comments.length >= 4);
+          state.posts.unshift({
             id: pid,
-            category: ["자유게시판", "직겟", "콧멍에트"].includes(np.category) ? np.category : "자유게시판",
+            category: cat,
+            isNotice: false,
+            isPopular: isPop,
             title: np.title,
             author: "여시",
-            isAnon: true,
             time: tStr,
-            views: randInt(0, 85),
-            upvotes,
-            isPopular: upvotes >= 15,
+            views: randInt(0, 95),
             hasNewActivity: true,
             content: np.content || "",
             comments: (np.comments || []).map((c, i) => ({
@@ -1788,7 +1934,7 @@ ${oldCandidates || "(없음)"}
         });
 
         if (rollDm < 0.10 && result.lateDm && result.lateDm.message) {
-          const sender = (result.lateDm.author && result.lateDm.author !== "여시") ? result.lateDm.author : randomNicknameForNickBoard();
+          const sender = (result.lateDm.author && result.lateDm.author !== "여시") ? result.lateDm.author : randomNicknameForDm();
           if (!state.dms[sender]) state.dms[sender] = [];
           state.dms[sender].push({ from: "them", text: result.lateDm.message, time: tStr, unread: true });
           state.notifs.unshift({
@@ -1800,7 +1946,6 @@ ${oldCandidates || "(없음)"}
           });
         }
 
-        state.posts = [...notices, ...normals];
         state.currentPage = 1;
         saveState();
         if (!isAuto && state.view !== "list") goHome(true);
@@ -1813,74 +1958,57 @@ ${oldCandidates || "(없음)"}
       }
     }
 
-    /* ================= AI 액션 2: 글 상세 댓글 생성 ================= */
-    async function generateAiRepliesForPost(post, triggerContext = "", isAuto = false) {
-      if (isBusy) return;
+    /* ================= AI 액션 2: 현재 게시글 내부에서만 댓글 단독 리젠 ================= */
+    async function generateAiCommentsOnly(post, triggerContext = "", isAuto = false) {
+      if (isBusy || !post) return;
       isBusy = true;
-      showToast(isAuto ? "댓글 업데이트 중..." : "댓글 불러오는 중...");
+      showToast(isAuto ? "댓글 업데이트 중..." : "새 댓글 불러오는 중...");
       try {
-        const isInfo = post.category === "콧멍에트";
-        const commentLog = post.comments.slice(-10).map((c) => `${c.isOp ? "글쓴여시" : "여시"}: ${c.text}`).join("\n");
+        const isDalgeul = post.category === "달글";
+        const commentLog = post.comments.slice(-14).map((c, i) => `[${i + 1}] ${c.isOp ? "작성자" : "여시"}: ${c.text}`).join("\n");
         const canSendDm = isUserInvolvedPost(post) && Math.random() < 0.15;
 
-        const normalPosts = state.posts.filter((p) => p.category !== "공지");
-        const bannedTitles = normalPosts.slice(0, 12).map((p) => `- ${p.title}`).join("\n");
-
-        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 실시간 댓글 시뮬레이터다.
+        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 댓글 시뮬레이터다.
 분위기: ${state.settings.galVibe}
 
 절대 금지:
-- '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 과장된 가짜 여초 흉내 말투 절대 금지!
-- 실제 여시 회원들처럼 담백하고 현실적인 반말(~함, ~임, ~지, ~거야?, 개웃기네, 존나, 헐, 나도 그럼)로 댓글을 달아라.
-- 익명 게시판이므로 모든 AI 댓글 작성자(author)는 "여시"로 통일하라.
-- 글쓴이(글쓴여시) 사칭 금지.
+- '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 가짜 여초 흉내 말투 절대 금지!
+- 운영진 명칭이 나올 경우 반드시 '대빵'이며 '여시지기' 금지.
+- 모든 AI 댓글 작성자(author)는 "여시"로 통일하라.
+- 글 작성자(작성자) 사칭 금지.
 
 규칙:
 1. 반드시 순수 JSON만 출력하라.
-2. ${isInfo
-  ? `[콧멍에트] 정보/질문 글이다. 여시 말투(~함, ~임, ~해)를 유지하되, 현직자/경험자 여시들이 정확한 현실 꿀팁과 팩트를 알려줘라.`
-  : `[${post.category}] 게시글이다. 현실 공감, 드립, 팩폭이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개를 만들어라.`}
-3. "newGalleryPost": ${Math.random() < 0.4 ? "기존 제목과 전혀 다른 완전히 새로운 글 1개 (author는 '여시')" : "null"}
-4. "dmInvite": ${canSendDm ? "병원/업체 정보나 개인적인 질문이 필요할 때만 1:1 쪽지 1개 생성, 아니면 null" : "null"}
+2. ${isDalgeul
+  ? `이 글은 [달글] 스레드다! 글 제목("${post.title}")과 본문의 주제에 맞춰 여시들이 각자 경험·정보·질문·답변을 주고받으며 수다 떠는 댓글 ${randInt(3, 5)}개를 생성하라. 기존 댓글에 대댓글(replyTo: "여시")을 다는 반응도 자연스럽게 섞어라.`
+  : `[${post.category}] 게시글이다. 현실 공감, 직설적인 조언(ㄴㄴ, ㅇㅇ 등), 드립이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개를 생성하라.`}
+3. "dmInvite": ${canSendDm ? "개인적인 정보 문의가 필요할 때만 1:1 쪽지 1개 생성, 아니면 null" : "null"}
 
 출력 JSON 스키마:
 {
-  "upvotesDelta": 0~10,
   "comments": [
-    { "author": "여시", "text": "댓글내용" }
+    { "author": "여시", "text": "댓글내용", "replyTo": null 또는 "여시" }
   ],
-  "newGalleryPost": null 또는 {
-    "category": "자유게시판 | 직겟 | 콧멍에트",
-    "title": "새 글 제목",
-    "content": "본문",
-    "firstComment": "첫 댓글"
-  },
   "dmInvite": null 또는 { "author": "닉네임", "message": "쪽지 첫 메시지" }
 }`;
 
-        const userPrompt = `[현재 글]
+        const userPrompt = `[현재 게시글]
 게시판: ${post.category}
 제목: ${post.title}
 본문:
 ${post.content}
 
-최근 댓글:
+최근 댓글 흐름:
 ${commentLog || "(아직 없음)"}
 
-상황: ${triggerContext || "새 댓글 요청"}
+상황: ${triggerContext || "댓글 새로고침 요청"}
 
-[중복 금지 기존 제목]
-${bannedTitles}
-
-JSON으로 생성해 줘.`;
+이 게시글 안에 달릴 새 댓글들만 JSON으로 생성해 줘.`;
 
         const result = await callLLM(sysPrompt, userPrompt, 4096);
         const tStr = nowTimeStr();
 
-        post.upvotes += Number(result.upvotesDelta) || 0;
-        post.views += randInt(10, 45);
-        if (post.upvotes >= 15) post.isPopular = true;
-
+        post.views += randInt(8, 35);
         const added = Array.isArray(result.comments) ? result.comments : [];
         added.forEach((c, idx) => {
           post.comments.push({
@@ -1890,7 +2018,7 @@ JSON으로 생성해 줘.`;
             isMine: false,
             text: c.text || "",
             time: tStr,
-            replyTo: null
+            replyTo: c.replyTo || null
           });
 
           if (post.isUserPost) {
@@ -1904,36 +2032,10 @@ JSON으로 생성해 줘.`;
           }
         });
 
-        if (result.newGalleryPost && result.newGalleryPost.title && !isDuplicateTitle(result.newGalleryPost.title, normalPosts)) {
-          const np = result.newGalleryPost;
-          const pid = state.nextPostId++;
-          const newObj = {
-            id: pid,
-            category: ["자유게시판", "직겟", "콧멍에트"].includes(np.category) ? np.category : "자유게시판",
-            title: np.title,
-            author: "여시",
-            isAnon: true,
-            time: tStr,
-            views: randInt(0, 40),
-            upvotes: randInt(0, 8),
-            isPopular: false,
-            hasNewActivity: true,
-            content: np.content || "",
-            comments: np.firstComment ? [{
-              id: Date.now() + 999,
-              author: "여시",
-              text: np.firstComment,
-              time: tStr,
-              replyTo: null
-            }] : []
-          };
-          const notices = state.posts.filter((p) => p.category === "공지");
-          const normals = state.posts.filter((p) => p.category !== "공지");
-          state.posts = [...notices, newObj, ...normals];
-        }
+        if (post.comments.length >= 12) post.isPopular = true;
 
         if (canSendDm && result.dmInvite && result.dmInvite.message) {
-          const sender = (result.dmInvite.author && result.dmInvite.author !== "여시") ? result.dmInvite.author : randomNicknameForNickBoard();
+          const sender = (result.dmInvite.author && result.dmInvite.author !== "여시") ? result.dmInvite.author : randomNicknameForDm();
           if (!state.dms[sender]) state.dms[sender] = [];
           state.dms[sender].push({ from: "them", text: result.dmInvite.message, time: tStr, unread: true });
           state.notifs.unshift({
@@ -1973,7 +2075,7 @@ JSON으로 생성해 줘.`;
       try {
         const history = state.dms[targetNick].slice(-10).map((m) => `${m.from === "me" ? "상대방" : targetNick}: ${m.text}`).join("\n");
         const sysPrompt = `너는 다음 카페 여성시대(${state.settings.galName})의 회원 "${targetNick}"이다.
-지금 1:1 쪽지(DM)로 대화 중이다. 과한 애교나 '언냐' 같은 말투 없이 담백하고 친근한 여시 반말체(~함, ~임, ~야, ~지, 헐, ㅋㅋㅋ)로 자연스럽게 1~2문장 답장하라.
+지금 1:1 쪽지(DM)로 대화 중이다. 담백하고 친근한 여시 반말체(~함, ~임, ~야, ~지, 헐, ㅋㅋㅋ)로 1~2문장 답장하라.
 JSON만 출력: { "reply": "답장 텍스트" }`;
 
         const res = await callLLM(sysPrompt, `[최근 쪽지 내역]\n${history}\n\n"${targetNick}"의 다음 답장 작성:`, 1024);
@@ -2008,26 +2110,37 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
       const newPost = {
         id: state.nextPostId++,
         category,
+        isNotice: false,
+        isPopular: false,
+        isUserPost: true,
         title,
         author: "여시",
-        isAnon: true,
-        isUserPost: true,
         time: nowTimeStr(),
         views: 0,
-        upvotes: 1,
-        isPopular: false,
         content,
         comments: []
       };
 
-      const notices = state.posts.filter((p) => p.category === "공지");
-      const normals = state.posts.filter((p) => p.category !== "공지");
-      state.posts = [...notices, newPost, ...normals];
+      state.posts.unshift(newPost);
       state.currentPage = 1;
       saveState();
 
       openPostDetail(newPost.id, true);
-      await generateAiRepliesForPost(newPost, "글쓴여시가 방금 새 글을 올림");
+      await generateAiCommentsOnly(newPost, "작성자가 방금 새 글을 올림");
+    }
+
+    function openCommentComposer(replyToLabel = null) {
+      state.replyTarget = replyToLabel;
+      state.showCommentInput = true;
+      state.openCommentMenuId = null;
+      render();
+      setTimeout(() => {
+        const ta = document.getElementById("commentText");
+        if (ta) {
+          ta.scrollIntoView({ behavior: "smooth", block: "center" });
+          ta.focus();
+        }
+      }, 50);
     }
 
     async function submitNewComment() {
@@ -2049,31 +2162,33 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
 
       const prevReplyTarget = state.replyTarget;
       state.replyTarget = null;
+      state.showCommentInput = false;
       saveState();
       render();
 
-      await generateAiRepliesForPost(
+      await generateAiCommentsOnly(
         post,
-        `${post.isUserPost ? "글쓴여시" : "한 여시"}가 방금 댓글을 남김: "${text}" ${prevReplyTarget ? `(답글 대상: ${prevReplyTarget})` : ""}`
+        `${post.isUserPost ? "작성자" : "한 여시"}가 방금 댓글을 남김: "${text}" ${prevReplyTarget ? `(답글 대상: ${prevReplyTarget})` : ""}`
       );
     }
 
-    function setReplyTarget(targetLabel) {
-      state.replyTarget = targetLabel;
-      render();
-      document.getElementById("commentText")?.focus();
-    }
-
-    function clearReplyTarget() {
-      state.replyTarget = null;
+    function toggleCommentMenu(e, cid) {
+      e.stopPropagation();
+      state.openCommentMenuId = state.openCommentMenuId === cid ? null : cid;
       render();
     }
 
-    function votePost() {
-      const post = state.posts.find((p) => p.id === state.currentPostId);
+    function closeCommentMenus() {
+      if (state.openCommentMenuId !== null) {
+        state.openCommentMenuId = null;
+        render();
+      }
+    }
+
+    function togglePostNotice(postId) {
+      const post = state.posts.find((p) => p.id === postId);
       if (!post) return;
-      post.upvotes += 1;
-      if (post.upvotes >= 15) post.isPopular = true;
+      post.isNotice = !post.isNotice;
       saveState();
       render();
     }
@@ -2093,27 +2208,18 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
     /* ================= 상단 헤더 동적 렌더링 ================= */
     function renderTopHeader() {
       const headerArea = document.getElementById("topHeaderArea");
-      const isSpecificBoard = state.view === "list" && ["자유게시판", "직겟", "콧멍에트", "내 글"].includes(state.activeTab);
 
-      if (isSpecificBoard) {
-        const boardTotal = state.posts.filter((p) => state.activeTab === "내 글" ? p.isUserPost : p.category === state.activeTab).length;
+      if (state.view === "detail") {
+        const post = state.posts.find((p) => p.id === state.currentPostId);
+        const bName = post ? boardDisplayName(post.category) : "";
         headerArea.innerHTML = `
-          <div class="sub-board-header">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <button style="border:none; background:transparent; font-size:20px; cursor:pointer; color:var(--text);" onclick="selectMainTab('최신글')">‹</button>
-              <span class="sub-board-title">${escapeHtml(state.activeTab)}</span>
+          <div class="detail-top-header">
+            <button style="border:none; background:transparent; font-size:21px; cursor:pointer; color:var(--text);" onclick="history.back()">‹</button>
+            <span class="detail-board-center" onclick="if(${Boolean(post)}) selectMainTab('${post ? post.category : "최신글"}')">${escapeHtml(bName)}</span>
+            <div class="detail-header-icons">
+              <button style="border:none; background:transparent; font-size:17px; cursor:pointer; color:var(--text);" onclick="if(${Boolean(post)}) togglePostNotice(${post ? post.id : 0})" title="공지 지정/해제">${post?.isNotice ? "📌" : "🔖"}</button>
+              <button style="border:none; background:transparent; font-size:18px; cursor:pointer; color:var(--text);" onclick="openSideDrawer()">☰</button>
             </div>
-            <div style="display:flex; align-items:center; gap:12px;">
-              <button class="auto-pill ${autoTimer ? "on" : ""}" style="color:${autoTimer ? "#fff" : "var(--text-sub)"}; border-color:var(--border);" onclick="toggleAutoRegen()">${autoTimer ? `자동 ${state.settings.autoSec}s` : "자동"}</button>
-              <button class="top-icon-btn" style="color:var(--text);" onclick="openModal('notifModal')">
-                🔔<span class="notif-dot" id="notifBadge" style="display:none;">0</span>
-              </button>
-              <button class="top-icon-btn" style="color:var(--text);" onclick="openSideDrawer()">☰</button>
-            </div>
-          </div>
-          <div class="sub-board-bar">
-            <span>새글 <strong style="color:var(--yeosi-red);">${boardTotal}</strong> / 36,304,965</span>
-            <span style="cursor:pointer;" onclick="openPostDetail(1001, true)">공지 보기</span>
           </div>
         `;
       } else {
@@ -2127,7 +2233,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
                 <button class="top-icon-btn" onclick="openModal('notifModal')">
                   🔔<span class="notif-dot" id="notifBadge" style="display:none;">0</span>
                 </button>
-                <button class="top-icon-btn" onclick="openModal('settingsModal')" title="API 설정">ⓘ</button>
+                <button class="top-icon-btn" onclick="openModal('settingsModal')" title="설정">ⓘ</button>
                 <button class="top-icon-btn" onclick="openSideDrawer()">☰</button>
               </div>
             </div>
@@ -2144,22 +2250,57 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
       updateBadges();
     }
 
+    /* ================= 하단 바 동적 렌더링 ================= */
+    function renderBottomBar() {
+      const bottomArea = document.getElementById("bottomBarArea");
+      if (state.view === "detail") {
+        const post = state.posts.find((p) => p.id === state.currentPostId);
+        const cCount = post ? post.comments.length : 0;
+        bottomArea.innerHTML = `
+          <div class="yeosi-bottom-bar">
+            <button class="b-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⌃</button>
+            <button class="b-text-btn" onclick="openCommentComposer(null)">댓글쓰기</button>
+            <button class="b-text-btn" onclick="document.getElementById('commentSectionAnchor')?.scrollIntoView({behavior:'smooth'})">
+              댓글 <span class="detail-reply-pill">${cCount}</span>
+            </button>
+            <button class="b-text-btn" style="flex:0 0 46px;" onclick="if(${Boolean(post)}) generateAiCommentsOnly(state.posts.find(p=>p.id===${post ? post.id : 0}))" title="댓글 새로고침">↻</button>
+            ${post?.isUserPost ? `<button class="b-text-btn" style="flex:0 0 46px; color:var(--yeosi-red);" onclick="deletePost(${post.id})">삭제</button>` : `<button class="b-text-btn" style="flex:0 0 46px;" onclick="togglePostNotice(${post ? post.id : 0})">⋮</button>`}
+          </div>
+        `;
+      } else {
+        bottomArea.innerHTML = `
+          <div class="yeosi-bottom-bar">
+            <button class="b-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⌃</button>
+            <button class="b-text-btn" onclick="toggleSearchDrawer()">검색하기</button>
+            <button class="b-text-btn" onclick="openWriteView(true)">글쓰기</button>
+            <button class="b-text-btn" onclick="refreshGalleryPosts()">새글보기</button>
+          </div>
+        `;
+      }
+    }
+
     /* ================= 메인 뷰 렌더링 ================= */
     function render() {
       renderTopHeader();
+      renderBottomBar();
       const container = document.getElementById("mainView");
 
       if (state.view === "list") {
-        const isMainHome = ["최신글", "인기글", "직겟", "콧멍에트"].includes(state.activeTab);
+        const topTabs = [
+          { key: "최신글", label: "최신글" },
+          { key: "인기글", label: "인기글" },
+          { key: "자유게시판", label: "자유게시판" },
+          { key: "직장인 대나무숲", label: "직장인 대나무숲" },
+          { key: "야마방", label: "야마방" },
+          { key: "달글", label: "달글" }
+        ];
         const q = state.searchQuery.toLowerCase();
 
-        const noticePost = state.posts.find((p) => p.category === "공지");
-        const normalPosts = state.posts.filter((p) => p.category !== "공지");
-
-        const filtered = normalPosts.filter((p) => {
+        const noticePost = state.posts.find((p) => p.isNotice);
+        const filtered = state.posts.filter((p) => {
           if (state.activeTab === "내 글" && !p.isUserPost) return false;
           if (state.activeTab === "인기글" && !p.isPopular) return false;
-          if (["자유게시판", "직겟", "콧멍에트"].includes(state.activeTab) && p.category !== state.activeTab) return false;
+          if (["자유게시판", "직장인 대나무숲", "야마방", "달글"].includes(state.activeTab) && p.category !== state.activeTab) return false;
           if (q && !p.title.toLowerCase().includes(q) && !p.content.toLowerCase().includes(q)) return false;
           return true;
         });
@@ -2179,13 +2320,11 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
         }
 
         container.innerHTML = `
-          ${isMainHome ? `
-            <div class="main-tabs">
-              ${["최신글", "인기글", "직겟", "콧멍에트"].map((t) => `
-                <button class="main-tab-btn ${state.activeTab === t ? "active" : ""}" onclick="selectMainTab('${t}')">${t}</button>
-              `).join("")}
-            </div>
-          ` : ""}
+          <div class="main-tabs">
+            ${topTabs.map((t) => `
+              <button class="main-tab-btn ${state.activeTab === t.key ? "active" : ""}" onclick="selectMainTab('${t.key}')">${t.label}</button>
+            `).join("")}
+          </div>
 
           ${noticePost && state.activeTab === "최신글" ? `
             <div class="notice-strip" onclick="openPostDetail(${noticePost.id}, true)">
@@ -2196,7 +2335,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
           ` : ""}
 
           <div>
-            ${pagedPosts.length === 0 ? `<div class="empty-box">${state.activeTab === "내 글" ? "작성한 글이 없음" : "게시글이 없음 · 하단 [새글보기] 눌러봐"}</div>` : pagedPosts.map((p) => `
+            ${pagedPosts.length === 0 ? `<div class="empty-box">${state.activeTab === "내 글" ? "작성한 글이 없음" : "게시글이 없음"}</div>` : pagedPosts.map((p) => `
               <div class="post-row ${p.isUserPost ? "mine" : ""}" onclick="openPostDetail(${p.id}, true)">
                 <div class="post-row-left">
                   <div class="post-row-title">${escapeHtml(p.title)}</div>
@@ -2208,7 +2347,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
                     <span>·</span>
                     <span>조회 ${p.views}</span>
                   </div>
-                  ${["최신글", "인기글", "내 글"].includes(state.activeTab) ? `<div class="post-row-board">${escapeHtml(p.category)}</div>` : ""}
+                  ${["최신글", "인기글", "내 글"].includes(state.activeTab) ? `<div class="post-row-board">${escapeHtml(boardDisplayName(p.category))}</div>` : ""}
                 </div>
                 ${p.comments.length > 0 ? `<div class="reply-circle">${p.comments.length}</div>` : ""}
               </div>
@@ -2217,110 +2356,141 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
           ${paginationHtml}
         `;
       } else if (state.view === "detail") {
-        const post = state.posts.find((p) => p.id === state.currentPostId);
+        const postIdx = state.posts.findIndex((p) => p.id === state.currentPostId);
+        const post = state.posts[postIdx];
         if (!post) return goHome(false);
 
+        const prevPost = postIdx > 0 ? state.posts[postIdx - 1] : null;
+        const nextPost = postIdx < state.posts.length - 1 ? state.posts[postIdx + 1] : null;
+
         container.innerHTML = `
-          <div class="sub-board-bar">
-            <span style="cursor:pointer; font-weight:700; color:var(--text);" onclick="history.back()">‹ 목록으로</span>
-            <div style="display:flex; gap:8px; align-items:center;">
-              ${post.isUserPost ? `<span style="color:var(--yeosi-red); cursor:pointer; font-weight:700;" onclick="deletePost(${post.id})">삭제</span>` : ""}
-              <button class="red-btn" style="padding:4px 9px; font-size:11.5px;" onclick="generateAiRepliesForPost(state.posts.find(p=>p.id===${post.id}))">+ 댓글 더보기</button>
-            </div>
-          </div>
-
-          <div class="detail-body" style="${post.isUserPost ? 'background:var(--mine-bg);' : ''}">
-            <div class="detail-board-tag">${escapeHtml(post.category)} ›</div>
-            <div class="detail-title">${escapeHtml(post.title)}</div>
-
-            <div class="detail-author-row">
-              <div class="yeosi-char-avatar" style="width:34px; height:34px; font-size:15px;">😐</div>
-              <div>
-                <div style="font-size:13px; font-weight:700; cursor:pointer;" onclick="openDmChat('', true)">${escapeHtml(post.author || "여시")} ${post.isUserPost ? "" : "💌"}</div>
-                <div class="post-row-meta" style="margin-top:1px;">
-                  <span>${post.time}</span>
-                  <span>·</span>
-                  <span>조회 ${post.views}</span>
-                </div>
+          <div class="detail-head-box">
+            <div style="flex:1; min-width:0;">
+              <div class="detail-title">${escapeHtml(post.title)}</div>
+              <div class="detail-meta-line">
+                <span style="cursor:pointer;" onclick="openDmChat('', true)">${escapeHtml(post.author || "여시")}</span>
+                <span>🕒 ${post.time}</span>
+                <span>👁️ ${post.views}</span>
               </div>
             </div>
-
-            <div class="detail-content">${escapeHtml(post.content)}</div>
-
-            <div style="display:flex; justify-content:center;">
-              <button class="like-btn ${post.upvotes > 0 ? "active" : ""}" onclick="votePost()">♡ 추천 <span>${post.upvotes}</span></button>
-            </div>
+            <div class="reply-circle">${post.comments.length}</div>
           </div>
 
-          <div class="sub-board-bar">
-            <span style="font-weight:700; color:var(--text);">댓글 ${post.comments.length}</span>
-            <span>익명 여시</span>
+          <div class="detail-content">${escapeHtml(post.content)}</div>
+
+          <div class="comment-sec-header" id="commentSectionAnchor">
+            <div class="comment-sec-title">
+              <span>💬 댓글</span>
+              <span style="color:var(--text-sub); font-weight:600;">${post.comments.length}</span>
+            </div>
+            <button class="comment-refresh-btn" onclick="generateAiCommentsOnly(state.posts.find(p=>p.id===${post.id}))" title="이 글 댓글 새로고침">↻</button>
           </div>
 
           <div>
             ${post.comments.map((c, idx) => {
               const isMyComment = Boolean(c.isMine || (post.isUserPost && c.isOp));
-              const anonLabel = c.isOp ? "글쓴여시" : `여시 ${idx + 1}`;
+              const isFirst = idx === 0;
               return `
               <div class="comment-item ${c.replyTo ? "reply" : ""} ${isMyComment ? "mine" : ""}">
-                <div class="comment-top">
+                <div class="comment-top-row">
                   <div>
-                    <span class="comment-author" onclick="openDmChat('', true)">${escapeHtml(c.author || "여시")}</span>
-                    ${c.isOp ? `<span class="op-tag">글쓴여시</span>` : ""}
-                    ${isMyComment && !c.isOp ? `<span class="op-tag">내 댓글</span>` : ""}
+                    <div class="comment-author" onclick="openDmChat('', true)">${c.replyTo ? "↳ " : ""}${escapeHtml(c.author || "여시")}</div>
+                    <div class="comment-time-row">
+                      <span>${c.time}</span>
+                      <span class="n-badge">N</span>
+                    </div>
+                    ${(isFirst || c.isOp || isMyComment) ? `
+                      <div class="comment-badge-row">
+                        ${isFirst ? `<span class="c-pill">첫댓글</span>` : ""}
+                        ${c.isOp ? `<span class="c-pill">작성자</span>` : ""}
+                        ${isMyComment && !c.isOp ? `<span class="c-pill gray">내 댓글</span>` : ""}
+                      </div>
+                    ` : ""}
                   </div>
-                  <div style="display:flex; gap:8px; color:var(--text-sub); font-size:11px;">
-                    <span>${c.time}</span>
-                    <span style="cursor:pointer; font-weight:600;" onclick="setReplyTarget('${anonLabel}')">답글</span>
-                    ${isMyComment ? `<span style="cursor:pointer; color:var(--yeosi-red);" onclick="deleteComment(${post.id}, ${c.id})">삭제</span>` : ""}
-                  </div>
+                  <button class="comment-more-btn" onclick="toggleCommentMenu(event, ${c.id})">⋮</button>
                 </div>
+
+                ${state.openCommentMenuId === c.id ? `
+                  <div class="comment-menu-pop" onclick="event.stopPropagation()">
+                    <div class="comment-menu-item" onclick="openCommentComposer('여시')">답글 쓰기</div>
+                    <div class="comment-menu-item" onclick="openDmChat('', true)">쪽지 보내기</div>
+                    ${isMyComment ? `<div class="comment-menu-item" style="color:var(--yeosi-red);" onclick="deleteComment(${post.id}, ${c.id})">삭제</div>` : ""}
+                  </div>
+                ` : ""}
+
                 <div class="comment-text">${c.replyTo ? `<span class="mention">@${escapeHtml(c.replyTo)}</span>` : ""}${escapeHtml(c.text)}</div>
               </div>
             `;
             }).join("")}
           </div>
 
-          <div class="comment-form">
-            ${state.replyTarget ? `
-              <div style="font-size:12px; color:var(--yeosi-red); font-weight:700; display:flex; justify-content:space-between;">
-                <span>↳ @${escapeHtml(state.replyTarget)} 에게 답글 쓰는 중</span>
-                <span style="cursor:pointer;" onclick="clearReplyTarget()">취소 ✕</span>
+          ${state.showCommentInput ? `
+            <div class="comment-form">
+              ${state.replyTarget ? `
+                <div style="font-size:12px; color:var(--yeosi-red); font-weight:700; display:flex; justify-content:space-between;">
+                  <span>↳ @${escapeHtml(state.replyTarget)} 답글</span>
+                  <span style="cursor:pointer;" onclick="state.replyTarget=null; render();">취소 ✕</span>
+                </div>
+              ` : ""}
+              <textarea id="commentText" class="comment-textarea" placeholder="댓글 입력"></textarea>
+              <div style="display:flex; gap:6px;">
+                <button class="page-btn" style="padding:0 12px;" onclick="state.showCommentInput=false; state.replyTarget=null; render();">닫기</button>
+                <button class="red-btn" style="flex:1; padding:9px;" onclick="submitNewComment()">등록</button>
+              </div>
+            </div>
+          ` : `
+            <div class="write-comment-pill-wrap">
+              <button class="write-comment-pill-btn" onclick="openCommentComposer(null)">✏️ 댓글쓰기</button>
+            </div>
+          `}
+
+          <div class="prev-next-box">
+            ${prevPost ? `
+              <div class="prev-next-row" onclick="openPostDetail(${prevPost.id}, true)">
+                <span style="color:var(--text-sub); flex-shrink:0;">이전</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">${escapeHtml(prevPost.title)}</span>
+                <span style="color:var(--yeosi-red); font-weight:700;">(${prevPost.comments.length})</span>
               </div>
             ` : ""}
-            <textarea id="commentText" class="comment-textarea" placeholder="댓글을 남겨보세요 (익명 여시로 등록됨)"></textarea>
-            <button class="red-btn" style="padding:10px; font-size:13.5px;" onclick="submitNewComment()">등록</button>
+            ${nextPost ? `
+              <div class="prev-next-row" onclick="openPostDetail(${nextPost.id}, true)">
+                <span style="color:var(--text-sub); flex-shrink:0;">다음</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">${escapeHtml(nextPost.title)}</span>
+                <span style="color:var(--yeosi-red); font-weight:700;">(${nextPost.comments.length})</span>
+              </div>
+            ` : ""}
           </div>
         `;
       } else if (state.view === "write") {
         container.innerHTML = `
-          <div class="sub-board-bar">
-            <span style="cursor:pointer; font-weight:700; color:var(--text);" onclick="history.back()">✕ 취소</span>
-            <span style="font-weight:700; color:var(--text);">글쓰기</span>
-            <span style="cursor:pointer; font-weight:700; color:var(--yeosi-red);" onclick="submitNewPost()">등록</span>
+          <div class="detail-top-header">
+            <span style="cursor:pointer; font-size:15px;" onclick="history.back()">✕</span>
+            <span style="font-weight:700; font-size:15.5px;">글쓰기</span>
+            <span style="cursor:pointer; font-weight:700; color:var(--yeosi-red); font-size:14.5px;" onclick="submitNewPost()">등록</span>
           </div>
 
           <div class="write-box">
             <select id="writeCategory" class="write-select" style="width:100%;">
               <option value="자유게시판">자유게시판</option>
-              <option value="직겟">직겟 (직장인게시판)</option>
-              <option value="콧멍에트">콧멍에트 (정보/질문)</option>
+              <option value="직장인 대나무숲">직장인 대나무숲</option>
+              <option value="야마방">야마방🤬</option>
+              <option value="달글">달글</option>
             </select>
 
-            <input type="text" id="writeTitle" class="write-input" placeholder="제목을 입력하세요" />
-            <textarea id="writeContent" class="write-textarea" placeholder="내용을 입력하세요.&#10;[직겟]엔 회사 썰·퇴근 마려움, [콧멍에트]엔 궁금한 정보 물어보면 현직자 여시들이 답해줌"></textarea>
+            <input type="text" id="writeTitle" class="write-input" placeholder="제목" />
+            <textarea id="writeContent" class="write-textarea" placeholder="내용을 입력하세요"></textarea>
 
-            <button class="red-btn" style="padding:11px; font-size:14px;" onclick="submitNewPost()">등록하기</button>
+            <button class="red-btn" style="padding:11px; font-size:14px;" onclick="submitNewPost()">등록</button>
           </div>
         `;
       } else if (state.view === "dmList") {
         const nicks = Object.keys(state.dms);
         container.innerHTML = `
-          <div class="sub-board-bar">
-            <span style="font-weight:700; color:var(--text);">💌 1:1 쪽지함</span>
-            <span style="cursor:pointer; color:var(--yeosi-red);" onclick="goHome(true)">돌아가기</span>
+          <div class="detail-top-header">
+            <span style="font-weight:700; font-size:15px;">💌 쪽지함</span>
+            <span style="cursor:pointer; color:var(--yeosi-red); font-size:13px;" onclick="goHome(true)">돌아가기</span>
           </div>
-          ${nicks.length === 0 ? `<div class="empty-box">주고받은 쪽지가 없음</div>` : nicks.map((nick) => {
+          ${nicks.length === 0 ? `<div class="empty-box">쪽지 내역이 없음</div>` : nicks.map((nick) => {
             const list = state.dms[nick];
             const last = list[list.length - 1];
             const hasUnread = list.some((m) => m.unread);
@@ -2339,10 +2509,10 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
         const nick = state.currentDmNick;
         const msgs = state.dms[nick] || [];
         container.innerHTML = `
-          <div class="sub-board-bar">
-            <span style="cursor:pointer; font-weight:700; color:var(--text);" onclick="history.back()">‹ 쪽지함</span>
-            <span style="font-weight:700; color:var(--text);">${escapeHtml(nick)}</span>
-            <span style="cursor:pointer; color:var(--yeosi-red);" onclick="deleteDmThread('${escapeHtml(nick)}'); history.back();">삭제</span>
+          <div class="detail-top-header">
+            <span style="cursor:pointer; font-size:18px;" onclick="history.back()">‹</span>
+            <span style="font-weight:700; font-size:15px;">${escapeHtml(nick)}</span>
+            <span style="cursor:pointer; color:var(--yeosi-red); font-size:12.5px;" onclick="deleteDmThread('${escapeHtml(nick)}'); history.back();">삭제</span>
           </div>
 
           <div class="dm-messages" id="dmScrollBox">
@@ -2356,7 +2526,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
 
           <div class="comment-form" style="position:sticky; bottom:48px;">
             <div style="display:flex; gap:6px;">
-              <input type="text" id="dmInput" class="search-input" placeholder="쪽지 내용 입력..." onkeydown="if(event.key==='Enter') sendDmMessage()" />
+              <input type="text" id="dmInput" class="search-input" placeholder="쪽지 입력" onkeydown="if(event.key==='Enter') sendDmMessage()" />
               <button class="red-btn" onclick="sendDmMessage()">전송</button>
             </div>
           </div>
