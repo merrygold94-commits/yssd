@@ -902,7 +902,7 @@
   </style>
 </head>
 <body onclick="closeCommentMenus()">
-  <div class="loading-toast" id="loadingToast">불러오는 중...</div>
+  <div class="loading-toast" id="loadingToast">불러오는 중</div>
 
   <div class="app-container" id="app">
     <div id="topHeaderArea"></div>
@@ -1108,7 +1108,7 @@
       }
     })();
 
-    const STORAGE_KEY = "yeosi_real_sim_v2";
+    const STORAGE_KEY = "yeosi_real_sim_v3";
     const SPECIFIC_BOARDS = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
     const POSTS_PER_PAGE = 10;
 
@@ -1118,7 +1118,7 @@
       model: "google/gemini-3-flash-preview",
       autoSec: 120,
       galName: "＊여성시대＊ 차분한 20대들의 알흠다운 공간",
-      galVibe: "실제 다음 카페 여성시대 회원들의 담백하고 현실적인 반말체. 절대 금지: '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~', 과장되게 우는 말투. 실제 여시들처럼 무심하고 시니컬하면서도 웃긴 현실 반말(~함, ~임, ~지, ~거야?, ~인듯, ㄴㄴ, ㅇㅇ, 개웃기네, 존나, 아 퇴근마렵다, 헐)을 쓴다. 참고: 여성시대 운영진 명칭은 '대빵'이며, '여시지기' 같은 표현은 절대 쓰지 않는다. 게시판별 성격: [자유게시판] 일상 잡담·질문, [직장인 대나무숲] 퇴근 염원·상사 빌런·회사 썰, [야마방] 뒷담·성적인 고민·집안/인간관계 스트레스·남친 관련 야마도는 글, [달글] 하나의 주제(예: 요가 달글)를 세워두고 댓글로 그 주제에 대해 여시들끼리 계속 수다 떠는 스레드형 게시판.",
+      galVibe: "실제 다음 카페 여성시대 회원들의 자연스러운 구어체 반말. [절대 금지 규칙] 1) 문장 끝에 온점(마침표 .) 절대 찍지 마라 (중간 말줄임표 .. 나 ... 는 가능하지만 끝맺음 마침표 금지). 2) '년' 워딩 절대 금지. 3) '~해라', '~하라' 같은 명령조와 '~하다' 체 종결어미 절대 금지 ('개피곤하다' X -> '개피곤해 ㅅㅂ' O). 4) '언냐', 'ㅠㅠ' 남발, '토닥토닥' 같은 남초식 가짜 흉내 금지. 5) 운영진 명칭이 나올 경우 반드시 '대빵'이며 '여시지기' 금지. [게시글 vs 댓글 말투 차이] 게시글 본문은 혼잣말 개념이라 음슴체(~함, ~임)나 푸념 구어체(~해, ~야, ㅅㅂ, ㅈㄴ)를 섞어 쓴다. 반면 댓글은 서로 대화하는 느낌이라 음슴체를 남발하지 않고(쓰더라도 문장 중간에 잠깐 쓰고 끝맺음은 피함) '~했어?', '~야?', '~더라', '~해', '~임' 같은 자연스러운 여시 말투를 쓴다. 댓글 예시: '손절이 답임 ㅈㄴ 피를 말려 그런 애들은', '읽씹하거나 단톡방 알림 끄고 살아 여시 정신 건강이 1순위임', '나도 그런 애 있었는데 연 끊으니까 귀신같이 인생 평화로워지더라'.",
       userNick: "흑당버블티",
       darkMode: false
     };
@@ -1135,7 +1135,7 @@
         views: 18420,
         content: "요즘 자게 올라오는 썰들 퀄리티 미쳤음 다들 개웃겨서 출근길에 폰 보다가 웃참 실패함 ㅋㅋㅋㅋ",
         comments: [
-          { id: 1, author: "여시", text: "인정 ㅋㅋㅋㅋㅋ 어제 새벽반 레전드였음", time: "18:12", replyTo: null },
+          { id: 1, author: "여시", text: "인정 ㅋㅋㅋㅋㅋ 어제 새벽반 레전드였어", time: "18:12", replyTo: null },
           { id: 2, author: "여시", text: "공지 올라온거 개웃기네", time: "18:15", replyTo: null }
         ]
       },
@@ -1144,19 +1144,19 @@
         category: "야마방",
         isNotice: false,
         isPopular: true,
-        title: "소개팅하고 왔는데 대화 하는거랑은 괜찮은데 외적인거에서 걸리면 어때....",
+        title: "소개팅하고 왔는데 대화 하는거랑은 괜찮은데 외적인거에서 걸리면 어때",
         author: "여시",
         time: "19:45",
         views: 175,
-        content: "키 정확히는 모르겠는데 내 키가 163인데 어깨 높이가 나랑 같아...\n커봤자 170 되려나... 그리고 얼굴도 쌍커풀 진해서 약간 피곤?해보이는 인상이고...\n남성성이 안느껴져 ㅋㅋㅋㅋㅋㅋ 체구도 작고.... 좋게 말해야 동안? 약간 남동생 느낌.....? ㅋㅋㅋㅋㅋㅋ\n아 대화 너무 잘통해서 고민이다",
+        content: "키 정확히는 모르겠는데 내 키가 163인데 어깨 높이가 나랑 같아\n커봤자 170 되려나 그리고 얼굴도 쌍커풀 진해서 약간 피곤?해보이는 인상이고\n남성성이 안느껴져 ㅋㅋㅋㅋㅋㅋ 체구도 작고 좋게 말해야 동안? 약간 남동생 느낌? ㅋㅋㅋㅋㅋㅋ\n아 대화 너무 잘통해서 고민이야",
         comments: [
           { id: 11, author: "여시", text: "ㄴㄴㄴㄴㄴ", time: "19:46", replyTo: null },
           { id: 12, author: "여시", text: "친구", time: "19:46", replyTo: null },
-          { id: 13, author: "여시", text: "외로우면 만나고 아니면 버려ㅜ 좆만이랑 연말에 데이트 어케함", time: "19:47", replyTo: null },
-          { id: 14, author: "여시", text: "노우.. 나도 저번주 소개팅남 대화 잘통했는데 키150후반..? 160초반이라 포기ㅋ.. 키가 나보다 작앗어..", time: "19:49", replyTo: null },
-          { id: 15, author: "여시", text: "ㄴㄴㄴㄴ...... 여시가 키 안 본다고 했어? 체구 작은 170짜리 소개시켜준 주선자 뭐임........", time: "19:51", replyTo: null },
-          { id: 16, author: "여시", isOp: true, text: "키 본다고 했음 ㅜ 주선자는 174-175 정도라 했는데 절대 이 키 아님... ㅎ", time: "19:53", replyTo: "여시" },
-          { id: 17, author: "여시", text: "난 이성은 섹텐이있어야해서 불가", time: "19:53", replyTo: null },
+          { id: 13, author: "여시", text: "외로우면 만나고 아니면 버려ㅜ 체구 작으면 연말에 데이트 어케해", time: "19:47", replyTo: null },
+          { id: 14, author: "여시", text: "노우 나도 저번주 소개팅남 대화 잘통했는데 키 160초반이라 포기함 키가 나보다 작았어", time: "19:49", replyTo: null },
+          { id: 15, author: "여시", text: "ㄴㄴㄴㄴ 여시가 키 안 본다고 했어? 체구 작은 170짜리 소개시켜준 주선자 뭐야", time: "19:51", replyTo: null },
+          { id: 16, author: "여시", isOp: true, text: "키 본다고 했어 ㅜ 주선자는 174-175 정도라 했는데 절대 이 키 아니야 ㅎ", time: "19:53", replyTo: "여시" },
+          { id: 17, author: "여시", text: "난 이성은 섹텐이 있어야해서 불가", time: "19:53", replyTo: null },
           { id: 18, author: "여시", text: "ㄴㄴㄴㄴㄴ 절대", time: "20:27", replyTo: null }
         ]
       },
@@ -1169,10 +1169,10 @@
         author: "여시",
         time: "22:14",
         views: 312,
-        content: "업무 보고하고 있는데 갑자기 자기는 원래 T라서 공감을 잘 못한다느니 어쩌고 20분째 자기소개함\n아니 팀장님 MBTI 안 궁금하고요 결재나 빨리 해주세요 제발...",
+        content: "업무 보고하고 있는데 갑자기 자기는 원래 T라서 공감을 잘 못한다느니 어쩌고 20분째 자기소개함\n아니 팀장님 MBTI 안 궁금하고요 결재나 빨리 해주세요 제발 개피곤해 ㅅㅂ",
         comments: [
-          { id: 21, author: "여시", text: "개웃기네 ㅋㅋㅋㅋㅋ 나이 먹고 MBTI 과몰입하는 상사 진짜 최악임", time: "22:15", replyTo: null },
-          { id: 22, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었음 하", time: "22:16", replyTo: null }
+          { id: 21, author: "여시", text: "개웃기네 ㅋㅋㅋㅋㅋ 나이 먹고 MBTI 과몰입하는 상사 진짜 최악이야", time: "22:15", replyTo: null },
+          { id: 22, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었어 하", time: "22:16", replyTo: null }
         ]
       },
       {
@@ -1184,12 +1184,12 @@
         author: "여시",
         time: "21:30",
         views: 289,
-        content: "요가하는 여시들 다 모여라\n하타 빈야사 아쉬탕가 다 상관없음 오늘 수련한거랑 매트 정보 자유롭게 떠들자",
+        content: "요가하는 여시들 다 모여\n하타 빈야사 아쉬탕가 다 상관없음 오늘 수련한거랑 매트 정보 자유롭게 떠들자",
         comments: [
-          { id: 31, author: "여시", text: "나 오늘 3개월 만에 핀차 성공해서 기분 개좋음 ㅋㅋㅋㅋ", time: "21:32", replyTo: null },
-          { id: 32, author: "여시", text: "헐 핀차 부러워 난 아직 돌핀에서도 팔 부들부들 떨림", time: "21:34", replyTo: null },
-          { id: 33, author: "여시", text: "여시들 매트 만두카 프로 vs 룰루레몬 더매트 뭐가 덜 미끄러워? 땀 많은 편임", time: "21:38", replyTo: null },
-          { id: 34, author: "여시", text: "땀 많으면 무조건 룰루레몬 더매트! 만두카는 길들이기 전까지 좀 미끄러움", time: "21:40", replyTo: "여시" }
+          { id: 31, author: "여시", text: "나 오늘 3개월 만에 핀차 성공해서 기분 개좋아 ㅋㅋㅋㅋ", time: "21:32", replyTo: null },
+          { id: 32, author: "여시", text: "헐 핀차 부러워 난 아직 돌핀에서도 팔 부들부들 떨려", time: "21:34", replyTo: null },
+          { id: 33, author: "여시", text: "여시들 매트 만두카 프로 vs 룰루레몬 더매트 뭐가 덜 미끄러워? 땀 많은 편이야", time: "21:38", replyTo: null },
+          { id: 34, author: "여시", text: "땀 많으면 무조건 룰루레몬 더매트 사 만두카는 길들이기 전까지 좀 미끄럽더라", time: "21:40", replyTo: "여시" }
         ]
       }
     ];
@@ -1215,6 +1215,16 @@
     let autoTimer = null;
     let autoRunCount = 0;
     let isBusy = false;
+
+    /* AI 출력 텍스트 후처리: 문장 끝 온점(.) 제거 + 금지 워딩 필터 */
+    function cleanYeosiText(str) {
+      let s = String(str || "").trim();
+      // 문장 끝이나 줄바꿈 직전의 단독 온점(.) 제거 (.. 또는 ... 은 유지)
+      s = s.replace(/(?<!\.)\.(?=\s*($|\n))/g, "");
+      // 금지 워딩 정제
+      s = s.replace(/년들/g, "애들").replace(/그\s*년/g, "그 애").replace(/미친\s*년/g, "미친 사람");
+      return s;
+    }
 
     /* ================= 두 손가락 꾹 누르기 관리자 전환 제스처 ================= */
     let twoFingerTimer = null;
@@ -1260,11 +1270,11 @@
 
       if (!state.isAdmin) {
         titleEl.textContent = "대빵(관리자) 모드로 전환할까?";
-        descEl.textContent = "전환하면 타인 게시글·댓글 수정 및 삭제, 중복 글 정리 기능을 사용할 수 있어.";
+        descEl.textContent = "전환하면 타인 게시글·댓글 수정 및 삭제, 중복 글 정리 기능을 사용할 수 있어";
         btnEl.textContent = "관리자 전환";
       } else {
         titleEl.textContent = "일반 회원 모드로 돌아갈까?";
-        descEl.textContent = "관리자 전용 수정·삭제 메뉴가 다시 숨겨져.";
+        descEl.textContent = "관리자 전용 수정·삭제 메뉴가 다시 숨겨져";
         btnEl.textContent = "일반 모드 전환";
       }
       document.getElementById("adminGestureModal").style.display = "flex";
@@ -1409,7 +1419,7 @@
           state.notifs = (raw.notifs || []).slice(0, 50);
           state.dms = raw.dms || {};
         } else {
-          const prevRaw = JSON.parse(localStorage.getItem("yeosi_real_sim_v1") || localStorage.getItem("dc_ai_sim_main") || "null");
+          const prevRaw = JSON.parse(localStorage.getItem("yeosi_real_sim_v2") || localStorage.getItem("yeosi_real_sim_v1") || localStorage.getItem("dc_ai_sim_main") || "null");
           if (prevRaw?.settings?.apiKey) {
             state.settings.provider = prevRaw.settings.provider || "openrouter";
             state.settings.apiKey = prevRaw.settings.apiKey;
@@ -1751,7 +1761,7 @@
 
     function onProviderChange() {
       document.getElementById("fetchedModelSelect").style.display = "none";
-      document.getElementById("modelFetchStatus").textContent = "제공자 변경됨. [🔍 모델 조회] 클릭.";
+      document.getElementById("modelFetchStatus").textContent = "제공자 변경됨 [🔍 모델 조회] 클릭";
     }
 
     async function fetchAvailableGeminiModels() {
@@ -1762,7 +1772,7 @@
       const statusEl = document.getElementById("modelFetchStatus");
 
       btn.disabled = true;
-      btn.textContent = "조회 중...";
+      btn.textContent = "조회 중";
 
       try {
         let geminiModels = [];
@@ -1999,8 +2009,8 @@
 
       showToast(
         isAuto
-          ? (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글 올라오는 중...` : "새글 올라오는 중...")
-          : (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글보기 불러오는 중...` : "새글보기 불러오는 중...")
+          ? (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글 올라오는 중` : "새글 올라오는 중")
+          : (targetBoard ? `[${boardDisplayName(targetBoard)}] 새글보기 불러오는 중` : "새글보기 불러오는 중")
       );
 
       try {
@@ -2045,7 +2055,7 @@
           : Object.entries(boardSeedsMap).map(([k, v]) => `${k}: ${v[Math.floor(Math.random() * v.length)]}`).join(", ");
 
         const boardConstraintRule = targetBoard
-          ? `6. [게시판 고정 엄수] 현재 유저가 "${targetBoard}" 게시판 내부에 있으므로, 생성하는 모든 newPosts의 category는 반드시 "${targetBoard}"로만 지정하라! 다른 게시판 글을 절대 섞지 마라.`
+          ? `6. [게시판 고정 엄수] 현재 유저가 "${targetBoard}" 게시판 내부에 있으므로, 생성하는 모든 newPosts의 category는 반드시 "${targetBoard}"로만 지정해 다른 게시판 글 절대 섞지 마`
           : `6. 게시판별 주제 엄수:
    - "자유게시판": 일상 잡담, 유머, 소소한 질문
    - "직장인 대나무숲": 퇴근 마려움, 상사 빌런, 회사 생활, 점심/월급/이직 썰
@@ -2054,21 +2064,27 @@
 
         const rollDm = Math.random();
         const userInvolvedPosts = scopePosts.filter(isUserInvolvedPost);
-        let dmDirective = "lateDm은 반드시 null로 출력하라.";
+        let dmDirective = "lateDm은 반드시 null로 출력할 것";
         if (rollDm < 0.10 && userInvolvedPosts.length > 0) {
           const pick = userInvolvedPosts[Math.floor(Math.random() * userInvolvedPosts.length)];
-          dmDirective = `이번 턴에는 낮은 확률로 1:1 쪽지(lateDm)가 1개 온다. 대상 글 ID:${pick.id} ("${pick.title}"). 공개 댓글로 물어보기 조심스러운 정보나 개인적인 질문을 담백한 여시 말투로 짧게 보내라.`;
+          dmDirective = `이번 턴에는 낮은 확률로 1:1 쪽지(lateDm)가 1개 옴 대상 글 ID:${pick.id} ("${pick.title}") 공개 댓글로 물어보기 조심스러운 정보나 개인적인 질문을 담백한 여시 말투로 짧게 작성`;
         }
 
-        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 실시간 게시판 시뮬레이터다.
+        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 실시간 게시판 시뮬레이터야
 분위기: ${state.settings.galVibe}
 
-절대 금지 사항:
-1. '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 남초식 가짜 여초 흉내 말투 절대 금지!
-2. 운영진 명칭이 언급될 경우 반드시 '대빵'이라고 부르며, '여시지기' 같은 단어는 절대 쓰지 마라.
-3. 실제 여성시대 회원들처럼 담백하고 시니컬하면서도 웃긴 현실 반말체(~함, ~임, ~지, ~거야?, ~인듯, ㄴㄴ, ㅇㅇ, 개웃기네, 존나, 아 퇴근하고싶다, 헐)를 사용하라.
-4. 모든 게시판의 작성자(author)는 "여시"로 표기한다.
-5. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글을 절대 만들지 마라.
+절대 금지 사항 (어길 시 실패):
+1. 문장 끝에 온점(마침표 .) 절대 찍지 마 (예: '짜증남.' X -> '짜증남' O / '개피곤하다.' X -> '개피곤해 ㅅㅂ' O)
+2. '년' 워딩(미친년, 그년 등) 절대 쓰지 마
+3. '~해라', '~하라' 같은 명령조와 '~하다' 체 종결어미 쓰지 마 ('개피곤하다' 대신 '개피곤해', '손절해라' 대신 '손절이 답임' 또는 '손절해')
+4. 게시글 본문은 혼잣말 느낌이라 음슴체(~함, ~임)와 구어체(~해, ~야, ㅅㅂ, ㅈㄴ)를 섞어도 되지만, 댓글은 대화체라서 음슴체 남발을 피하고 '~했어?', '~야?', '~더라', '~해', '~임' 위주로 자연스럽게 써
+   [실제 여시 댓글 예시]
+   - "손절이 답임 ㅈㄴ 피를 말려 그런 애들은"
+   - "읽씹하거나 단톡방 알림 끄고 살아 여시 정신 건강이 1순위임"
+   - "나도 그런 애 있었는데 연 끊으니까 귀신같이 인생 평화로워지더라"
+5. 운영진 명칭이 언급될 경우 반드시 '대빵'이며 '여시지기' 금지
+6. 모든 게시판의 작성자(author)는 "여시"로 표기
+7. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글 금지
 ${boardConstraintRule}
 
 출력 JSON 스키마:
@@ -2078,10 +2094,10 @@ ${boardConstraintRule}
       "category": "${targetBoard || "자유게시판 | 직장인 대나무숲 | 야마방 | 달글"}",
       "title": "새 글 제목",
       "author": "여시",
-      "content": "본문 내용 (1~4줄)",
+      "content": "본문 내용 (1~4줄, 온점 금지)",
       "isPopular": true/false,
       "comments": [
-        { "author": "여시", "text": "담백하고 현실적인 댓글", "replyTo": null }
+        { "author": "여시", "text": "여시 실제 댓글 말투 (온점 금지)", "replyTo": null }
       ]
     }
   ],
@@ -2089,7 +2105,7 @@ ${boardConstraintRule}
     {
       "postId": 기존글ID숫자,
       "author": "여시",
-      "text": "댓글 내용 (달글이면 해당 달글 주제에 맞는 수다)",
+      "text": "댓글 내용 (온점 금지)",
       "replyTo": null
     }
   ],
@@ -2097,7 +2113,7 @@ ${boardConstraintRule}
 }`;
 
         const userPrompt = `[대상 게시판]
-${targetBoard ? `${targetBoard} (오직 이 게시판의 글만 생성할 것)` : "전체 게시판"}
+${targetBoard ? `${targetBoard} (오직 이 게시판의 글만 생성)` : "전체 게시판"}
 
 [이미 올라온 글 제목 목록 - 중복 금지]
 ${bannedTitles || "(없음)"}
@@ -2121,12 +2137,15 @@ ${oldCandidates || "(없음)"}
         lateComments.forEach((lc, idx) => {
           const target = scopePosts.find((p) => p.id === Number(lc.postId));
           if (!target) return;
+          const cleanTxt = cleanYeosiText(lc.text);
+          if (!cleanTxt) return;
+
           target.comments.push({
             id: Date.now() + 500 + idx,
             author: "여시",
             isOp: false,
             isMine: false,
-            text: lc.text || "",
+            text: cleanTxt,
             time: tStr,
             replyTo: lc.replyTo || null
           });
@@ -2136,7 +2155,7 @@ ${oldCandidates || "(없음)"}
 
           if (target.isUserPost || lc.replyTo) {
             state.notifs.unshift({
-              message: `💬 여시: "${(lc.text || "").slice(0, 26)}..."`,
+              message: `💬 여시: "${cleanTxt.slice(0, 26)}"`,
               postId: target.id,
               postTitle: target.title,
               time: tStr,
@@ -2146,7 +2165,8 @@ ${oldCandidates || "(없음)"}
         });
 
         newPosts.reverse().forEach((np) => {
-          if (!np.title || isDuplicateTitle(np.title, state.posts)) return;
+          const cleanTitle = cleanYeosiText(np.title);
+          if (!cleanTitle || isDuplicateTitle(cleanTitle, state.posts)) return;
           const pid = state.nextPostId++;
           const cat = targetBoard || (SPECIFIC_BOARDS.includes(np.category) ? np.category : "자유게시판");
           const isPop = Boolean(np.isPopular) || (np.comments && np.comments.length >= 4);
@@ -2155,26 +2175,26 @@ ${oldCandidates || "(없음)"}
             category: cat,
             isNotice: false,
             isPopular: isPop,
-            title: np.title,
+            title: cleanTitle,
             author: "여시",
             time: tStr,
             views: randInt(0, 95),
             hasNewActivity: true,
-            content: np.content || "",
+            content: cleanYeosiText(np.content),
             comments: (np.comments || []).map((c, i) => ({
               id: Date.now() + i + Math.floor(Math.random() * 1000),
               author: "여시",
-              text: c.text || "",
+              text: cleanYeosiText(c.text),
               time: tStr,
               replyTo: c.replyTo || null
-            }))
+            })).filter((c) => c.text)
           });
         });
 
         if (rollDm < 0.10 && result.lateDm && result.lateDm.message) {
           const sender = (result.lateDm.author && result.lateDm.author !== "여시") ? result.lateDm.author : randomNicknameForDm();
           if (!state.dms[sender]) state.dms[sender] = [];
-          state.dms[sender].push({ from: "them", text: result.lateDm.message, time: tStr, unread: true });
+          state.dms[sender].push({ from: "them", text: cleanYeosiText(result.lateDm.message), time: tStr, unread: true });
           state.notifs.unshift({
             message: `💌 ${sender} 님에게서 쪽지가 왔음`,
             dmNick: sender,
@@ -2200,32 +2220,37 @@ ${oldCandidates || "(없음)"}
     async function generateAiCommentsOnly(post, triggerContext = "", isAuto = false) {
       if (isBusy || !post) return;
       isBusy = true;
-      showToast(isAuto ? "댓글 업데이트 중..." : "새 댓글 불러오는 중...");
+      showToast(isAuto ? "댓글 업데이트 중" : "새 댓글 불러오는 중");
       try {
         const isDalgeul = post.category === "달글";
         const commentLog = post.comments.slice(-14).map((c, i) => `[${i + 1}] ${c.isOp ? "작성자" : "여시"}: ${c.text}`).join("\n");
         const canSendDm = isUserInvolvedPost(post) && Math.random() < 0.15;
 
-        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 댓글 시뮬레이터다.
+        const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 댓글 시뮬레이터야
 분위기: ${state.settings.galVibe}
 
-절대 금지:
-- '언냐', 'ㅠㅠ' 남발, '토닥토닥', '어머~' 같은 가짜 여초 흉내 말투 절대 금지!
-- 운영진 명칭이 나올 경우 반드시 '대빵'이며 '여시지기' 금지.
-- 모든 AI 댓글 작성자(author)는 "여시"로 통일하라.
-- 글 작성자(작성자) 사칭 금지.
+절대 금지 (어길 시 실패):
+1. 문장 끝에 온점(마침표 .) 절대 찍지 마 ('짜증남.' X -> '짜증남' O)
+2. '년' 워딩 절대 쓰지 마
+3. '~해라', '~하라' 같은 명령조와 '~하다' 체 종결어미 쓰지 마 ('개피곤하다' 대신 '개피곤해')
+4. 댓글에서는 음슴체 남발하지 말고(쓰더라도 문장 중간에 잠깐 쓰고 끝맺음은 피함) '~했어?', '~야?', '~더라', '~해', '~임' 같은 대화체 반말을 써
+   [참고 말투]
+   - "손절이 답임 ㅈㄴ 피를 말려 그런 애들은"
+   - "읽씹하거나 단톡방 알림 끄고 살아 여시 정신 건강이 1순위임"
+   - "나도 그런 애 있었는데 연 끊으니까 귀신같이 인생 평화로워지더라"
+5. 모든 AI 댓글 작성자(author)는 "여시"로 통일하고 글 작성자 사칭 금지
 
 규칙:
-1. 반드시 순수 JSON만 출력하라.
+1. 순수 JSON만 출력
 2. ${isDalgeul
-  ? `이 글은 [달글] 스레드다! 글 제목("${post.title}")과 본문의 주제에 맞춰 여시들이 각자 경험·정보·질문·답변을 주고받으며 수다 떠는 댓글 ${randInt(3, 5)}개를 생성하라. 기존 댓글에 대댓글(replyTo: "여시")을 다는 반응도 자연스럽게 섞어라.`
-  : `[${post.category}] 게시글이다. 현실 공감, 직설적인 조언(ㄴㄴ, ㅇㅇ 등), 드립이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개를 생성하라.`}
+  ? `이 글은 [달글] 스레드야 글 제목("${post.title}")과 본문의 주제에 맞춰 여시들이 각자 경험·정보·질문·답변을 주고받으며 수다 떠는 댓글 ${randInt(3, 5)}개 생성 기존 댓글에 대댓글(replyTo: "여시")을 다는 반응도 자연스럽게 섞기`
+  : `[${post.category}] 게시글이야 현실 공감, 직설적인 조언(ㄴㄴ, ㅇㅇ 등), 드립이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개 생성`}
 3. "dmInvite": ${canSendDm ? "개인적인 정보 문의가 필요할 때만 1:1 쪽지 1개 생성, 아니면 null" : "null"}
 
 출력 JSON 스키마:
 {
   "comments": [
-    { "author": "여시", "text": "댓글내용", "replyTo": null 또는 "여시" }
+    { "author": "여시", "text": "댓글내용 (온점 금지)", "replyTo": null 또는 "여시" }
   ],
   "dmInvite": null 또는 { "author": "닉네임", "message": "쪽지 첫 메시지" }
 }`;
@@ -2241,7 +2266,7 @@ ${commentLog || "(아직 없음)"}
 
 상황: ${triggerContext || "댓글 새로고침 요청"}
 
-이 게시글 안에 달릴 새 댓글들만 JSON으로 생성해 줘.`;
+이 게시글 안에 달릴 새 댓글들만 JSON으로 생성해줘`;
 
         const result = await callLLM(sysPrompt, userPrompt, 4096);
         const tStr = nowTimeStr();
@@ -2249,19 +2274,22 @@ ${commentLog || "(아직 없음)"}
         post.views += randInt(8, 35);
         const added = Array.isArray(result.comments) ? result.comments : [];
         added.forEach((c, idx) => {
+          const cleanTxt = cleanYeosiText(c.text);
+          if (!cleanTxt) return;
+
           post.comments.push({
             id: Date.now() + idx + Math.floor(Math.random() * 1000),
             author: "여시",
             isOp: false,
             isMine: false,
-            text: c.text || "",
+            text: cleanTxt,
             time: tStr,
             replyTo: c.replyTo || null
           });
 
           if (post.isUserPost) {
             state.notifs.unshift({
-              message: `💬 여시: "${(c.text || "").slice(0, 26)}..."`,
+              message: `💬 여시: "${cleanTxt.slice(0, 26)}"`,
               postId: post.id,
               postTitle: post.title,
               time: tStr,
@@ -2275,7 +2303,7 @@ ${commentLog || "(아직 없음)"}
         if (canSendDm && result.dmInvite && result.dmInvite.message) {
           const sender = (result.dmInvite.author && result.dmInvite.author !== "여시") ? result.dmInvite.author : randomNicknameForDm();
           if (!state.dms[sender]) state.dms[sender] = [];
-          state.dms[sender].push({ from: "them", text: result.dmInvite.message, time: tStr, unread: true });
+          state.dms[sender].push({ from: "them", text: cleanYeosiText(result.dmInvite.message), time: tStr, unread: true });
           state.notifs.unshift({
             message: `💌 ${sender} 님에게서 쪽지가 왔음`,
             dmNick: sender,
@@ -2309,18 +2337,18 @@ ${commentLog || "(아직 없음)"}
       saveState();
       render();
 
-      showToast(`${targetNick} 입력 중...`);
+      showToast(`${targetNick} 입력 중`);
       try {
         const history = state.dms[targetNick].slice(-10).map((m) => `${m.from === "me" ? "상대방" : targetNick}: ${m.text}`).join("\n");
-        const sysPrompt = `너는 다음 카페 여성시대(${state.settings.galName})의 회원 "${targetNick}"이다.
-지금 1:1 쪽지(DM)로 대화 중이다. 담백하고 친근한 여시 반말체(~함, ~임, ~야, ~지, 헐, ㅋㅋㅋ)로 1~2문장 답장하라.
+        const sysPrompt = `너는 다음 카페 여성시대(${state.settings.galName})의 회원 "${targetNick}"이야
+지금 1:1 쪽지(DM)로 대화 중이야 문장 끝에 온점(.) 찍지 말고, 명령조(~해라)나 ~하다 체 없이 담백하고 친근한 여시 반말체(~했어?, ~야, ~더라, ~해, 헐, ㅋㅋㅋ)로 1~2문장 답장해
 JSON만 출력: { "reply": "답장 텍스트" }`;
 
         const res = await callLLM(sysPrompt, `[최근 쪽지 내역]\n${history}\n\n"${targetNick}"의 다음 답장 작성:`, 1024);
         if (res.reply) {
           state.dms[targetNick].push({
             from: "them",
-            text: res.reply,
+            text: cleanYeosiText(res.reply),
             time: nowTimeStr(),
             unread: state.view !== "dmChat" || state.currentDmNick !== targetNick
           });
