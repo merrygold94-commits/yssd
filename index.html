@@ -1108,10 +1108,11 @@
       }
     })();
 
-    /* 앞으로 업데이트되어도 절대 변경하지 않는 영구 저장소 키 */
+    /* 영구 저장소 키 (업데이트되어도 절대 변경하지 않음) */
     const STORAGE_KEY = "yeosi_cafe_persistent_data";
     const LEGACY_KEYS = ["yeosi_real_sim_v3", "yeosi_real_sim_v2", "yeosi_real_sim_v1", "yeosi_cafe_sim_main"];
     const SPECIFIC_BOARDS = ["자유게시판", "직장인 대나무숲", "야마방", "달글"];
+    const RANDOM_HOME_BOARDS = ["자유게시판", "직장인 대나무숲", "야마방"];
     const POSTS_PER_PAGE = 10;
 
     const DEFAULT_SETTINGS = {
@@ -1138,7 +1139,7 @@
         content: "요즘 자게 올라오는 썰들 퀄리티 미쳤음 다들 개웃겨서 출근길에 폰 보다가 웃참 실패함 ㅋㅋㅋㅋ",
         comments: [
           { id: 1, author: "여시", text: "인정 ㅋㅋㅋㅋㅋ 어제 새벽반 레전드였어", time: "18:12", replyTo: null },
-          { id: 2, author: "여시", text: "공지 올라온거 개웃기네", time: "18:15", replyTo: null }
+          { id: 2, author: "여시", text: "공지 올라온거 개웃기네", time: "18:15", replyTo: "여시" }
         ]
       },
       {
@@ -1174,7 +1175,7 @@
         content: "업무 보고하고 있는데 갑자기 자기는 원래 T라서 공감을 잘 못한다느니 어쩌고 20분째 자기소개함\n아니 팀장님 MBTI 안 궁금하고요 결재나 빨리 해주세요 제발 개피곤해 ㅅㅂ",
         comments: [
           { id: 21, author: "여시", text: "개웃기네 ㅋㅋㅋㅋㅋ 나이 먹고 MBTI 과몰입하는 상사 진짜 최악이야", time: "22:15", replyTo: null },
-          { id: 22, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었어 하", time: "22:16", replyTo: null }
+          { id: 22, author: "여시", isOp: true, text: "진심 표정관리 안돼서 입술 깨물고 있었어 하", time: "22:16", replyTo: "여시" }
         ]
       },
       {
@@ -1189,7 +1190,7 @@
         content: "요가하는 여시들 다 모여\n하타 빈야사 아쉬탕가 다 상관없음 오늘 수련한거랑 매트 정보 자유롭게 떠들자",
         comments: [
           { id: 31, author: "여시", text: "나 오늘 3개월 만에 핀차 성공해서 기분 개좋아 ㅋㅋㅋㅋ", time: "21:32", replyTo: null },
-          { id: 32, author: "여시", text: "헐 핀차 부러워 난 아직 돌핀에서도 팔 부들부들 떨려", time: "21:34", replyTo: null },
+          { id: 32, author: "여시", text: "헐 핀차 부러워 난 아직 돌핀에서도 팔 부들부들 떨려", time: "21:34", replyTo: "여시" },
           { id: 33, author: "여시", text: "여시들 매트 만두카 프로 vs 룰루레몬 더매트 뭐가 덜 미끄러워? 땀 많은 편이야", time: "21:38", replyTo: null },
           { id: 34, author: "여시", text: "땀 많으면 무조건 룰루레몬 더매트 사 만두카는 길들이기 전까지 좀 미끄럽더라", time: "21:40", replyTo: "여시" }
         ]
@@ -1207,6 +1208,7 @@
       view: "list",
       currentPostId: null,
       replyTarget: null,
+      replyTargetCommentId: null,
       showCommentInput: false,
       openCommentMenuId: null,
       currentDmNick: null,
@@ -1224,6 +1226,20 @@
       s = s.replace(/(?<!\.)\.(?=\s*($|\n))/g, "");
       s = s.replace(/년들/g, "애들").replace(/그\s*년/g, "그 애").replace(/미친\s*년/g, "미친 사람");
       return s;
+    }
+
+    /* 댓글 배열에 새 댓글을 삽입하되, replyToIndex(1-based)가 있으면 해당 원댓글의 스레드 바로 아래에 배치 */
+    function insertCommentWithThreading(commentsArr, newCommentObj, replyToIndex) {
+      const idx = Number(replyToIndex);
+      if (idx >= 1 && idx <= commentsArr.length) {
+        let insertPos = idx;
+        while (insertPos < commentsArr.length && commentsArr[insertPos].replyTo) {
+          insertPos += 1;
+        }
+        commentsArr.splice(insertPos, 0, newCommentObj);
+      } else {
+        commentsArr.push(newCommentObj);
+      }
     }
 
     /* ================= 두 손가락 꾹 누르기 관리자 전환 제스처 ================= */
@@ -1270,7 +1286,7 @@
 
       if (!state.isAdmin) {
         titleEl.textContent = "대빵(관리자) 모드로 전환할까?";
-        descEl.textContent = "전환하면 타인 게시글·댓글 수정 및 삭제, 중복 글 정리 기능을 사용할 수 있어";
+        descEl.textContent = "전환하면 타인 게시글·댓글 수정 및 삭제, 알림 삭제, 중복 글 정리 기능을 사용할 수 있어";
         btnEl.textContent = "관리자 전환";
       } else {
         titleEl.textContent = "일반 회원 모드로 돌아갈까?";
@@ -1284,6 +1300,9 @@
       state.isAdmin = !state.isAdmin;
       closeModal("adminGestureModal");
       syncAdminSettingsUi();
+      if (document.getElementById("notifModal").style.display === "flex") {
+        renderNotifList();
+      }
       render();
       showToast(state.isAdmin ? "대빵(관리자) 모드 활성화됨" : "일반 회원 모드로 전환됨");
       setTimeout(hideToast, 2000);
@@ -1407,7 +1426,7 @@
       else goHome(false);
     });
 
-    /* ================= 영구 데이터 로드 & 구버전 자동 통합 ================= */
+    /* ================= 영구 데이터 로드 (사용자 커스텀 설정 및 게시글 절대 보존) ================= */
     function loadState() {
       try {
         const primaryRaw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -1417,7 +1436,7 @@
           })
           .filter(Boolean);
 
-        // 가장 최신 유효 설정 병합
+        // 1. 설정 병합 (primaryRaw에 저장된 사용자 커스텀 galName/galVibe/apiKey/model/userNick 무조건 우선 보존)
         let mergedSettings = { ...DEFAULT_SETTINGS };
         [...legacyRaws].reverse().forEach((r) => {
           if (r?.settings) {
@@ -1426,6 +1445,8 @@
             if (r.settings.model) mergedSettings.model = r.settings.model;
             if (r.settings.autoSec) mergedSettings.autoSec = r.settings.autoSec;
             if (r.settings.userNick) mergedSettings.userNick = r.settings.userNick;
+            if (r.settings.galName) mergedSettings.galName = r.settings.galName;
+            if (r.settings.galVibe) mergedSettings.galVibe = r.settings.galVibe;
             if (typeof r.settings.darkMode === "boolean") mergedSettings.darkMode = r.settings.darkMode;
           }
         });
@@ -1434,59 +1455,55 @@
         }
         state.settings = mergedSettings;
 
-        // 게시글 통합 (영구 저장소 + 구버전 v3/v2/v1 모든 게시글 보존)
-        const postMap = new Map();
-        const collectPosts = (arr) => {
-          if (!Array.isArray(arr)) return;
-          arr.forEach((p) => {
-            if (!p || !p.title) return;
-            // 기본 샘플 글(1001~1004)은 primary가 없을 때만, 유저가 생성/리젠한 글은 모두 보존
-            if (!postMap.has(p.id)) {
-              postMap.set(p.id, p);
-            } else {
-              // 댓글 수가 더 많은 쪽 유지
-              const prev = postMap.get(p.id);
-              if ((p.comments?.length || 0) > (prev.comments?.length || 0)) {
-                postMap.set(p.id, p);
-              }
-            }
-          });
-        };
-
-        if (primaryRaw?.posts) collectPosts(primaryRaw.posts);
-        legacyRaws.forEach((r) => collectPosts(r?.posts));
-
-        if (postMap.size > 0) {
-          state.posts = Array.from(postMap.values()).sort((a, b) => b.id - a.id);
+        // 2. 게시글 통합 (primaryRaw가 이미 있으면 그대로 사용, 최초 1회만 legacy 데이터 병합)
+        if (primaryRaw && Array.isArray(primaryRaw.posts)) {
+          state.posts = primaryRaw.posts.sort((a, b) => b.id - a.id);
           state.nextPostId = Math.max(1005, ...state.posts.map((p) => Number(p.id) || 1000)) + 1;
-        }
+          state.notifs = (primaryRaw.notifs || []).slice(0, 60);
+          state.dms = primaryRaw.dms || {};
+        } else {
+          const postMap = new Map();
+          const collectPosts = (arr) => {
+            if (!Array.isArray(arr)) return;
+            arr.forEach((p) => {
+              if (!p || !p.title) return;
+              if (!postMap.has(p.id)) {
+                postMap.set(p.id, p);
+              } else {
+                const prev = postMap.get(p.id);
+                if ((p.comments?.length || 0) > (prev.comments?.length || 0)) {
+                  postMap.set(p.id, p);
+                }
+              }
+            });
+          };
+          legacyRaws.forEach((r) => collectPosts(r?.posts));
+          if (postMap.size > 0) {
+            state.posts = Array.from(postMap.values()).sort((a, b) => b.id - a.id);
+            state.nextPostId = Math.max(1005, ...state.posts.map((p) => Number(p.id) || 1000)) + 1;
+          }
 
-        // 알림 & 쪽지 통합
-        const mergedNotifs = [];
-        const seenNotif = new Set();
-        const collectNotifs = (arr) => {
-          if (!Array.isArray(arr)) return;
-          arr.forEach((n) => {
-            const sig = `${n.time}_${n.message}`;
-            if (!seenNotif.has(sig)) {
-              seenNotif.add(sig);
-              mergedNotifs.push(n);
-            }
+          const mergedNotifs = [];
+          const seenNotif = new Set();
+          legacyRaws.forEach((r) => {
+            if (!Array.isArray(r?.notifs)) return;
+            r.notifs.forEach((n) => {
+              const sig = `${n.time}_${n.message}`;
+              if (!seenNotif.has(sig)) {
+                seenNotif.add(sig);
+                mergedNotifs.push(n);
+              }
+            });
           });
-        };
-        if (primaryRaw?.notifs) collectNotifs(primaryRaw.notifs);
-        legacyRaws.forEach((r) => collectNotifs(r?.notifs));
-        state.notifs = mergedNotifs.slice(0, 60);
+          state.notifs = mergedNotifs.slice(0, 60);
 
-        const mergedDms = {};
-        [...legacyRaws].reverse().forEach((r) => {
-          if (r?.dms) Object.assign(mergedDms, r.dms);
-        });
-        if (primaryRaw?.dms) Object.assign(mergedDms, primaryRaw.dms);
-        state.dms = mergedDms;
-
-        // 통합된 결과를 영구 저장소에 즉시 기록
-        saveState();
+          const mergedDms = {};
+          [...legacyRaws].reverse().forEach((r) => {
+            if (r?.dms) Object.assign(mergedDms, r.dms);
+          });
+          state.dms = mergedDms;
+          saveState();
+        }
       } catch (_) {}
 
       if (state.settings.darkMode) document.body.classList.add("dark");
@@ -1702,6 +1719,7 @@
       state.activeTab = "최신글";
       state.currentPostId = null;
       state.replyTarget = null;
+      state.replyTargetCommentId = null;
       state.showCommentInput = false;
       if (pushHistory) pushNavState({ view: "list" });
       render();
@@ -1724,6 +1742,7 @@
       state.view = "detail";
       state.currentPostId = postId;
       state.replyTarget = null;
+      state.replyTargetCommentId = null;
       state.showCommentInput = false;
       state.openCommentMenuId = null;
       if (pushHistory) pushNavState({ view: "detail", postId });
@@ -1785,6 +1804,14 @@
       state.openCommentMenuId = null;
       saveState();
       render();
+    }
+
+    function deleteNotifItem(e, idx) {
+      e.stopPropagation();
+      if (!state.isAdmin) return;
+      state.notifs.splice(idx, 1);
+      saveState();
+      renderNotifList();
     }
 
     function toggleDarkMode() {
@@ -1919,6 +1946,7 @@
             <div style="font-size:13px; font-weight:600;">${escapeHtml(n.message)}</div>
             <div style="font-size:11px; color:var(--text-sub); margin-top:3px;">${n.time} · ${escapeHtml(n.postTitle || "쪽지함")}</div>
           </div>
+          ${state.isAdmin ? `<button style="border:none; background:transparent; color:var(--yeosi-red); font-size:12px; font-weight:700; padding:4px 6px; cursor:pointer; flex-shrink:0;" onclick="deleteNotifItem(event, ${idx})">삭제</button>` : ""}
         </div>
       `).join("");
     }
@@ -2059,12 +2087,13 @@
       }
     }
 
-    /* ================= AI 액션 1: 새글보기 (현재 선택한 게시판 단독 또는 전체) ================= */
+    /* ================= AI 액션 1: 새글보기 (달글은 달글 게시판에서만 1개 생성, 최신글에선 제외) ================= */
     async function refreshGalleryPosts(isAuto = false) {
       if (isBusy) return;
       isBusy = true;
 
       const isSingleBoard = SPECIFIC_BOARDS.includes(state.activeTab);
+      const isDalgeulBoard = state.activeTab === "달글";
       const targetBoard = isSingleBoard ? state.activeTab : null;
 
       showToast(
@@ -2074,9 +2103,10 @@
       );
 
       try {
+        // 최신글/인기글 홈에서는 달글을 건드리지 않고 자유게시판/직장인 대나무숲/야마방만 대상으로 함
         const scopePosts = targetBoard
           ? state.posts.filter((p) => p.category === targetBoard)
-          : state.posts;
+          : state.posts.filter((p) => p.category !== "달글");
 
         const bannedTitles = scopePosts.slice(0, 15).map((p) => `- ${p.title}`).join("\n");
         const shuffledOld = [...scopePosts].sort(() => Math.random() - 0.5).slice(0, 8);
@@ -2084,8 +2114,9 @@
           .map((p) => `ID:${p.id} | [${p.category}] "${p.title}" (댓글:${p.comments.length}개)`)
           .join("\n");
 
-        const newPostCount = isAuto ? randInt(0, 2) : randInt(2, 3);
-        const lateCommentCount = scopePosts.length > 0 ? randInt(1, 4) : 0;
+        // 달글 게시판에서 새글보기 할 때는 정확히 1개만 생성
+        const newPostCount = isDalgeulBoard ? 1 : (isAuto ? randInt(0, 2) : randInt(2, 3));
+        const lateCommentCount = isDalgeulBoard ? randInt(1, 2) : (scopePosts.length > 0 ? randInt(1, 4) : 0);
 
         const boardSeedsMap = {
           "자유게시판": [
@@ -2112,15 +2143,16 @@
 
         const topicSeeds = targetBoard
           ? boardSeedsMap[targetBoard].join(", ")
-          : Object.entries(boardSeedsMap).map(([k, v]) => `${k}: ${v[Math.floor(Math.random() * v.length)]}`).join(", ");
+          : RANDOM_HOME_BOARDS.map((k) => `${k}: ${boardSeedsMap[k][Math.floor(Math.random() * boardSeedsMap[k].length)]}`).join(", ");
 
-        const boardConstraintRule = targetBoard
-          ? `6. [게시판 고정 엄수] 현재 유저가 "${targetBoard}" 게시판 내부에 있으므로, 생성하는 모든 newPosts의 category는 반드시 "${targetBoard}"로만 지정해 다른 게시판 글 절대 섞지 마`
-          : `6. 게시판별 주제 엄수:
+        const boardConstraintRule = isDalgeulBoard
+          ? `6. [달글 단독 생성 규칙] 현재 유저가 "달글" 게시판에 직접 들어와서 새 달글을 요청했어 반드시 category가 "달글"인 새로운 주제 달글("~ 달글" 제목)을 정확히 1개만 생성하고, 그 안에 여시들이 수다 떠는 댓글과 대댓글(replyToIndex)을 3~4개 달아줘`
+          : (targetBoard
+            ? `6. [게시판 고정 엄수] 현재 유저가 "${targetBoard}" 게시판 내부에 있으므로, 생성하는 모든 newPosts의 category는 반드시 "${targetBoard}"로만 지정해 다른 게시판 글 절대 섞지 마`
+            : `6. [게시판 제한 엄수] 현재 홈(최신글/인기글) 새글보기이므로 "달글" 게시판 글은 절대 생성하지 마! 오직 "자유게시판", "직장인 대나무숲", "야마방" 중에서만 생성해:
    - "자유게시판": 일상 잡담, 유머, 소소한 질문
    - "직장인 대나무숲": 퇴근 마려움, 상사 빌런, 회사 생활, 점심/월급/이직 썰
-   - "야마방": 단순 질문이 아닌 뒷담, 남친/연애 트러블, 성적인 고민, 집안/인간관계로 야마도는 글
-   - "달글": 제목을 "~ 달글" 형태로 지어 특정 주제를 열고, 본문과 댓글에서 여시들이 그 주제에 대해 계속 수다를 떠는 형식`;
+   - "야마방": 단순 질문이 아닌 뒷담, 남친/연애 트러블, 성적인 고민, 집안/인간관계로 야마도는 글`);
 
         const rollDm = Math.random();
         const userInvolvedPosts = scopePosts.filter(isUserInvolvedPost);
@@ -2144,20 +2176,21 @@
    - "나도 그런 애 있었는데 연 끊으니까 귀신같이 인생 평화로워지더라"
 5. 운영진 명칭이 언급될 경우 반드시 '대빵'이며 '여시지기' 금지
 6. 모든 게시판의 작성자(author)는 "여시"로 표기
-7. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글 금지
+7. [대댓글 포함] 새 글의 comments 배열을 만들 때 2번째 이후 댓글 중 일부는 앞선 댓글(replyToIndex: 1 또는 2 등 1-based 순번)에 대한 대댓글로 작성해서 진짜 커뮤니티처럼 대화가 이어지게 해
+8. [중복 절대 금지] 기존 제목 목록과 비슷한 주제·제목의 새 글 금지
 ${boardConstraintRule}
 
 출력 JSON 스키마:
 {
   "newPosts": [
     {
-      "category": "${targetBoard || "자유게시판 | 직장인 대나무숲 | 야마방 | 달글"}",
+      "category": "${targetBoard || "자유게시판 | 직장인 대나무숲 | 야마방"}",
       "title": "새 글 제목",
       "author": "여시",
       "content": "본문 내용 (1~4줄, 온점 금지)",
       "isPopular": true/false,
       "comments": [
-        { "author": "여시", "text": "여시 실제 댓글 말투 (온점 금지)", "replyTo": null }
+        { "author": "여시", "text": "여시 실제 댓글 말투 (온점 금지)", "replyToIndex": null 또는 앞선댓글순번숫자 }
       ]
     }
   ],
@@ -2166,14 +2199,14 @@ ${boardConstraintRule}
       "postId": 기존글ID숫자,
       "author": "여시",
       "text": "댓글 내용 (온점 금지)",
-      "replyTo": null
+      "isReply": true/false
     }
   ],
   "lateDm": null 또는 { "author": "닉네임", "message": "쪽지 내용" }
 }`;
 
         const userPrompt = `[대상 게시판]
-${targetBoard ? `${targetBoard} (오직 이 게시판의 글만 생성)` : "전체 게시판"}
+${isDalgeulBoard ? "달글 (오직 새로운 달글 1개만 생성)" : (targetBoard ? `${targetBoard} (오직 이 게시판의 글만 생성)` : "자유게시판, 직장인 대나무숲, 야마방 (달글 생성 금지)")}
 
 [이미 올라온 글 제목 목록 - 중복 금지]
 ${bannedTitles || "(없음)"}
@@ -2185,7 +2218,7 @@ ${topicSeeds}
 ${oldCandidates || "(없음)"}
 
 지시:
-1) 새로운 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 0~4개)
+1) 새로운 게시글(newPosts) ${newPostCount}개 생성 (각 글당 댓글 2~4개, 대댓글 포함)
 2) 위 기존 글 목록 중 무작위 글에 달리는 새 댓글(lateComments) ${lateCommentCount}개 생성
 3) ${dmDirective}`;
 
@@ -2200,20 +2233,24 @@ ${oldCandidates || "(없음)"}
           const cleanTxt = cleanYeosiText(lc.text);
           if (!cleanTxt) return;
 
-          target.comments.push({
+          const hasExisting = target.comments.length > 0;
+          const targetIdx = (lc.isReply && hasExisting) ? randInt(1, target.comments.length) : null;
+          const newCommentObj = {
             id: Date.now() + 500 + idx,
             author: "여시",
             isOp: false,
             isMine: false,
             text: cleanTxt,
             time: tStr,
-            replyTo: lc.replyTo || null
-          });
+            replyTo: targetIdx ? "여시" : null
+          };
+
+          insertCommentWithThreading(target.comments, newCommentObj, targetIdx);
           target.views += randInt(4, 25);
           target.hasNewActivity = true;
           if (target.comments.length >= 12) target.isPopular = true;
 
-          if (target.isUserPost || lc.replyTo) {
+          if (target.isUserPost || targetIdx) {
             state.notifs.unshift({
               message: `💬 여시: "${cleanTxt.slice(0, 26)}"`,
               postId: target.id,
@@ -2224,12 +2261,33 @@ ${oldCandidates || "(없음)"}
           }
         });
 
-        newPosts.reverse().forEach((np) => {
+        const postsToAdd = isDalgeulBoard ? newPosts.slice(0, 1) : newPosts;
+        postsToAdd.reverse().forEach((np) => {
           const cleanTitle = cleanYeosiText(np.title);
           if (!cleanTitle || isDuplicateTitle(cleanTitle, state.posts)) return;
+
+          let cat = targetBoard || (RANDOM_HOME_BOARDS.includes(np.category) ? np.category : "자유게시판");
+          if (!isDalgeulBoard && cat === "달글") cat = "자유게시판";
+
           const pid = state.nextPostId++;
-          const cat = targetBoard || (SPECIFIC_BOARDS.includes(np.category) ? np.category : "자유게시판");
           const isPop = Boolean(np.isPopular) || (np.comments && np.comments.length >= 4);
+          const builtComments = [];
+
+          (np.comments || []).forEach((c, i) => {
+            const cText = cleanYeosiText(c.text);
+            if (!cText) return;
+            const rIdx = Number(c.replyToIndex);
+            const validReply = rIdx >= 1 && rIdx <= builtComments.length;
+            const cObj = {
+              id: Date.now() + i + Math.floor(Math.random() * 1000),
+              author: "여시",
+              text: cText,
+              time: tStr,
+              replyTo: validReply ? "여시" : null
+            };
+            insertCommentWithThreading(builtComments, cObj, validReply ? rIdx : null);
+          });
+
           state.posts.unshift({
             id: pid,
             category: cat,
@@ -2241,13 +2299,7 @@ ${oldCandidates || "(없음)"}
             views: randInt(0, 95),
             hasNewActivity: true,
             content: cleanYeosiText(np.content),
-            comments: (np.comments || []).map((c, i) => ({
-              id: Date.now() + i + Math.floor(Math.random() * 1000),
-              author: "여시",
-              text: cleanYeosiText(c.text),
-              time: tStr,
-              replyTo: c.replyTo || null
-            })).filter((c) => c.text)
+            comments: builtComments
           });
         });
 
@@ -2276,14 +2328,16 @@ ${oldCandidates || "(없음)"}
       }
     }
 
-    /* ================= AI 액션 2: 현재 게시글 내부에서만 댓글 단독 리젠 ================= */
+    /* ================= AI 액션 2: 현재 게시글 내부에서만 댓글 + 대댓글 리젠 ================= */
     async function generateAiCommentsOnly(post, triggerContext = "", isAuto = false) {
       if (isBusy || !post) return;
       isBusy = true;
       showToast(isAuto ? "댓글 업데이트 중" : "새 댓글 불러오는 중");
       try {
         const isDalgeul = post.category === "달글";
-        const commentLog = post.comments.slice(-14).map((c, i) => `[${i + 1}] ${c.isOp ? "작성자" : "여시"}: ${c.text}`).join("\n");
+        const numberedComments = post.comments
+          .map((c, i) => `[${i + 1}번] ${c.isOp ? "작성자" : (c.isMine ? "방금댓글쓴여시" : "여시")}${c.replyTo ? " (대댓글)" : ""}: ${c.text}`)
+          .join("\n");
         const canSendDm = isUserInvolvedPost(post) && Math.random() < 0.15;
 
         const sysPrompt = `너는 한국 다음 카페 '여성시대'(${state.settings.galName})의 댓글 시뮬레이터야
@@ -2300,17 +2354,21 @@ ${oldCandidates || "(없음)"}
    - "나도 그런 애 있었는데 연 끊으니까 귀신같이 인생 평화로워지더라"
 5. 모든 AI 댓글 작성자(author)는 "여시"로 통일하고 글 작성자 사칭 금지
 
+[대댓글(replyToIndex) 필수 규칙]
+- 진짜 커뮤니티처럼 새 댓글(replyToIndex: null)과 기존 댓글에 다는 대댓글(replyToIndex: 기존댓글번호숫자)을 반드시 골고루 섞어서 생성해!
+- 기존 댓글 목록에 [1번], [2번] 등이 있다면 그중 공감하거나 반박하거나 질문할 만한 댓글 번호를 replyToIndex에 지정해서 대댓글이 달린 스레드를 만들어줘 (기존 댓글이 없으면 null)
+
 규칙:
 1. 순수 JSON만 출력
 2. ${isDalgeul
-  ? `이 글은 [달글] 스레드야 글 제목("${post.title}")과 본문의 주제에 맞춰 여시들이 각자 경험·정보·질문·답변을 주고받으며 수다 떠는 댓글 ${randInt(3, 5)}개 생성 기존 댓글에 대댓글(replyTo: "여시")을 다는 반응도 자연스럽게 섞기`
-  : `[${post.category}] 게시글이야 현실 공감, 직설적인 조언(ㄴㄴ, ㅇㅇ 등), 드립이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개 생성`}
+  ? `이 글은 [달글] 스레드야 글 제목("${post.title}")과 본문의 주제에 맞춰 여시들이 각자 경험·정보·질문·답변을 주고받으며 수다 떠는 댓글 ${randInt(3, 5)}개 생성 (대댓글 1~2개 이상 필수 포함)`
+  : `[${post.category}] 게시글이야 현실 공감, 직설적인 조언(ㄴㄴ, ㅇㅇ 등), 드립이 오가는 생생한 여시 댓글 ${randInt(2, 4)}개 생성 (기존 댓글에 다는 대댓글 1~2개 이상 필수 포함)`}
 3. "dmInvite": ${canSendDm ? "개인적인 정보 문의가 필요할 때만 1:1 쪽지 1개 생성, 아니면 null" : "null"}
 
 출력 JSON 스키마:
 {
   "comments": [
-    { "author": "여시", "text": "댓글내용 (온점 금지)", "replyTo": null 또는 "여시" }
+    { "author": "여시", "text": "댓글내용 (온점 금지)", "replyToIndex": null 또는 기존댓글번호숫자 }
   ],
   "dmInvite": null 또는 { "author": "닉네임", "message": "쪽지 첫 메시지" }
 }`;
@@ -2321,33 +2379,47 @@ ${oldCandidates || "(없음)"}
 본문:
 ${post.content}
 
-최근 댓글 흐름:
-${commentLog || "(아직 없음)"}
+현재 달린 댓글 목록 (번호 참고하여 replyToIndex로 대댓글 작성):
+${numberedComments || "(아직 댓글 없음 - 첫 댓글들 생성)"}
 
 상황: ${triggerContext || "댓글 새로고침 요청"}
 
-이 게시글 안에 달릴 새 댓글들만 JSON으로 생성해줘`;
+이 게시글 안에 달릴 새 댓글과 대댓글을 JSON으로 생성해줘`;
 
         const result = await callLLM(sysPrompt, userPrompt, 4096);
         const tStr = nowTimeStr();
 
         post.views += randInt(8, 35);
         const added = Array.isArray(result.comments) ? result.comments : [];
+
+        // 번호 밀림 방지를 위해 기존 댓글 스냅샷 기준으로 대상 ID를 먼저 매핑
+        const snapshotIds = post.comments.map((c) => c.id);
+
         added.forEach((c, idx) => {
           const cleanTxt = cleanYeosiText(c.text);
           if (!cleanTxt) return;
 
-          post.comments.push({
+          const rawIdx = Number(c.replyToIndex);
+          let targetCurrentIdx = null;
+          if (rawIdx >= 1 && rawIdx <= snapshotIds.length) {
+            const targetId = snapshotIds[rawIdx - 1];
+            const foundIdx = post.comments.findIndex((item) => item.id === targetId);
+            if (foundIdx !== -1) targetCurrentIdx = foundIdx + 1;
+          }
+
+          const newCommentObj = {
             id: Date.now() + idx + Math.floor(Math.random() * 1000),
             author: "여시",
             isOp: false,
             isMine: false,
             text: cleanTxt,
             time: tStr,
-            replyTo: c.replyTo || null
-          });
+            replyTo: targetCurrentIdx ? "여시" : null
+          };
 
-          if (post.isUserPost) {
+          insertCommentWithThreading(post.comments, newCommentObj, targetCurrentIdx);
+
+          if (post.isUserPost || targetCurrentIdx) {
             state.notifs.unshift({
               message: `💬 여시: "${cleanTxt.slice(0, 26)}"`,
               postId: post.id,
@@ -2455,8 +2527,9 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
       await generateAiCommentsOnly(newPost, "작성자가 방금 새 글을 올림");
     }
 
-    function openCommentComposer(replyToLabel = null) {
+    function openCommentComposer(replyToLabel = null, targetCommentId = null) {
       state.replyTarget = replyToLabel;
+      state.replyTargetCommentId = targetCommentId;
       state.showCommentInput = true;
       state.openCommentMenuId = null;
       render();
@@ -2476,7 +2549,13 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
       const text = document.getElementById("commentText").value.trim();
       if (!text) return;
 
-      post.comments.push({
+      let targetIndex = null;
+      if (state.replyTargetCommentId) {
+        const idx = post.comments.findIndex((c) => c.id === state.replyTargetCommentId);
+        if (idx !== -1) targetIndex = idx + 1;
+      }
+
+      const newCommentObj = {
         id: Date.now(),
         author: "여시",
         isOp: Boolean(post.isUserPost),
@@ -2484,17 +2563,20 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
         text,
         time: nowTimeStr(),
         replyTo: state.replyTarget
-      });
+      };
+
+      insertCommentWithThreading(post.comments, newCommentObj, targetIndex);
 
       const prevReplyTarget = state.replyTarget;
       state.replyTarget = null;
+      state.replyTargetCommentId = null;
       state.showCommentInput = false;
       saveState();
       render();
 
       await generateAiCommentsOnly(
         post,
-        `${post.isUserPost ? "작성자" : "한 여시"}가 방금 댓글을 남김: "${text}" ${prevReplyTarget ? `(답글 대상: ${prevReplyTarget})` : ""}`
+        `${post.isUserPost ? "작성자" : "한 여시"}가 방금 댓글을 남김: "${text}" ${prevReplyTarget ? `(답글 대상: ${prevReplyTarget})` : ""}. 이 댓글에 대한 대댓글이나 다른 여시들의 반응을 자연스럽게 이어줘`
       );
     }
 
@@ -2587,7 +2669,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
         bottomArea.innerHTML = `
           <div class="yeosi-bottom-bar">
             <button class="b-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⌃</button>
-            <button class="b-text-btn" onclick="openCommentComposer(null)">댓글쓰기</button>
+            <button class="b-text-btn" onclick="openCommentComposer(null, null)">댓글쓰기</button>
             <button class="b-text-btn" onclick="document.getElementById('commentSectionAnchor')?.scrollIntoView({behavior:'smooth'})">
               댓글 <span class="detail-reply-pill">${cCount}</span>
             </button>
@@ -2742,7 +2824,7 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
 
                 ${state.openCommentMenuId === c.id ? `
                   <div class="comment-menu-pop" onclick="event.stopPropagation()">
-                    <div class="comment-menu-item" onclick="openCommentComposer('여시')">답글 쓰기</div>
+                    <div class="comment-menu-item" onclick="openCommentComposer('여시', ${c.id})">답글 쓰기</div>
                     <div class="comment-menu-item" onclick="openDmChat('', true)">쪽지 보내기</div>
                     ${state.isAdmin ? `<div class="comment-menu-item" onclick="openAdminEditCommentModal(${post.id}, ${c.id})">수정</div>` : ""}
                     ${canDeleteComment ? `<div class="comment-menu-item" style="color:var(--yeosi-red);" onclick="deleteComment(${post.id}, ${c.id})">삭제</div>` : ""}
@@ -2760,18 +2842,18 @@ JSON만 출력: { "reply": "답장 텍스트" }`;
               ${state.replyTarget ? `
                 <div style="font-size:12px; color:var(--yeosi-red); font-weight:700; display:flex; justify-content:space-between;">
                   <span>↳ @${escapeHtml(state.replyTarget)} 답글</span>
-                  <span style="cursor:pointer;" onclick="state.replyTarget=null; render();">취소 ✕</span>
+                  <span style="cursor:pointer;" onclick="state.replyTarget=null; state.replyTargetCommentId=null; render();">취소 ✕</span>
                 </div>
               ` : ""}
               <textarea id="commentText" class="comment-textarea" placeholder="댓글 입력"></textarea>
               <div style="display:flex; gap:6px;">
-                <button class="page-btn" style="padding:0 12px;" onclick="state.showCommentInput=false; state.replyTarget=null; render();">닫기</button>
+                <button class="page-btn" style="padding:0 12px;" onclick="state.showCommentInput=false; state.replyTarget=null; state.replyTargetCommentId=null; render();">닫기</button>
                 <button class="red-btn" style="flex:1; padding:9px;" onclick="submitNewComment()">등록</button>
               </div>
             </div>
           ` : `
             <div class="write-comment-pill-wrap">
-              <button class="write-comment-pill-btn" onclick="openCommentComposer(null)">✏️ 댓글쓰기</button>
+              <button class="write-comment-pill-btn" onclick="openCommentComposer(null, null)">✏️ 댓글쓰기</button>
             </div>
           `}
 
